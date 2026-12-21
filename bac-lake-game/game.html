@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>First Cast · Brackley Angling Club</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>First Cast · Brackley Angling Club</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#ecf1e6;color:#123f35;font:16px/1.45 system-ui,sans-serif}main{max-width:880px;margin:auto;background:#fffdf4;border-radius:22px;overflow:hidden;box-shadow:0 10px 40px #16383318}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{background:#103e36;color:#fff9dd;padding:14px 4%}h1,h2,p{margin:0}h1,h2{font: bold clamp(23px,4vw,34px)/1.13 Georgia}small,b.label{font:bold 11px system-ui;letter-spacing:1.5px;text-transform:uppercase}header small{color:#b8dacc}#score{font-weight:800;color:#ffe28a}button,select{font:inherit;font-weight:700;cursor:pointer;color:#153e35;border:1px solid #c2d2c2;border-radius:13px;padding:10px;background:white;min-height:45px}button:hover{border-color:#17644e;background:#e6f3df}button[aria-pressed=true],button.dark{background:#145749;color:white;border-color:#145749}button:focus-visible,select:focus-visible{outline:3px solid #d77928;outline-offset:2px}header button{background:transparent;color:white;border-color:#ffffff50;font-size:13px}header button:hover{color:#173e34}.scene{position:relative}canvas{display:block;width:100%;height:auto}.scene button{position:absolute;top:46%;transform:translateX(-50%);box-shadow:0 3px 8px #142c3344;padding:6px 11px;font-size:14px;min-height:40px}.scene button[aria-pressed=true],.gold{background:#ffcf56;color:#163e32;border-color:#dfa933}.panel{padding:19px 4%}#hint,.note{background:#ecf4e4;padding:12px 15px;border-radius:13px;margin:12px 0}p{margin:8px 0}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:5px 0 13px}.options button{font-size:15px;padding:8px 3px}.wide{width:100%;font-size:18px;padding:13px;margin:5px 0}.gold:hover{background:#f9dc82}footer{padding:12px 4%;font-size:13px;background:#f2efdf;flex-wrap:wrap}footer button{font-size:13px}details{padding:10px 4%;font-size:14px}summary{cursor:pointer;font-weight:700}progress{width:100%;accent-color:#24775c}#log{font-size:14px}.fish{max-width:200px;margin:auto}.panel:focus{outline:none}button:disabled{opacity:.65;cursor:default} @media(max-width:520px){body{font-size:15px}main{border-radius:0}.scene button{font-size:12px;padding:4px 7px}.panel{padding:13px 4%}.options button{font-size:13px}header small{font-size:9px}select{font-size:15px}header{padding:10px 4%}}
 #food{grid-template-columns:repeat(4,1fr)}#actions button{flex:1}#log{order:3;display:grid;grid-template-columns:repeat(6,1fr);width:100%;gap:6px}#log button{border:1px dashed #a5b49c;background:#ffffff80;font-size:12px;padding:3px;color:#475f55;opacity:1}#log button:not(.found) canvas{filter:grayscale(1);opacity:.48}#log button.found{background:#dbedcd;border:1px solid #8caf71}#log span{display:block}canvas.portrait{max-width:205px;margin:auto}.meter{position:relative;background:linear-gradient(90deg,#fcd796 35%,#4b9666 35% 65%,#fcd796 65%);height:24px;border-radius:12px;margin:20px 0}.meter i{position:absolute;top:-5px;height:34px;width:7px;border-radius:5px;background:#113a34}#hint{border-left:4px solid #81ac74}#hint:before{content:"Rod’s clue   ";font-weight:bold}#score{white-space:nowrap}.scene button{border:2px solid white}.panel h2{margin:6px 0 12px}.scene{background:#317972}header button{padding:7px}#pegs:empty{display:none}@media(max-width:560px){#log{grid-template-columns:repeat(3,1fr)}header{gap:4px}header small{letter-spacing:0}header button{font-size:12px}#score{font-size:13px}#food button{font-size:12px}.scene canvas{height:190px}.scene button{top:40%}.row select{max-width:151px}.panel .label{letter-spacing:1px}}@media(max-width:359px){header small{display:none}#food{grid-template-columns:1fr 1fr}}
@@ -421,10 +421,78 @@ main{overflow:clip}
 .motionControl p{margin:0 0 4px;font-size:13px;line-height:1.3;font-weight:500;color:#3c5e50}
 #settingMotion{grid-column:1/-1}
 #checkpointMessage{padding:9px 12px;margin:8px 0;background:#edf5de;border:1px solid #cbddaf;border-radius:12px;font-size:14px;color:#214e3c;text-wrap:pretty}
+/* Immersive play keeps the lake and the next action together. */
+[hidden]{display:none!important}
+#focusBar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));background:#103e36;color:#fff8da}
+#focusBar span{font-size:13px;font-weight:700}
+#rotateHint{display:none;font-weight:500;font-size:11px;color:#cbe4d7}
+html.mobile-play:not(.wide-play) #rotateHint{display:block}
+#weatherBand:has(#full:not([hidden])){padding-block:2px}
+#weatherBand #full{font-size:12px;min-height:44px;padding:5px 9px}
+html[data-theatre] #weatherBand,html:fullscreen #weatherBand{scroll-margin-top:54px}
+#surface #expand{top:10px;right:10px;left:auto;transform:none;min-height:44px;color:#fff8dc;background:#103e36eb;border:1px solid #e1f3e1b3;z-index:2;padding:6px 11px}
+#surface #expand:hover{background:#235f4d}
+#focusExit{min-height:44px;background:#fff7d9;font-size:13px}
+html[data-theatre] main,html:fullscreen main{max-width:1440px;border-radius:0;min-height:100dvh}
+html[data-theatre] body,html:fullscreen body{background:#103e36}
+#playStage,#playRail{min-width:0}
+html:not(.mobile-play) #setupDock{display:none}
+#setupDock{padding:12px;background:#fffdf4;border-bottom:1px solid #d9e2d2}
+#setupDock strong{display:block;font:700 clamp(20px,5vw,27px)/1.05 Georgia;margin:4px 0 7px}
+#setupDock button{margin:0;min-height:48px;font-size:16px}
+#setupDock small{color:#3e6353}
+html.mobile-play #setupDock:not([hidden])+#panel{display:none}
+#setupSheet{position:fixed;inset:auto 0 var(--sheet-bottom,0px);width:min(100%,600px);max-width:100%;max-height:var(--sheet-height,86dvh);margin:0 auto;padding:0;border:1px solid #b7cdbd;border-radius:22px 22px 0 0;background:#fffdf4;color:#123f35;box-shadow:0 -8px 28px #07272050;overscroll-behavior:contain;overflow:auto}
+#setupSheet::backdrop{background:#0827228a}
+#setupSheet[open]{display:block}
+#setupSheet:not([open]){display:none}
+#game[data-motion=animated] #setupSheet[open]{animation:sheet-in .2s ease-out both}
+@keyframes sheet-in{from{opacity:.45;transform:translateY(20px)}to{opacity:1;transform:none}}
+#sheetBar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#e6f1e7;border-bottom:1px solid #b7cdbd}
+#sheetBar button{min-width:60px;min-height:44px;font-size:14px}
+#sheetBar strong{font-size:15px}
+#setupSheet #panel{padding:8px 12px max(12px,env(safe-area-inset-bottom));scroll-margin:0}
+#setupSheet #panel h2{font-size:23px;margin:3px 0 5px}
+#setupSheet #panel h3{scroll-margin-top:61px}
+#setupSheet #panel #steps,#setupSheet #rodObservation{scroll-margin-top:60px}
+#setupSheet #panel .options button{min-width:0;overflow-wrap:anywhere;font-size:14px}
+#setupSheet #panel .options{grid-template-columns:repeat(3,minmax(0,1fr))}
+#setupSheet #panel #food{grid-template-columns:repeat(auto-fit,minmax(min(104px,100%),1fr))}
+#setupSheet .optionNote{font-size:11px}
+#setupSheet #workbench{display:block}
+#setupSheet:not([open]) #panel{display:none}
+html.wide-play #playStage{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,38%);grid-template-rows:auto 1fr;align-items:start;background:#e5efe4}
+html.wide-play #playStage #surface{grid-column:1;grid-row:1;position:relative}
+html.wide-play #playStage #dive{grid-column:1;grid-row:2}
+html.wide-play #playRail{grid-column:2;grid-row:1/3;background:#fffdf4;align-self:stretch;border-left:1px solid #bed0c3}
+html.wide-play #game #lake,html.wide-play #game .split #lake{height:auto;margin:0}
+html.wide-play #game #dive #under{height:auto}
+html.wide-play #game #buddyTap{width:clamp(48px,10vw,110px)}
+html.wide-play #game #words{font-size:clamp(11px,1.3vw,15px);padding:6px 9px}
+html.wide-play #game #panel{padding:12px}
+html.wide-play #game #panel h2{font-size:clamp(20px,2vw,30px);margin:4px 0 8px}
+html.wide-play #game #panel .wide{font-size:15px;padding:8px}
+html.wide-play #game #panel .row{flex-wrap:wrap}
+html.wide-play #game #setupSheet{inset:var(--sheet-top,48px) 0 auto;width:min(520px,96vw);border-radius:18px}
+html.short-play #playRail{max-height:max(175px,calc(var(--play-height,100dvh) - 78px));overflow:auto;overscroll-behavior:contain}
+html.short-play #setupSheet #panel>small:first-child,html.short-play #setupSheet #panel>h2,html.short-play #setupSheet #panel>h2+p{display:none}
+html.short-play #setupSheet #steps{margin:2px 0 6px}
+html.short-play #setupSheet .optionArt{max-height:34px}
+html.short-play #setupSheet #panel :is(#compactNext,#setupCast){position:sticky;bottom:0;z-index:1;box-shadow:0 -5px 10px #fffdf4}
+html.short-play #playStage #welcome{padding:12px}
+html.short-play #playStage #crew{margin:6px auto;gap:5px}
+html.short-play #playStage #crew canvas{max-width:64px}
+html.short-play #playStage #crew button{font-size:12px}
+html.short-play #playStage #welcome h2{font-size:20px}
+html.short-play #game #trail{padding-block:6px}
+html.short-play #game #trail strong{font-size:18px;margin-block:2px}
+html.short-play #game #lake{background:#317972}
+html.short-play #game #watchWater{max-width:132px}
+html.short-play #game #intro strong{font-size:clamp(40px,7.6vw,86px)}
 </style>
-<main><div id=game><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=full hidden>Full screen</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span></div>
-<div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><div id=pegs></div><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
-<section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=expand hidden>Full screen</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div class=panel id=panel tabindex=-1 aria-live=polite></div><div id=dive hidden><small>● Fish cam</small><canvas id=under width=960 height=278 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div>
+<main><div id=focusBar hidden><span>First Cast · Full screen <small id=rotateHint>Turn your phone sideways for a wider view</small></span><button id=focusExit>Exit full screen</button></div><div id=game><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span><button id=full hidden>Full screen</button></div>
+<div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><div id=pegs></div><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
+<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>● Fish cam</small><canvas id=under width=960 height=278 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
 <footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
 <details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div><section id=passport hidden>
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
@@ -660,10 +728,6 @@ function adventureNext(){
  button('Try Practice',()=>mode(false),'wide',more)
  panel.append(more)
  $('finaleHeading').focus({preventScroll:true})
-}
-if(typeof window!=='undefined'&&window.frameElement&&window.frameElement.hasAttribute('data-first-cast')&&typeof ResizeObserver!=='undefined'){
- const game=document.querySelector('main')
- new ResizeObserver(()=>{const height=game.getBoundingClientRect().height;if(height>0)window.frameElement.style.height=Math.ceil(height+2)+'px'}).observe(game)
 }
 
 function chatter(kind,i=target){
@@ -1047,37 +1111,136 @@ function showStep(i,focus=false){
  const cast=$('setupCast');cast.hidden=!last||rig<0||food<0
  nextButton.disabled=i===1&&rig<0
  nextButton.onclick=()=>showStep(last?1:i+1,true)
- if(focus){const heading=$('group'+i).querySelector('h3');heading.focus({preventScroll:true});$('steps').scrollIntoView({block:'nearest'})}
+ updateDock()
+ if(focus&&(!root.classList.contains('mobile-play')||sheet.open)){const heading=$('group'+i).querySelector('h3');heading.focus({preventScroll:true});if(sheet.open)sheet.scrollTop=0;else $('steps').scrollIntoView({block:'nearest'})}
 }
 function framePlay(state){
  $('game').setAttribute('data-phase',state)
- if(opening||state==='setup'&&!casts)return
+ if(opening)return
  requestAnimationFrame(()=>{
   if(opening||phase!==state||!$('passport').hidden)return
   let scene=$('surface'),rect=scene.getBoundingClientRect(),end=panel.getBoundingClientRect().bottom
-  if(compact()&&(rect.top<0||end>window.innerHeight||window.frameElement))scene.scrollIntoView({block:'start',behavior:'instant'})
+  if(root.classList.contains('mobile-play')&&!sheet.open){
+   const bar=$('weatherBand');bar.scrollIntoView({block:'start',behavior:'instant'})
+  }else if(state!=='setup'&&compact()&&!sheet.open&&(rect.top<0||end>window.innerHeight||hostFrame))scene.scrollIntoView({block:'start',behavior:'instant'})
  })
 }
-function fullscreenControls(){
- const root=document.documentElement
- if(!root?.requestFullscreen||!document.fullscreenEnabled)return
- function update(){
-  for(let id of ['full','expand']){
-   $(id).hidden=false
-   $(id).textContent=document.fullscreenElement?'Exit full screen':'Full screen'
-   $(id).onclick=async()=>{
-    try{
-     if(document.fullscreenElement)await document.exitFullscreen()
-     else await root.requestFullscreen()
-    }catch{$(id).textContent='Full screen unavailable'}
-   }
-  }
+const root=document.documentElement, sheet=$('setupSheet'), rail=$('playRail'), setupDock=$('setupDock')
+let hostFrame=null, returnFocus=null, theatre=false, restoreTheatre=null
+try{hostFrame=window.frameElement?.matches('iframe[data-first-cast]')?window.frameElement:null}catch{}
+const screenWindow=hostFrame?hostFrame.ownerDocument.defaultView:window
+const visual=screenWindow.visualViewport
+function viewportLayout(){
+ const w=screenWindow.innerWidth,h=visual?.height??screenWindow.innerHeight
+ const rotated=w>=560&&w<=1100&&w>h&&screenWindow.matchMedia('(orientation: landscape)').matches
+ root.classList.toggle('mobile-play',typeof sheet.showModal==='function'&&(w<=680||rotated))
+ root.classList.toggle('wide-play',rotated||Boolean((theatre||document.fullscreenElement)&&w>=900&&w>h))
+ root.classList.toggle('short-play',rotated&&h<570)
+ root.style.setProperty('--play-height',h+'px')
+ if(sheet.open&&!root.classList.contains('mobile-play'))closeSetup(false)
+ if(sheet.open)sheetBounds()
+}
+function sheetBounds(){
+ const frame=hostFrame?.getBoundingClientRect()
+ const top=Math.max(0,frame?(visual?.offsetTop||0)-frame.top:0)
+ const visibleHeight=visual?.height??screenWindow.innerHeight
+ const bottom=Math.min(innerHeight,frame?visibleHeight+(visual?.offsetTop||0)-frame.top:visibleHeight)
+ sheet.style.setProperty('--sheet-bottom',Math.max(0,innerHeight-bottom)+'px')
+ sheet.style.setProperty('--sheet-top',(top+Math.max(5,Math.min(16,(bottom-top)*.035)))+'px')
+ sheet.style.setProperty('--sheet-height',Math.max(100,(bottom-top)*(root.classList.contains('wide-play')?.93:.89))+'px')
+}
+function updateDock(){
+ $('dockFish').textContent=adventure?'Catch '+nameOf(target):'Get ready to fish'
+ $('sheetTitle').textContent=adventure?'Set up to catch '+nameOf(target):'Set up your cast'
+ $('openSetup').textContent=['Choose a fishing spot','Choose tackle','Choose bait'][stepIndex]+' ↑'
+ if(rig>=0&&food>=0)$('openSetup').textContent='Review setup & cast ↑'
+}
+function openSetup(){
+ if(opening||phase!=='setup'||!root.classList.contains('mobile-play')||sheet.open)return
+ returnFocus=$('openSetup')
+ // Open from the visible lake dock; the existing form keeps every chosen option.
+ sheet.append(panel);sheetBounds();sheet.showModal();sheetBounds()
+ sheet.scrollTop=0;$('closeSetup').focus({preventScroll:true})
+}
+function closeSetup(restore=true){
+ if(!sheet.open)return
+ rail.append(panel);sheet.close()
+ if(restore&&returnFocus?.isConnected&&!setupDock.hidden)returnFocus.focus({preventScroll:true})
+ returnFocus=null
+}
+$('openSetup').onclick=openSetup
+$('closeSetup').onclick=()=>closeSetup()
+sheet.addEventListener('cancel',e=>{e.preventDefault();closeSetup()})
+sheet.addEventListener('click',e=>{
+ if(e.target!==sheet)return
+ const r=sheet.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSetup()
+})
+function syncFullscreen(){
+ const active=Boolean(document.fullscreenElement||theatre)
+ $('focusBar').hidden=!active
+ $('full').hidden=active
+ $('expand').hidden=active||!$('game').classList.contains('opening')
+ viewportLayout()
+}
+function useTheatre(){
+ theatre=true;root.dataset.theatre=''
+ if(!hostFrame)return
+ const parentDoc=hostFrame.ownerDocument,oldFrame=hostFrame.getAttribute('style')
+ const locks=[parentDoc.documentElement,parentDoc.body].filter(Boolean).map(el=>[el,el.style.getPropertyValue('overflow'),el.style.getPropertyPriority('overflow')])
+ const offset=screenWindow.scrollY
+ hostFrame.style.cssText+=';position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:2147483646!important;background:#103e36;'
+ locks.forEach(([el])=>el.style.setProperty('overflow','hidden','important'))
+ restoreTheatre=()=>{
+  if(oldFrame===null)hostFrame.removeAttribute('style');else hostFrame.setAttribute('style',oldFrame)
+  locks.forEach(([el,value,priority])=>{if(value)el.style.setProperty('overflow',value,priority);else el.style.removeProperty('overflow')})
+  screenWindow.scrollTo({top:offset,behavior:'instant'})
  }
- document.addEventListener('fullscreenchange',update);update()
+}
+function exitTheatre(){
+ theatre=false;delete root.dataset.theatre;restoreTheatre?.();restoreTheatre=null;syncFullscreen();fitEmbed();restoreFullFocus()
+}
+function restoreFullFocus(){
+ const target=opening?$('expand'):$('full')
+ if($('passport').hidden)target.focus({preventScroll:true});else $('back').focus({preventScroll:true})
+}
+async function toggleFullscreen(e){
+ if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return}
+ if(theatre){exitTheatre();return}
+ const scroll=window.scrollY
+ if(root.requestFullscreen&&document.fullscreenEnabled){
+  try{await root.requestFullscreen({navigationUI:'hide'})}catch{useTheatre()}
+ }else useTheatre()
+ syncFullscreen()
+ if(opening&&scroll===0)window.scrollTo(0,0)
+ if(!opening&&$('passport').hidden)$('weatherBand').scrollIntoView({block:'nearest',behavior:'instant'})
+ $('focusExit').focus({preventScroll:true})
+}
+function fullscreenControls(){
+ for(const id of ['full','expand','focusExit']){$(id).hidden=false;$(id).onclick=toggleFullscreen}
+ document.addEventListener('fullscreenchange',()=>{syncFullscreen();fitEmbed();if(!document.fullscreenElement)restoreFullFocus()})
+ window.addEventListener('resize',viewportLayout)
+ if(screenWindow!==window){
+  screenWindow.addEventListener('resize',viewportLayout)
+  screenWindow.addEventListener('scroll',()=>{if(sheet.open)sheetBounds()},{passive:true})
+ }
+ visual?.addEventListener('resize',viewportLayout)
+ visual?.addEventListener('scroll',()=>{if(sheet.open)sheetBounds()})
+ const escape=e=>{if(e.key==='Escape'&&theatre&&!sheet.open&&$('passport').hidden)exitTheatre()}
+ document.addEventListener('keydown',escape)
+ if(hostFrame)hostFrame.ownerDocument.addEventListener('keydown',escape)
+ syncFullscreen()
 }
 fullscreenControls()
+function fitEmbed(){
+ if(!hostFrame||theatre||document.fullscreenElement)return
+ const height=document.querySelector('main').getBoundingClientRect().height
+ const next=Math.ceil(height+2)+'px'
+ if(height>0&&hostFrame.style.height!==next)hostFrame.style.height=next
+}
+if(hostFrame&&typeof ResizeObserver!=='undefined')new ResizeObserver(fitEmbed).observe(document.querySelector('main'))
 
-function screen(state,html){clearTimeout(timer);phase=state;framePlay(state);$('openPass').disabled=['lineup','wild','swing','aim','wait','bite','nibble','fight','net','land'].includes(state);panel.innerHTML=html;$('pegs').replaceChildren();$('score').textContent='★ '+points+' pts';pathBar();book();chatterState();showWater();weatherUI();draw(performance.now())}
+function screen(state,html){closeSetup(false);setupDock.hidden=state!=='setup'||opening;rail.scrollTop=0;clearTimeout(timer);phase=state;framePlay(state);$('openPass').disabled=['lineup','wild','swing','aim','wait','bite','nibble','fight','net','land'].includes(state);panel.innerHTML=html;$('pegs').replaceChildren();$('score').textContent='★ '+points+' pts';pathBar();book();chatterState();showWater();weatherUI();draw(performance.now())}
 const layers=['Shallow','Midwater','Lake bed'],hooks=['18 · small','14 · medium','10 · large'],floats=['Slim','Rounded'],feeding=[2,2,1,0,1,2]
 let manual=false,hookSize=0,layer=0,shape=0,depthMiss='',kitPoints=0
 function plan(){
@@ -1843,7 +2006,8 @@ function chooseFisher(i){
 }
 function titleScreen(){
  opening=true
- $('game').className='opening'
+ closeSetup(false);setupDock.hidden=true
+ $('game').className='opening';syncFullscreen()
  $('welcome').hidden=false;$('intro').hidden=false;$('otherModes').open=false
  $('crew').replaceChildren()
  crew.forEach((person,i)=>{
@@ -1856,7 +2020,7 @@ function titleScreen(){
 function beginTrip(a,checkpoint=null,match=false){
  const fromTitle=opening
  opening=false;derby=!a&&match;adventure=a;relaxed=true
- $('game').className='';$('welcome').hidden=true;$('intro').hidden=true;$('gameSettings').open=false
+ $('game').className='';syncFullscreen();$('welcome').hidden=true;$('intro').hidden=true;$('gameSettings').open=false
  ownedAdventure=a?checkpoint:null
  storageLost=false;reset(false)
  if(a&&checkpoint){
@@ -2117,7 +2281,7 @@ function waterSigns(t){
 function observeWater(){
  const d=activeClue(),clue=$('rodObservation')
  if(!d||!clue)return
- rippleSeen=true;weatherUI()
+ rippleSeen=true;weatherUI();openSetup()
  clue.hidden=false;clue.focus({preventScroll:true})
  clue.scrollIntoView({block:'center',behavior:'instant'})
 }

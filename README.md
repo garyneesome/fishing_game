@@ -4,11 +4,13 @@ First Cast is a junior angling game set at an illustrated St James’ Lake. Its 
 
 ## Install on WordPress
 
-1. Download [bac-lake-game-14.10.1.zip](release/bac-lake-game-14.10.1.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
+1. Download [bac-lake-game-14.11.0.zip](release/bac-lake-game-14.11.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**. Upload the file and activate **BAC Junior Angling – First Cast**. If updating an existing install, choose to replace it.
 3. Add `[bac_first_cast]` to a Shortcode block on your game page, or leave it in place if the game is already embedded. In Elementor, use the Shortcode widget.
 
 The game does not require a separate account or an API key. Saved Adventures and passport records stay in the current browser. The in-game weather is simulated, not a live forecast. Lake animations follow your device by default; open **Lake animations** on the start screen or under **Game settings** to change them just for First Cast.
+
+For a bigger lake, choose **Full screen**. On phones, rotate sideways for a wider play layout and use the **Choose a fishing spot** tray to pick spot, tackle, and bait. When browser fullscreen is unavailable, First Cast expands within the page instead.
 
 ## Run the source locally
 
