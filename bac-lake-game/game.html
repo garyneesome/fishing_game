@@ -1,0 +1,2087 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>First Cast · Brackley Angling Club</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf1e6;color:#123f35;font:16px/1.45 system-ui,sans-serif}main{max-width:880px;margin:auto;background:#fffdf4;border-radius:22px;overflow:hidden;box-shadow:0 10px 40px #16383318}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{background:#103e36;color:#fff9dd;padding:14px 4%}h1,h2,p{margin:0}h1,h2{font: bold clamp(23px,4vw,34px)/1.13 Georgia}small,b.label{font:bold 11px system-ui;letter-spacing:1.5px;text-transform:uppercase}header small{color:#b8dacc}#score{font-weight:800;color:#ffe28a}button,select{font:inherit;font-weight:700;cursor:pointer;color:#153e35;border:1px solid #c2d2c2;border-radius:13px;padding:10px;background:white;min-height:45px}button:hover{border-color:#17644e;background:#e6f3df}button[aria-pressed=true],button.dark{background:#145749;color:white;border-color:#145749}button:focus-visible,select:focus-visible{outline:3px solid #d77928;outline-offset:2px}header button{background:transparent;color:white;border-color:#ffffff50;font-size:13px}header button:hover{color:#173e34}.scene{position:relative}canvas{display:block;width:100%;height:auto}.scene button{position:absolute;top:46%;transform:translateX(-50%);box-shadow:0 3px 8px #142c3344;padding:6px 11px;font-size:14px;min-height:40px}.scene button[aria-pressed=true],.gold{background:#ffcf56;color:#163e32;border-color:#dfa933}.panel{padding:19px 4%}#hint,.note{background:#ecf4e4;padding:12px 15px;border-radius:13px;margin:12px 0}p{margin:8px 0}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:5px 0 13px}.options button{font-size:15px;padding:8px 3px}.wide{width:100%;font-size:18px;padding:13px;margin:5px 0}.gold:hover{background:#f9dc82}footer{padding:12px 4%;font-size:13px;background:#f2efdf;flex-wrap:wrap}footer button{font-size:13px}details{padding:10px 4%;font-size:14px}summary{cursor:pointer;font-weight:700}progress{width:100%;accent-color:#24775c}#log{font-size:14px}.fish{max-width:200px;margin:auto}.panel:focus{outline:none}button:disabled{opacity:.65;cursor:default} @media(max-width:520px){body{font-size:15px}main{border-radius:0}.scene button{font-size:12px;padding:4px 7px}.panel{padding:13px 4%}.options button{font-size:13px}header small{font-size:9px}select{font-size:15px}header{padding:10px 4%}}
+#food{grid-template-columns:repeat(4,1fr)}#actions button{flex:1}#log{order:3;display:grid;grid-template-columns:repeat(6,1fr);width:100%;gap:6px}#log button{border:1px dashed #a5b49c;background:#ffffff80;font-size:12px;padding:3px;color:#475f55;opacity:1}#log button:not(.found) canvas{filter:grayscale(1);opacity:.48}#log button.found{background:#dbedcd;border:1px solid #8caf71}#log span{display:block}canvas.portrait{max-width:205px;margin:auto}.meter{position:relative;background:linear-gradient(90deg,#fcd796 35%,#4b9666 35% 65%,#fcd796 65%);height:24px;border-radius:12px;margin:20px 0}.meter i{position:absolute;top:-5px;height:34px;width:7px;border-radius:5px;background:#113a34}#hint{border-left:4px solid #81ac74}#hint:before{content:"Rod’s clue   ";font-weight:bold}#score{white-space:nowrap}.scene button{border:2px solid white}.panel h2{margin:6px 0 12px}.scene{background:#317972}header button{padding:7px}#pegs:empty{display:none}@media(max-width:560px){#log{grid-template-columns:repeat(3,1fr)}header{gap:4px}header small{letter-spacing:0}header button{font-size:12px}#score{font-size:13px}#food button{font-size:12px}.scene canvas{height:190px}.scene button{top:40%}.row select{max-width:151px}.panel .label{letter-spacing:1px}}@media(max-width:359px){header small{display:none}#food{grid-template-columns:1fr 1fr}}
+ 
+#pegs button{top:4%;min-height:38px}
+#chum{position:absolute;right:3%;bottom:1%;width:42%;text-align:right;pointer-events:none}
+#chum.left{left:3%;right:auto;text-align:left}
+#words{position:relative;display:inline-block;max-width:245px;background:#fffef1;color:#123a35;padding:9px 15px;border:2px solid #16443b;border-radius:19px;text-align:left;font-size:clamp(13px,2vw,17px);line-height:1.2;font-weight:750;box-shadow:0 4px 8px #07323c33;margin-bottom:8px}
+#words:after{content:'';position:absolute;right:46px;bottom:-9px;width:14px;height:14px;transform:rotate(45deg);background:#fffef1;border:solid #16443b;border-width:0 2px 2px 0}
+.left #words:after{right:auto;left:46px}
+#who{display:block;font-weight:850;color:#a24615;font-size:.83em;margin-bottom:3px}
+#buddyTap,#buddyTap:hover{position:static;display:block;transform:none;margin-left:auto;width:clamp(82px,17vw,146px);padding:0;border:0;background:none;box-shadow:none;pointer-events:auto}
+.left #buddyTap{margin-left:0;margin-right:auto}
+#buddyTap canvas{width:100%;height:auto}
+#buddyTap:hover canvas{filter:brightness(1.08)}
+@media(max-width:650px){#lake{height:222px}#buddyTap{width:94px}#words{padding:7px 9px;border-radius:15px;font-size:13px}#words:after{right:36px}.left #words:after{left:36px}}
+@media(max-width:355px){#words{font-size:12px}#lake{height:233px}}
+
+.split{overflow:hidden}
+.split #lake{margin-top:-15%}
+#dive{position:relative;background:#103e36;color:#fffce2;border-top:3px solid #c6f6de}
+#dive small{position:absolute;left:2%;top:6px;background:#103e36de;padding:4px 9px;border-radius:12px;color:#e5ffd4;font-size:10px}
+#comment{display:block;padding:8px 4%;font-weight:650;font-size:15px}
+#under{width:100%}
+@media(max-width:650px){.split #lake{height:185px;margin-top:-70px}#under{height:clamp(125px,32vw,190px)}#comment{font-size:14px}footer button{padding:7px;font-size:12px}}
+nav{display:flex;gap:6px;padding:8px 4%;background:#103e36}
+nav button{flex:1;background:#195147;color:#eef9ee;border:none;font-size:14px}
+nav button[aria-pressed=true]{background:#ffcf56;color:#133c31}
+nav button:hover{color:#163e32}
+#trail{background:#fff4d7;padding:10px 4%;font-size:13px}
+#trail strong{font:bold 23px Georgia;display:block;margin:3px 0 8px}
+.route{display:flex;gap:4px;text-align:center;font-size:clamp(10px,2.6vw,13px)}
+.route span{flex:1;border-top:4px solid #d3c8ac;padding-top:4px}
+.route .done{border-color:#237053;color:#17644e;font-weight:800}
+.route .now{border-color:#b66e26;font-weight:800}
+#trail .route span{min-width:0;overflow-wrap:anywhere}
+#passRoute{border:1px solid #c1d4c4;background:#edf4e8;border-radius:14px;padding:0 12px 8px}
+#passRoute summary{display:flex;gap:6px 10px;align-items:center;justify-content:space-between;min-height:45px;padding:8px 0}
+#passRoute summary:after{content:"+";font-size:18px}
+#passRoute[open] summary:after{content:"−"}
+#passRouteCount{font-size:12px;color:#426052;margin-left:auto;font-weight:700}
+#passRoute ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:6px;padding:0;margin:2px 0 0;list-style:none}
+#passRoute li{display:grid;grid-template-columns:31px minmax(0,1fr);gap:8px;align-items:center;background:#fffdf4;border:1px solid #ccdacc;border-radius:9px;padding:6px 8px}
+#passRoute li[aria-current="step"]{border:2px solid #9a651f;background:#fff2cd}
+#passRoute li>span{display:grid;place-items:center;border-radius:50%;background:#ddeade;width:29px;height:29px;color:#194537;font-weight:800}
+#passRoute li small{display:block;letter-spacing:0;text-transform:none;color:#385a4d;margin-top:2px}
+#upNext{margin:10px 0 2px;padding:9px 11px;border:1px solid #bfd4c2;border-radius:12px;background:#edf4e5;color:#184638}
+#upNext b,#upNext small{display:block}
+#upNext b{font-size:17px;line-height:1.2;margin-top:3px}
+#upNext p{margin:4px 0 0;font-size:14px}
+.pick:before{content:"★ ";color:#bc680a}
+.pick[aria-pressed=true]:before{color:#ffdf69}
+#equipment{font-size:13px;font-weight:650;margin:5px 0}
+.prize{background:#fff0bf;border-radius:16px;padding:14px;margin:12px 0}
+#actions .move{outline:3px solid #459870;outline-offset:2px}
+
+#certificate{display:none}
+#passport [hidden],#game[hidden],#certificate[hidden]{display:none}
+nav button{padding:7px 3px}
+#openPass{flex:.95}
+#openPass:enabled{background:#fff4d7;color:#153e35}
+#passport h2{margin-top:22px}
+#totals,#cards,#badges,#certFish{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#totals div,#badges div,#awardBox,#profile:not(:empty){padding:12px;border-radius:14px;background:#e4f0df}
+#totals div{text-align:center;font-size:13px;padding:10px 3px}
+#totals strong{display:block;font:700 28px Georgia}
+#storage,#badges p,#awardBox label{font-size:14px}
+#awardBox{background:#fff2c9;padding:16px;border:1px solid #e4c478}
+#nickname{display:block;font:inherit;border:1px solid #71887a;border-radius:8px;padding:10px;width:100%;margin:4px 0}
+#cards button{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:9px 4px;background:linear-gradient(#def5ea,#fff9db);font-size:15px;border:2px solid #b4d3c1}
+#cards button[aria-pressed=true]{background:#174d43;color:white;border-color:#eebd43}
+#cards button:disabled{opacity:1;background:#f0efe6;color:#4b645c;border:2px dashed #c3cdc2}
+#cards button:disabled canvas{filter:brightness(.34) saturate(.4);opacity:.5}
+#cards span{font-size:12px;font-weight:500}
+#profile:not(:empty){margin-top:10px}
+#badges div{font-size:15px}
+#badges .locked{background:#ededdf;color:#52635c}
+#badges span{display:block;font-size:22px}
+#passport details{margin-top:14px;padding:10px 0}
+#passport .wide{margin-top:14px}
+@media(max-width:550px){#badges,#cards{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:12px}#totals strong{font-size:23px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ body.awarding{background:white;margin:0}
+ body.awarding main{display:none!important}
+ body.awarding #certificate{display:block!important}
+ #certificate{box-sizing:border-box;border:7pt double #194639;padding:8mm;text-align:center;color:#164536;font:14pt/1.35 Georgia;break-inside:avoid}
+ .ribbon{font:bold 9pt system-ui;letter-spacing:1.5pt;color:#865d1d}
+ #awardLake{display:block;width:100%;height:44mm;object-fit:cover;margin:6mm auto}
+ #certificate h1{font-size:38pt;margin:3mm 0}
+ #recipient{font:bold italic 25pt Georgia;display:block;border-bottom:1pt solid #b38a38;padding-bottom:3mm;overflow-wrap:anywhere}
+ #certificate p{margin:5mm auto;max-width:148mm}
+ #certFish{margin:4mm auto;gap:2mm;font:bold 9pt system-ui}
+ #certFish canvas{width:36mm}
+ #awardDate{font:11pt system-ui}
+}
+#game.opening>header,#game.opening>nav,#game.opening #trail,#game.opening #panel,#game.opening #pegs,#game.opening #chum,#game.opening footer,#game.opening #guide{display:none}
+#intro[hidden],#welcome[hidden]{display:none}
+#intro{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#052e29ef,#052e29af 31%,transparent 60%);color:#fff9dc;padding:6% 5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#intro small{color:#ffda77;font-size:clamp(10px,1.7vw,15px);letter-spacing:2px}
+#intro strong{display:block;font:900 clamp(52px,10vw,98px)/.86 Georgia;letter-spacing:-.055em;text-shadow:0 4px 0 #173c34;margin:3% 0}
+#intro strong i{color:#ffdb75}
+#intro b{font-size:clamp(11px,2vw,17px)}
+#welcome{text-align:center;padding:23px 5% 28px}
+#welcome h2{font-size:clamp(24px,4vw,31px)}
+#welcome p{max-width:510px;margin:9px auto 17px}
+#crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:540px;margin:15px auto 17px;gap:10px}
+#crew button{background:#e4f1e5;color:#134239;padding:5px 3px 9px;border:2px solid transparent;position:relative;border-radius:19px}
+#crew button:hover{border-color:#80ab89}
+#crew button[aria-pressed=true]{background:#ffedb9;border-color:#bc8326}
+#crew button[aria-pressed=true]:after{content:'✓';position:absolute;top:4px;right:4px;background:#164c41;color:white;border-radius:50%;font-size:14px;width:21px}
+#crew canvas{max-width:115px;margin:auto}
+#begin,#practice{max-width:540px;display:block;margin:9px auto}
+#begin{background:#145749;color:white;box-shadow:0 4px 0 #083832}
+#begin:hover{background:#246d55}
+#practice{background:#fffdf4;font-size:16px}
+#practice:hover{background:#e4f1e5}
+.split #lake{margin-top:-8%}
+@media(max-width:650px){#lake{height:clamp(185px,49vw,266px)}.split #lake{height:clamp(175px,46vw,260px);margin-top:-8%}#intro small{letter-spacing:.5px;font-size:9px}#words{font-size:12px}#buddyTap{width:80px}#intro b{font-size:10px}#intro{padding:4%}#intro strong{font-size:clamp(46px,11vw,64px)}#crew{gap:6px}#welcome{padding:19px 4%}}
+#pin{width:17px;text-align:center;line-height:34px;transform:translateX(-50%)} #readout{font-size:14px;text-align:center}#west,#east{flex:none}#lock{margin-top:12px}#game:has(#lock) #lake{cursor:crosshair} .gauge{height:18px;background:linear-gradient(90deg,#f2b868 30%,#418258 30% 65%,#e38b70 65%);position:relative;border-radius:12px;margin:10px 0 16px}#needle{position:absolute;width:8px;height:28px;top:-5px;background:#153b37;border:2px solid white;border-radius:6px;transform:translateX(-50%)}#toLeft,#toRight{flex:1}#netMsg{font-weight:bold} #join{display:block;max-width:540px;margin:10px auto}#board{padding:10px 4%;background:#f9edca;font-size:14px}#standings{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:7px 0}#standings div{background:white;text-align:center;padding:6px 0;border-radius:9px;font-size:clamp(11px,2vw,15px)}#standings .mine{background:#145749;color:white}#watch{white-space:nowrap}#board small{letter-spacing:.5px}#box{background:#edf3e6;border-radius:15px;margin:10px 0;padding:12px}#box summary{font-size:15px}#kitPreview{max-width:360px;margin:12px auto}#floatPick{grid-template-columns:1fr 1fr}#box button{font-size:13px}#kitAdvice{border-left:3px solid #34735f;padding-left:10px}.gearArt{display:block;width:62px;max-width:86%;margin:0 auto 4px;background:#e1f4eb;border-radius:12px}
+.gearArt svg{display:block;width:100%}
+:is(#place,#food,#rig,#hookPick,#floatPick,#layerPick) button{position:relative;border:2px solid #d7e1d1;min-height:84px;line-height:1.25;padding:7px 2px;box-shadow:0 3px 0 #173e3312}
+:is(#place,#food,#rig,#hookPick,#floatPick,#layerPick) button[aria-pressed=true]{background:#124e42;color:#fff;border-color:#124e42}
+.options button[aria-pressed=true]:has(.gearArt):after{content:'✓';position:absolute;right:3px;top:3px;background:#ffda71;color:#163c32;border-radius:50%;width:21px;line-height:21px;font-weight:900}
+.gearArt+span{display:block}
+#box{padding:0;border:1px solid #bcd0b8;overflow:hidden;margin:15px 0}
+#boxTitle{background:#154f44;color:white;padding:14px;min-height:50px}
+#boxTitle:after{content:'Edit rig';float:right;color:#ffe19b}
+#box[open] #boxTitle:after{content:'Close'}
+#workbench{padding:14px;display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:start}
+#kitPreview svg{display:block;width:100%}
+#kitPreview{margin:0 auto 10px}
+#kitAdvice{padding:8px 10px;font-size:15px;background:#fffbed;border-radius:6px}
+#autoKit{width:100%;background:#ffdc7c;border-color:#e0b554}
+#box .options{gap:5px}
+#box .gearArt{width:48px}
+#box .options button{min-height:74px}
+#box .safety{font-size:13px}
+#box .label{display:block;margin-bottom:8px}
+#readyRig{font-size:14px;padding:8px 0;font-weight:650}
+@media(max-width:650px){
+#workbench{display:block;padding:10px}
+#kitPreview{max-width:224px}
+#boxTitle{font-size:13px;padding:14px 9px}
+#food{grid-template-columns:repeat(2,minmax(0,1fr))}
+#food button{display:flex;align-items:center;gap:5px;justify-content:center;padding:6px 9px 6px 4px;font-size:13px;min-height:65px}
+#food .gearArt{margin:0;width:39px}
+#food button[aria-pressed=true]:after{width:15px;line-height:15px;top:1px;right:1px;font-size:11px}
+#hookPick button{font-size:12px}
+#game nav{display:grid;grid-template-columns:1fr 1fr}
+#game.opening nav{display:none}
+#game nav button,footer button,#game header button{min-height:44px}
+#game footer{display:grid;grid-template-columns:1fr 1fr}
+#game footer b,#game #log{grid-column:1/-1}
+#game #log{order:0}
+#game footer button{padding:8px 3px}
+#game .panel{padding:12px 3%}
+#box .safety{margin-bottom:0}
+}
+main{overflow:clip}
+#steps,#compactNext{display:none}
+#surface{scroll-margin-top:12px}
+#castSignal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:2px solid #bdd4ca;border-radius:16px;background:#edf4e8;color:#173f35}
+#castSignal p{margin:3px 0 0;text-wrap:pretty}
+#castSignal b{display:block;font-size:17px;line-height:1.15}
+#castSignal svg{display:block;flex:none;width:38px;height:38px;border-radius:50%;padding:5px;background:#dbeade;color:#1a5949}
+[data-phase=nibble] #castSignal{background:#f4f1dd;border-style:dashed;border-color:#a69968}
+[data-phase=bite] #castSignal{background:#fff2c4;border-color:#aa690e}
+[data-phase=bite] #castSignal svg{color:#513100;background:#ffd474}
+#castInfo{display:block;margin:8px 0 0;color:#3d5c52}
+#panel #liftRod{min-height:51px}
+[data-phase=bite] #panel #liftRod{border:2px solid #8f580c;box-shadow:0 2px 0 #8f580c;margin-top:8px}
+@media(max-width:680px){#castSignal{padding:9px;gap:9px}#castSignal svg{width:34px;height:34px}#castSignal b{font-size:16px}}
+#expand{margin:0 auto 10px;max-width:540px}
+#expand[hidden],#full[hidden]{display:none}
+:fullscreen{overflow-y:auto;background:#ecf1e6}
+#reelCard{background:#edf4e8;border:1px solid #bed4c5;border-radius:16px;padding:clamp(10px,2vw,18px);margin-top:8px}
+#reelCard h2{margin:0 0 4px}
+#reelCardHead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+#reelProgress{font-size:13px;font-weight:700;color:#2b594c}
+#reelCard progress{display:block;height:9px;margin:3px 0 12px}
+#reelSignal{display:grid;gap:2px;background:#fffdf4;border:1px solid #bacfc0;border-left:4px solid #44795f;padding:9px 10px;border-radius:12px}
+#reelSignal[data-tension="high"],#reelSignal[data-tension="low"]{border-left-color:#aa690e;background:#fff6db}
+#reelSignal p,#reelSignal #coach{margin:0}
+#pull{font-weight:800}
+#statusLine{font-size:13px;color:#3f574e}
+#coach{font-size:14px;line-height:1.35;text-wrap:pretty}
+#dragQuick:not([hidden]){display:block;width:100%;min-height:48px;margin:8px 0 0;font-size:16px}
+#actions{margin:8px 0;gap:8px}
+#actions button{min-width:0;min-height:48px}
+#actions button.move{outline:none;background:#ffda74;border:2px solid #805414;color:#153e35;box-shadow:0 2px 0 #805414}
+#actions button.move:focus-visible{outline:3px solid #d77928;outline-offset:2px}
+#dragSettings{background:#fffdf4;border:1px solid #bed4c5;border-radius:12px;padding:0 9px}
+#dragSettings summary{min-height:44px;padding:10px 2px}
+#dragSettings p{font-size:13px;margin:3px 0}
+#dragSettings .gauge{margin:12px 0}
+#dragSettings .options{margin:6px 0 10px}
+#dragSettings .options button{min-width:0;min-height:44px}
+#netCard,#careCard{background:#edf4e8;border:1px solid #bdd4c5;border-radius:16px;padding:clamp(10px,2vw,17px)}
+#netCard h2,#careCard h2{margin:3px 0 6px}
+#netCard p,#careCard p{margin:5px 0;text-wrap:pretty}
+#netMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:#154e46;border-radius:13px;padding:6px;margin:10px 0;color:#fff7db}
+.netCell{display:grid;grid-template-rows:34px auto;justify-items:center;align-items:center;background:#ffffff12;border:1px solid #ffffff32;border-radius:9px;min-width:0;padding:4px}
+.netCell.netCentre{border:2px dashed #f8ce72}
+.netCell.hasFish{background:#fff0bd;color:#123f35;border-color:#fff0bd}
+.netCell b{font-size:12px}
+#netFishIcon{width:36px;display:block;height:28px}
+#netCard #scoop{min-height:50px}
+#careHeading{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,27%);align-items:center;gap:8px}
+#careSteps{display:grid;gap:5px;list-style:none;padding:0;margin:10px 0}
+#careSteps li{padding:7px 9px;background:#fffdf4;border:1px solid #cfddd0;border-radius:9px}
+#careSteps b{display:inline-block;margin-right:4px}
+#careCard button{min-height:50px}
+
+@media(max-width:680px){
+ #game:not(.opening) header{padding:6px 9px}
+ #game header small{display:none}
+ #game header button{padding:5px 7px}
+ #game header h1{font-size:20px}
+ #game:not(.opening) nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px 7px}
+ #game nav button{font-size:12px;line-height:1.12;overflow-wrap:anywhere}
+ #game #trail{padding:7px 12px}
+ #game #trail strong{font-size:18px;margin:1px 0 4px}
+ #game #trail .route{font-size:10px}
+ #game #board{padding:6px 10px}
+ #game #news{font-size:12px}
+ #game #panel{padding:10px 12px;font-size:14px}
+ #panel h2{font-size:21px;margin:2px 0 6px}
+ #panel p{margin:6px 0;line-height:1.35}
+ #panel .wide{padding:9px 6px;font-size:16px;margin:4px 0;min-height:47px}
+ #panel #hint,#panel .note{padding:8px 10px;margin:7px 0}
+ #panel #equipment{font-size:12px}
+ #steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0 5px}
+ #steps button{padding:6px 1px;font-size:12px;background:#edf2ea;border:1px solid transparent}
+ #steps button[aria-pressed=true]{background:#154f44;color:#fff}
+ #steps span{display:block;font-size:11px;font-weight:500}
+ #panel .stepBody{display:none}
+ #panel .stepBody.active{display:block}
+ #panel .stepBody>.label{display:none}
+ #panel .stepBody .options{margin-bottom:7px}
+ #panel #food{grid-template-columns:repeat(2,1fr)}
+ #panel #food button{min-height:50px}
+ #compactNext:not([hidden]){display:block}
+ #panel .waiting{display:none}
+ #panel .meter{margin:13px 0}
+ #surface #pegs button{min-height:44px}
+ #game:not(.opening) #lake{height:clamp(170px,45vw,240px)}
+ #game:not(.opening) .split #lake{height:clamp(155px,39vw,212px)}
+ #game #under{height:clamp(108px,30vw,170px)}
+ #game #comment{font-size:13px;padding:6px 10px}
+ #game #words{font-size:11px;padding:5px 7px}
+ #game #buddyTap{width:72px}
+ #game footer{padding:10px;gap:6px}
+ #game footer button{font-size:12px}
+ #game #log button{min-height:48px}
+ #game #log canvas{width:70px}
+ #game #log{grid-column:1/-1}
+ #game:not(.opening) #panel .row button{min-height:44px}
+ #game[data-phase="fight"] #actions button{font-size:17px}
+ #game #kitPreview{max-width:205px}
+ #game #boxTitle{min-height:46px}
+ #game #workbench{display:block}
+}
+@media(max-width:680px) and (min-height:620px){
+ #game:not(.opening):not(:has(#box[open])) #surface{position:sticky;top:0;z-index:2}
+ #game:has(#guide[open]) #surface{position:relative!important}
+}
+@media(max-width:365px){
+ #game header h1{font-size:16px}
+ #game header button{font-size:11px;padding:4px}
+ #game #score{font-size:12px}
+ #game #panel{padding:9px}
+ #game #steps button{font-size:11px}
+}
+@media(max-width:680px){
+ #game:has(#box[open]) #surface,#game:has(#guide[open]) #surface{position:relative!important}
+ #panel #compactNext[hidden]{display:none}
+ #game #board .row{flex-wrap:wrap}
+ #game #panel .options button{overflow-wrap:anywhere}
+ #game #steps button{overflow-wrap:anywhere}
+ #game header button{min-width:0}
+ #game header h1{flex-shrink:1}
+ #panel :is(button,select){scroll-margin-top:250px}
+}
+
+/* First-play controls: the label, selected value and next action are all visible. */
+#welcome h2,#panel h2{text-wrap:balance}
+#welcome .welcomeNote{margin:8px auto 16px;text-wrap:pretty}
+#otherModes{max-width:540px;margin:12px auto 0;padding:0;border:1px solid #c2d2c2;border-radius:15px;background:#f5f6e9;text-align:left}
+#otherModes summary,#gameSettings summary{min-height:44px;padding:11px 13px}
+#otherModes .modeChoices{padding:0 10px 9px}
+#otherModes .wide{background:#fffdf4;color:#153e35;text-align:left;font-size:16px;box-shadow:none}
+#otherModes .wide:hover{background:#e4f1e5}
+.modeDesc{display:block;font-size:13px;font-weight:500;margin-top:2px;text-wrap:pretty}
+#expand{margin:10px auto 0;font-size:14px;width:auto;display:block}
+#expand[hidden]{display:none}
+#steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+#steps button{padding:7px 4px;font-size:14px;background:#edf2ea;color:#153e35;border:1px solid #d3dfd0;line-height:1.22}
+#steps button[aria-pressed=true]{background:#154f44;color:#fff}
+#steps span{display:block;font-size:12px;font-weight:500;margin-top:3px;text-wrap:pretty}
+#panel .stepBody{display:none}
+#panel .stepBody.active{display:block}
+#panel .stepBody h3{font-size:17px;margin:8px 0 3px}
+#panel .stepBody p{margin:0 0 8px}
+#panel .stepBody .optionNote{display:block;font-size:12px;font-weight:500;line-height:1.25;padding:2px 4px}
+#panel #food button{flex-direction:column;gap:2px}
+#panel #compactNext:not([hidden]){display:block}
+#panel #compactNext[hidden],#panel #setupCast[hidden]{display:none}
+#panel:has(#group2:not(.active)) #box{display:none}
+#setupTools{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #d9dfd0}
+#setupTools button{min-height:44px}
+#gameSettings{flex-basis:100%;padding:0;border:1px solid #d4d4bd;border-radius:13px}
+#gameSettings .settingButtons{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}
+#gameSettings button{flex:1 1 auto;min-height:44px}
+#game footer #gameSettings{grid-column:1/-1}
+#game nav button:not([aria-pressed=true]):not(:hover){color:#eef9ee}
+#game #openPass:enabled:not(:hover){color:#153e35}
+#controlHelp{margin:0 0 10px;padding-left:21px}
+#controlHelp li{padding:3px 0;text-wrap:pretty}
+@media(max-width:680px){
+ #game #steps button{font-size:12px}
+ #game #steps span{font-size:11px}
+ #surface #pegs button{min-width:44px}
+ #setupTools button{font-size:13px}
+ #steps{scroll-margin-top:clamp(180px,45vw,252px)}
+}
+@media(max-width:365px){
+ #game nav button{font-size:11px;padding-inline:2px;overflow-wrap:normal}
+}
+
+/* Weather lives next to the lake, not in the casting controls. */
+#weatherBand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;background:#e5f1e9;padding:6px 4%;color:#164638;font-size:13px;font-weight:700;border-top:1px solid #9fbead}
+#game[data-winter] #weatherBand{background:#e5effe;color:#294078;border-color:#afc5e8}
+#game.opening #weatherBand{display:none}
+#lakeWind{font-weight:650}
+#game[data-winter] #intro{background:linear-gradient(90deg,#071e41e8,#071e41b0 30%,transparent 64%)}
+#game[data-winter] #intro small{color:#ffdc9d}
+#winterStart{display:block;margin:5px auto 0;background:transparent;color:#214c44;border-color:transparent;font-size:14px}
+#winterStart[aria-pressed=true]{color:#294078;background:#e9f1ff;border-color:#c9d9ed}
+#watchWater{top:auto;bottom:17%;left:27%;font-size:12px;line-height:1.2;min-height:44px;max-width:170px;background:#fff6d6;color:#173f34;border:2px solid #ddaa52;box-shadow:0 3px 13px #142c3370;z-index:1}
+#watchWater[hidden]{display:none}
+#rodObservation{margin:7px 0 10px;padding:11px 13px;background:#fff4ce;border-radius:12px;border-left:4px solid #c48b32;scroll-margin-top:230px;text-wrap:pretty}
+.ruddDiagram{position:relative;max-width:390px;margin:11px auto 15px;background:linear-gradient(150deg,#e3f5f0,#fff3ce);border:1px solid #c0d9ce;border-radius:17px;overflow:visible}
+.ruddDiagram .portrait{width:100%;max-width:none}
+.ruddDiagram .fishHotspot,.fishDetail{position:absolute;min-width:44px;min-height:44px;transform:translate(-50%,-50%);padding:4px;border-radius:50%;font-size:16px;border:2px solid #164e44;background:#fff7dc;color:#143f34;box-shadow:0 2px 8px #243e4370}
+.fishHotspot:hover{background:#ffda76}
+.pin-tail{left:15%;top:56%}.pin-belly{left:53%;top:77%}.pin-mouth{left:83%;top:46%}
+.fishDetail{display:grid;place-items:center;font-weight:800;pointer-events:none;color:#164e44;background:#f6ffd9}
+#ruddResponse:empty{display:none}
+@media(max-width:680px){
+ #weatherBand{font-size:12px;padding:6px 10px}
+ #watchWater{left:29%;bottom:16%;max-width:112px;padding:4px 6px}
+}
+
+/* Transparent markers keep the illustrated body feature visible. */
+.fieldDiagram .fishHotspot,.fieldDiagram .fishDetail{background:transparent;min-width:44px;min-height:44px;width:44px;height:44px;border:2px dashed #a97925;box-shadow:0 0 0 2px #fff6d8;padding:0}
+.fieldDiagram .fishHotspot span{display:grid;place-items:center;position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;background:#153f38;color:#fff6cd;border-radius:50%;font-size:13px;border:1px solid #fff6cd}
+.fieldDiagram .fishHotspot:hover{background:#fffbd944;border-color:#153f38}
+.fieldDiagram .fishDetail{border:2px solid #a66900;pointer-events:none}
+#profile .fieldDiagram{margin:8px auto}
+#fieldResponse{min-height:0;color:#65471b}
+#fieldResponse:empty{display:none}
+#compareFish:not([hidden]){display:block;border-radius:14px;border:1px solid #c0d9ce;padding:0 12px 8px;margin-top:12px;background:#f0f6e7}
+#compareFish summary{padding:10px 0;min-height:44px}
+#compareGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#compareGrid article{font-size:13px;text-wrap:pretty}
+#compareGrid .fieldDiagram{margin:5px 0}
+#compareGrid .fishDetail{width:28px;height:28px;min-height:28px;min-width:28px}
+#spotIntro{background:#eaf4e6;border:1px solid #b8d2c4;border-radius:14px;padding:12px;margin:12px 0}
+#spotIntro p,#spotRound p{margin:6px 0}
+#spotIntro button{margin-top:8px;min-height:44px}
+#spotRound{border-radius:18px;border:1px solid #b8d2c4;background:#eef5e3;padding:clamp(12px,3vw,26px);margin-top:14px;color:#163e34}
+#spotRound h2{margin:4px 0 8px;text-wrap:balance}
+#spotRound .label{letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#355d4f}
+#spotOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,45%),1fr));gap:8px;margin-top:12px}
+#spotOptions button{display:grid;justify-items:center;gap:4px;min-height:60px;padding:5px 8px 9px;color:#163e34;background:linear-gradient(#e0f1e8,#fff7de);border:2px solid #a5c6b7}
+#spotOptions button:hover,#spotOptions button:focus-visible{border-color:#457065}
+#spotOptions button:disabled{opacity:.68;background:#eceee3}
+#spotOptions canvas{display:block;width:100%;max-width:190px;height:auto}
+#spotResponse:not(:empty){padding:9px 12px;border-radius:10px;background:#fff2ca}
+#spotRound .fieldDiagram{margin:8px auto}
+#spotPanel [tabindex="-1"]:focus{outline:none}
+#spotPanel button:not([hidden]){min-height:44px}
+@media(max-width:440px){#spotOptions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#fishRef{display:inline-block;margin-top:8px;color:#174b3f;font-size:14px;padding:8px 0}
+#watchWater{left:var(--clue-x,27%)}
+@media(max-width:365px){#watchWater{font-size:11px}}
+
+#resumeNote{margin:8px auto 11px;color:#446256;font-size:13px;text-wrap:pretty}
+#resumeNote[hidden],#newAdventure[hidden],#welcomePassport[hidden]{display:none}
+#newAdventure{background:#fffdf4;color:#153e35;text-align:left;font-size:16px}
+#welcomePassport{display:block;margin:9px auto 0;min-height:44px;font-size:14px}
+#finaleHero{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(15px,4vw,30px);background:linear-gradient(155deg,#133a33,#20594b);color:#fff8da;border-radius:19px;border:1px solid #2b6d5c;overflow:hidden;isolation:isolate}
+#finaleHero h2{margin:6px 0}
+#finaleHero small{color:#ffe09a}
+#finaleHero p{margin:4px 0;text-wrap:pretty}
+#finaleArt{width:min(240px,76%);margin:6px 0;position:relative}
+#finaleArt:before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(ellipse,#f5b95776,transparent 70%);z-index:-1}
+#finaleArt canvas{position:relative;max-width:none}
+.finalSpark{position:absolute;color:#ffe0a0;pointer-events:none}
+.finalSpark:nth-child(2){top:13%;left:14%}.finalSpark:nth-child(3){top:30%;right:14%}.finalSpark:nth-child(4){top:63%;right:10%}
+@media(prefers-reduced-motion:no-preference){
+ .finalSpark{animation:finale-settle .85s ease-out both}
+ .finalSpark:nth-child(3){animation-delay:.10s}.finalSpark:nth-child(4){animation-delay:.20s}
+ @keyframes finale-settle{from{opacity:.35;transform:translateY(8px) scale(.78)}to{opacity:1;transform:none}}
+}
+#finaleStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+#finaleStats div{display:grid;justify-items:center;text-align:center;padding:7px 2px;background:#eef4e6;border:1px solid #c9dac8;border-radius:11px}
+#finaleStats strong{font:bold clamp(20px,5vw,28px) Georgia}
+#finaleStats span{font-size:12px;line-height:1.2}
+#finaleOptions{margin-top:12px;border:1px solid #c9dac8;border-radius:12px;padding:5px 10px;background:#f7f8ed}
+#finaleOptions summary{min-height:44px;padding:10px 0}
+#finaleOptions .wide{font-size:15px}
+#awardBox h2{font-size:clamp(20px,4vw,27px);margin:0 0 4px}
+#awardBox:focus{outline:2px solid #a26a15;outline-offset:3px}
+#finaleHeading:focus{outline:none}
+#checkpointMessage{padding:9px 12px;margin:8px 0;background:#edf5de;border:1px solid #cbddaf;border-radius:12px;font-size:14px;color:#214e3c;text-wrap:pretty}
+</style>
+<main><div id=game><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=full hidden>Full screen</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span></div>
+<div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><div id=pegs></div><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
+<section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=expand hidden>Full screen</button><button id=winterStart aria-pressed=false>Christmas lake: off</button></section><div class=panel id=panel tabindex=-1 aria-live=polite></div><div id=dive hidden><small>● Fish cam</small><canvas id=under width=960 height=278 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div>
+<footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button></div></details></footer>
+<details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div><section id=passport hidden>
+<header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
+<div class=panel id=passportBook>
+<div id=totals></div>
+<p id=storage></p>
+<div id=awardBox tabindex=-1>
+<h2>Junior Angler certificate</h2>
+<p id=awardInfo>Complete all six Adventure missions to unlock your certificate.</p>
+<div id=personalise hidden><label for=nickname>First name or nickname (optional)</label>
+<input id=nickname type=text maxlength=24 autocomplete=off spellcheck=false placeholder="Junior Angler">
+<button class="gold wide" id=printAward>Print or save as PDF</button></div>
+</div>
+<details id=passRoute><summary><span>Adventure trail</span><span id=passRouteCount></span></summary><ol id=passRouteStops aria-label="Adventure missions"></ol></details>
+<h2 id=cardTitle></h2>
+<p>Tap an unlocked card to see your best catch and learn how to recognise the fish.</p>
+<aside id=spotIntro><b>Spot the Fish</b><p id=spotIntroText></p><button id=startSpot class=dark hidden>Play Spot the Fish</button></aside>
+<div id=cards></div><div id=profile aria-live=polite></div><details id=compareFish hidden><summary>Compare rudd and roach</summary><div id=compareGrid></div></details>
+<h2 id=badgeTitle></h2><div id=badges></div>
+<button class="wide dark" id=returnGame>Back to game</button>
+<details><summary>Manage my records</summary><p>Everyone playing in this browser shares this passport. Clearing it removes all cards, badges, records and the saved Adventure.</p><button id=erase>Clear passport and restart</button></details>
+</div>
+<section class=panel id=spotPanel aria-label="Spot the Fish" hidden>
+<button id=exitSpot>← Back to fish cards</button>
+<div id=spotRound></div>
+</section></section>
+</main><article id=certificate>
+<div class=ribbon>✦ &nbsp; BRACKLEY ANGLING CLUB &nbsp; ✦</div>
+<img id=awardLake alt="">
+<h1>Junior Angler</h1>
+<div class=ribbon>FIRST CAST &nbsp; · &nbsp; CERTIFICATE OF ACHIEVEMENT</div>
+<p>Presented to</p><strong id=recipient></strong>
+<p>For completing all six First Cast missions, catching and releasing six species and outsmarting Big Barry at St James’ Lake.</p>
+<div id=certFish></div>
+<b id=awardDate></b>
+<p class=ribbon>READ THE WATER &nbsp; · &nbsp; RESPECT THE FISH &nbsp; · &nbsp; KEEP LEARNING</p>
+</article>
+
+<script>
+const $=id=>document.getElementById(id),panel=$('panel'),lake=$('lake');let c=lake.getContext('2d'),pi=Math.PI;
+let seed=742,r=()=>((seed=seed*16807%2147483647)/2147483647)
+function oval(x,y,a,b,f,ang=0){c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,ang,0,2*pi);c.fill()}
+function line(x,y,X,Y,w,f){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+function poly(f,...v){c.fillStyle=f;c.beginPath();for(let i=0;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.fill()}
+function grad(y,h,a,b){let g=c.createLinearGradient(0,y,0,h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+c.scale(2,2);rect(0,0,960,150,grad(0,140,'#77c9de','#fff1b9'))
+oval(646,62,37,37,'#fff1ae')
+for(let x of [90,330,750])for(let i=0;i<13;i++)oval(x+r()*100,44+r()*16,20+r()*22,6+r()*10,'#fffdeb70')
+for(let k=0;k<3;k++)for(let x=-20;x<990;x+=7)oval(x,140,26,18+r()*26+(1+Math.sin(x/65+k))*16,['#8dbba0','#579783','#287065'][k])
+for(let i=0;i<270;i++)oval(r()*960,132-r()*21,7+r()*18,6+r()*15,['#256554','#468659','#80a955','#b0be62'][i%4])
+rect(0,141,960,239,grad(141,380,'#9bd9c7','#16636b'))
+for(let i=0;i<1800;i++){let x=r()*960,y=r()*197;rect(x,142+y,2+r()*34,1+r()*2,Math.abs(x-646)<r()*75?'#fff6be80':y<r()*52?'#367a643f':i%2?'#d1fff433':'#07555e22')}
+for(let i=0;i<5;i++){let x=390+i*32,y=25+r()*25;line(x-8,y,x,y+4,2,'#204e47');line(x,y+4,x+7,y-2,2,'#204e47')}
+line(920,167,883,45,26,'#514739');line(895,83,803,27,15,'#514739')
+for(let i=0;i<160;i++){let x=760+r()*225,y=90+r()*65-Math.abs(x-870)*.45;line(x,0,x-9,y,5,['#376e42','#63913e','#92ac49'][i%3]);oval(x,12,26,30+r()*38,'#3a7445')}
+for(let i=0;i<64;i++){let x=r()*269,y=226+r()*112;oval(x,y+3,20,6,'#165c50');oval(x,y,19,6,i%2?'#91bd56':'#63a351');if(i%8===0){oval(x,y-5,10,5,'#fff2e4');oval(x,y-7,4,3,'#ffbb50')}}
+for(let x=0;x<960;x+=4){let h=10+r()*16+60*Math.pow(Math.abs(x-480)/480,6);line(x,380,x+r()*24-12,380-h,5,['#143e36','#36734b','#69923e'][x%3])}
+for(let i=0;i<17;i++){let x=i%2?r()*65:900+r()*60,y=245+r()*81;line(x,380,x-10,y,3,'#7c9e4d');oval(x-10,y,4,16,'#724b2a',-.1)}
+let bg=document.createElement('canvas');bg.width=960;bg.height=380;bg.getContext('2d').drawImage(lake,0,0,960,380)
+const view=new Image();view.src="lake.png"
+const spots=['Lilies','Deep water','Willow'],rigs=['Light float','Strong float','Feeder'],bait=['Worm','Maggots','Sweetcorn'],fish=[
+['Tench',0,1,2,'Tiny bubbles beside the lily pads! Try a sturdy float just clear of the stems and a bright yellow grain.','#739644'],
+['Bream',1,2,1,'A shoal is feeding on the deep lake bed. A feeder carries food down there. Try a few tiny wriggling maggots.','#b59157'],
+['Perch',2,0,0,'Small fish are scattering by the shady tree. A light float can show a twitch from a perch hunting a worm.','#78a463']]
+let target=0,spot=0,rig=-1,food=-1,phase='setup',points=0,casts=0,bag=[0,0,0],timer,relaxed=true,tip=true,streak=0,used=[],caught,bonus,miss='',prev=0
+const club=[
+ ['Tilly the tench','Who put bubbles in my bath?','My lily pad has a doorbell.','Sweetcorn? I’m all ears!','Shh! I’m hiding by the stems.'],
+ ['Bertie the bream','I run a school. Of fish.','Room for one more downstairs!','Maggots? Bring the whole tin!','Going down! Next stop, lake bed.'],
+ ['Pip the perch','These stripes are natural!','I’m a tiger in swimming trunks.','Did that worm just wink at me?','I’m on shady tree patrol.'],
+ ['Ruby the rudd','I ordered toast. Hold the butter.','Race you to the surface!','Bread? Crumbs, you know me!','I like my flakes up top.'],
+ ['Ronnie the roach','Silver suits me, don’t you think?','My shoal is cooler than yours!','A maggot! A tiny squirmy snack!','Watch for a tiny float dip.'],
+ ['Captain Carp','Behold my mighty moustache!','These whiskers find snacks.','Corn again? Oh go on then!','I’m lurking near the willow.']
+]
+const remarks={
+ miss:['You nearly caught my socks!','I’m off to tell the ducks!','Missed me by a whisker!','I practised that getaway.','I left you a bubble!','Same time next cast?'],
+ fight:['Bet you can’t reel me in!','Time for my turbo tail!','You’re in for a splash!'],
+ surge:['Easy! I’m doing a sprint!','Let me run a little!'],
+ slow:['Phew! Time for a breather.','My fins need a rest!'],
+ land:['You got me! Best of three?','That’s going in my diary.','You win. I demand a rematch!'],
+ quiz:['Back in time for tea!','That was my best dive!','Thanks for the lift!'],
+ right:['Who taught you? A trout?','Top of the shoal!','You’re a clever catch!'],
+ wrong:['I got that one wrong too.','Let’s remember that one!'],
+ end:['One more go? I dare you!','The ducks want a rematch!'],
+ joke:['I swim for a living. It pays in scales!','Why so quiet? Catfish got your tongue?','I’ve got fins. What’s your superpower?','I blew that bubble just for you!','I’m training for the fin-als!','I’m a bit of a big fish round here.']
+}
+let chat=true,actor=0,quip=0,blinkAt=0,saidAt=0,seen={},lastLine=''
+let adventure=true,level=0,trophies=[],tries=0,cleanReel=true
+const trail=[
+ [3,'Breakfast at the lilies','Still morning','Look for tiny rings where fish sip food from the surface.','Peg map','Marks the best spot for this mission.'],
+ [2,'The striped ambush','Bright sunshine','Look for cover along the shady bank. Keep your cast clear of branches.','Rig guide','Highlights the tackle that fits your target.'],
+ [1,'Down in the depths','Light rain','Raindrops make ripples too. Watch for a steady pull on the rod tip.','Bait box','Marks a favourite bait for this fish.'],
+ [4,'A silver flash','Breezy','The surface is moving. Look for the float to dip right under.','Steady grip','Slows the Fast mode meter and shows the bite signal to watch.'],
+ [0,'Bubbles at dusk','Golden evening','Find tiny bubbles near cover. Keep your line clear of stems.','Reel coach','Lights up the best move during Barry’s big runs.'],
+ [5,'The legend of Big Barry','Sunset','A huge carp rolls in the shade. Let the drag give line when he surges.','Golden landing net','You brought the whole gang home safely.']
+]
+const barry=['Big Barry','Nobody catches Big Barry!','My splash has its own postcode!','Corn? My one weakness!','Find me by the shady willow.']
+const boss=()=>adventure&&level===5
+function nameOf(i){return boss()&&i===5?'Big Barry':fish[i][0]}
+function personality(i){return boss()&&i===5?barry:club[i]}
+let derby=false,remaining=240000,lastTick=0,table=[],report='',biggest=0,haulLog=[],simRound=0
+const kg=n=>(n/1000).toFixed(2)+' kg'
+function weigh(i){let [lo,hi]=[[65,175],[60,160],[20,95],[15,70],[15,75],[95,220]][i];return 10*Math.round(lo+Math.random()*(hi-lo))}
+function drawBoard(){
+ $('board').hidden=!derby
+ if(!derby)return
+ let sorted=[...table].sort((a,b)=>b.g-a.g)
+ $('standings').innerHTML=sorted.map(p=>'<div class="'+(p===table[0]?'mine':'')+'"><b>'+ (1+table.filter(v=>v.g>p.g).length)+' · '+p.name+'</b><br>'+kg(p.g)+'</div>').join('')
+ $('news').textContent=report
+ clockFace()
+}
+function newMatch(){
+ remaining=240000;lastTick=performance.now();simRound=biggest=0;haulLog=[]
+ table=['You','Bea','Ollie','Sam'].map(name=>({name,g:0}))
+ report='Six casts or four minutes. Highest total weight wins. The clock starts with your first cast.'
+}
+document.addEventListener('visibilitychange',()=>{lastTick=performance.now()})
+function clockFace(){
+ let n=Math.ceil(remaining/1000)
+ const label=phase==='end'?'Final':!n?'Time up':Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+(paused()?' · paused':'');if($('watch').textContent!==label)$('watch').textContent=label
+}
+function paused(){return !casts||!$('passport').hidden||document.hidden||['quiz','answer','land','end','miss'].includes(phase)}
+function tick(now){
+ let elapsed=Math.max(0,now-lastTick);lastTick=now
+ if(!derby||paused()||!remaining)return
+ remaining=Math.max(0,remaining-elapsed)
+ clockFace()
+ if(!remaining){
+  if(['setup','lineup','aim','swing','wild'].includes(phase))podium()
+  else $('news').textContent='Finish this cast. Take your time with the fish.'
+ }
+}
+function rivals(){
+ if(!derby||simRound>=casts)return
+ simRound=casts
+ let headline='',top=0
+ for(let j=1;j<4;j++){
+  let id=[[0,1,5],[2,4,5],[5,1,0]][j-1][Math.floor(Math.random()*3)]
+  if(Math.random()<.2)continue
+  let g=weigh(id);table[j].g+=g
+  if(g>top){top=g;headline=table[j].name+' landed a '+kg(g)+' '+fish[id][0].toLowerCase()+'!'}
+ }
+ report=headline||'The ducks have distracted all three rivals!'
+}
+function podium(){
+ let rank=1+table.filter(p=>p.g>table[0].g).length
+ let winners=table.filter(p=>p.g===Math.max(...table.map(a=>a.g)))
+ report=winners.map(p=>p.name).join(' & ')+(winners.length>1?' share first place!':winners[0]===table[0]?' won the Junior Cup!':' wins the Junior Cup!')
+ screen('end','<div class=prize style="text-align:center"><div style="font-size:54px">'+['🏆','🥈','🥉','🎣'][rank-1]+'</div><small>St James’ Lake · Junior Cup</small><h2>'+['First place','Second place','Third place','Fourth place'][rank-1]+'</h2><b>'+kg(table[0].g)+' · '+casts+' casts</b></div><p>'+haulLog.length+' released · Biggest fish '+kg(biggest)+' · '+rounds+' quiz answers correct</p>'+haulLog.map(s=>'<p>✓ '+s+'</p>').join('')+'<p>Game weights are simulated. Quiz points and casting bonuses are separate.</p>')
+ ding(950);button('Fish another match',reset,'wide gold');button('Back to adventure',()=>mode(true),'wide')
+}
+$('cup').onclick=()=>mode(false,true)
+$('join').onclick=()=>beginTrip(false,null,true)
+
+function pathBar(){
+ drawBoard();$('cup').setAttribute('aria-pressed',derby)
+
+ $('adventure').setAttribute('aria-pressed',adventure)
+ $('classic').setAttribute('aria-pressed',!adventure&&!derby)
+ $('trail').hidden=!adventure
+ if(!adventure)return
+ let m=trail[level]
+ const completed=Math.min(trophies.length,trail.length)
+ $('trail').innerHTML='<div class=row><small>'+(completed===trail.length?'Adventure complete':'Mission '+(level+1)+' / 6')+'</small></div><strong>'+m[1]+'</strong><div class=route role=list aria-label="Adventure progress">'+trail.map((q,j)=>{
+  const name=j===5?'Barry':fish[q[0]][0],done=j<completed
+  return '<span role=listitem class="'+(done?'done':j===level?'now':'')+'"'+(!done&&j===level?' aria-current="step"':'')+' aria-label="'+name+': '+(done?'complete':j===level?'current mission':'ahead')+'">'+(done?'✓ ':'')+name+'</span>'
+ }).join('')+'</div>'
+}
+function mode(a,m=false){
+ if(a===adventure&&derby===m)return
+ if(casts&&phase!=='end'&&!confirm(adventure?'Switch games? Your completed Adventure missions stay saved.':'Switch games and leave this trip?'))return
+ if(a){const prior=readAdventure();beginTrip(true,prior);return}
+ beginTrip(false,null,m)
+}
+$('adventure').onclick=()=>mode(true)
+$('classic').onclick=()=>mode(false)
+function kit(){
+ if(!adventure||!level)return
+ let f=fish[target]
+ for(let j=0;j<Math.min(level,3);j++)$(['place','rig','food'][j]).children[f[j+1]].className='pick'
+ $('equipment').textContent='★ Kit tips • '+trail.slice(0,Math.min(level,3)).map(q=>q[4]).join(' · ')+(level>=4?' · Steady grip'+(rig<0?'':rig===2?' — watch the tip':' — watch the float'):'')+(level===5?' · Reel coach':'')
+}
+function sky(t){
+ if(!adventure)return
+ const u=matchMedia('(prefers-reduced-motion: reduce)').matches?0:t/1000
+ rect(0,0,960,380,['#c6ebff25','#fff69117','#113c5c69','#45749136','#ed952c42','#96355a53'][level])
+ if(level===2){
+  for(let k=0;k<93;k++){
+   const y=(k*117+u*263)%400,x=(1031+k*157-y*.32)%1010
+   line(x,y,x-5,y+14,1.7,'#e6ffffa0')
+  }
+ }
+ if(level===3)for(let j=0;j<28;j++){
+  let x=(j*139+u*127)%1030-50
+  oval(x,160+j*37%167,18+j%16,1.6,'#fffade9c')
+ }
+ if(level>=4){
+  rect(0,0,960,179,grad(0,179,level===4?'#ff9e4540':'#442f7088','#ffb43b00'))
+  for(let j=0;j<30;j++)oval(j*197%950,247+Math.sin(u+j)*25+j%6*11,2+Math.cos(u*2+j),2,'#ffed7ac9')
+ }
+}
+function medalResult(win){
+ let trophy=cleanReel&&win
+ trophies.push(trophy)
+ let m=trail[level]
+ return '<div class=prize><small>'+(trophy?'★ Trophy catch':'✓ Mission complete')+'</small><h2>'+m[4]+' unlocked</h2>'+m[5]+(trophy?'':'<p>For a trophy, reel without a mistake and spot the correct feature on your first try.</p>')+'</div>'
+}
+function adventureNext(){
+ if(phase==='miss'){setup();return}
+ if(level<5){rippleSeen=missionHint=false;level++;target=trail[level][0];rig=food=-1;tries=0;setup();return}
+ screen('end','<section id=finaleHero><small>First Cast · Adventure complete</small><div id=finaleArt aria-hidden=true><i class=finalSpark>✦</i><i class=finalSpark>✧</i><i class=finalSpark>✦</i></div><h2 id=finaleHeading tabindex=-1>You caught Big Barry!</h2><p>Six fish returned safely. You’re a Brackley Junior Angler.</p></section><div id=finaleStats aria-label="Your results"></div>')
+ $('finaleArt').prepend(portrait(5))
+ for(const [value,label] of [[points,'Points'],[trophies.filter(Boolean).length+' / 6','Trophies'],[rounds+' / 6','Fish clues']]){
+  const box=document.createElement('div'),n=document.createElement('strong'),title=document.createElement('span')
+  n.textContent=value;title.textContent=label;box.append(n,title);$('finaleStats').append(box)
+ }
+ button('Open my certificate →',openCertificate,'wide gold')
+ const more=document.createElement('details');more.id='finaleOptions'
+ const title=document.createElement('summary');title.textContent='Review the six missions or play again';more.append(title)
+ const results=document.createElement('ol');results.setAttribute('aria-label','Completed Adventure missions')
+ for(const [i,q] of trail.entries()){
+  const item=document.createElement('li')
+  item.textContent=q[1]+' · '+nameOf(q[0])+' · '+(trophies[i]?'Trophy earned':'Complete')
+  results.append(item)
+ }
+ more.append(results)
+ button('Play Adventure again',()=>startOrResume(true),'wide',more)
+ button('Try Practice',()=>mode(false),'wide',more)
+ panel.append(more)
+ $('finaleHeading').focus({preventScroll:true})
+}
+if(typeof window!=='undefined'&&window.frameElement&&window.frameElement.hasAttribute('data-first-cast')&&typeof ResizeObserver!=='undefined'){
+ const game=document.querySelector('main')
+ new ResizeObserver(()=>{const height=game.getBoundingClientRect().height;if(height>0)window.frameElement.style.height=Math.ceil(height+2)+'px'}).observe(game)
+}
+
+function chatter(kind,i=target){
+ actor=i
+ const host=$('chum'),f=personality(i)
+ host.hidden=!chat||['lineup','wild','swing','aim','wait','bite','nibble'].includes(phase)
+ host.className=spot===2?'left':''
+ if(host.hidden)return
+ let options=kind==='hello'?f.slice(1,3):kind==='snack'?[f[3]]:kind==='spot'?[f[4]]:remarks[kind]||remarks.joke
+ if(boss()&&i===5){
+ const boasts={fight:['Hang on to your hat!'],land:['I demand a bigger net!'],quiz:['Right, who told you about the corn?'],end:['You got me! Fancy a rematch?'],miss:['Big Barry wins again!']}
+ options=boasts[kind]||options
+ }
+ let key=kind+i,idx=seen[key]??Math.floor(Math.random()*options.length)
+ if(options[idx]===lastLine)idx=(idx+1)%options.length
+ seen[key]=(idx+1)%options.length
+ $('who').textContent=f[0];$('quip').textContent=lastLine=options[idx]
+ saidAt=performance.now();paintBuddy(saidAt)
+}
+function chatterState(){
+ let i=['fight','net','land','quiz','answer'].includes(phase)?caught:target
+ chatter(phase==='setup'?'hello':phase,i)
+}
+function tease(){
+ blinkAt=performance.now();quip++
+ chatter(quip%3===0&&tip?'spot':quip%3===1?'joke':'hello',actor)
+ ding(460+quip%4*100)
+}
+function paintBuddy(t){
+ if($('chum').hidden)return
+ let old=c;c=$('buddy').getContext('2d')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let time=reduced?0:t/340,w=Math.sin(time),age=reduced?9999:t-saidAt,wink=!reduced&&blinkAt>0&&t-blinkAt<520
+ c.clearRect(0,0,360,260);c.save();c.scale(2,2)
+ const ink='#103b38',skin=['#91ba46','#efb854','#96cb54','#f69a31','#b7d4dd','#e99436'][actor],fin=['#567d37','#6f6749','#f46331','#dd4326','#e95132','#bc5926'][actor]
+ oval(90,111,81,12,'#093c4366')
+ for(let j=0;j<3;j++){
+  c.beginPath();c.ellipse(90,109,60+j*12+w*3,9+j*4,0,0,2*pi);c.strokeStyle='#c6ffffbb';c.lineWidth=2;c.stroke()
+  let a=(time*.32+j*.32)%1;oval(15+144*(j%2)+Math.cos(time+j)*4,96-a*60,3+j,3+j,'#e3ffffa0')
+ }
+ c.save();c.beginPath();c.rect(0,0,180,109);c.clip()
+ c.translate(90,78+3*w+Math.max(0,1-age/330)**2*42);c.rotate(.05*w+(wink?.12:0))
+ for(let s of [-1,1]){
+ oval(47*s,16,27,12,ink,s*(-.45+.22*w));oval(47*s,16,24,9,fin,s*(-.45+.22*w))
+ }
+ for(let k=-1;k<=1;k++){oval(k*14,-43,10,19,ink,k*.6);oval(k*14,-43,7,16,fin,k*.6)}
+ oval(0,4,54,51,ink);oval(0,4,51,48,grad(-42,33,skin,'#fff1af'))
+ if(actor===2)for(let k=-1;k<=1;k++)poly('#2f643d',k*13-5,-39,k*13+5,-39,k*12,-24)
+ if(boss()&&actor===5){poly('#ffdb47',-24,-40,-31,-65,-12,-53,0,-73,12,-53,31,-65,24,-40);oval(0,-51,5,6,'#cf4035')}
+ oval(0,35,39,20,'#fff4ce')
+ for(let s of [-1,1]){
+ oval(35*s,9,9,5,'#ef765c99')
+ if((wink&&s===1)||(!reduced&&t%4100<130)){line(10*s,-9,32*s,-12,4,ink);continue}
+ oval(20*s,-11,19,21,ink);oval(20*s,-11,16,18,'#fffef5')
+ let x=20*s+(spot===2?4:-4)+w*2
+ oval(x,-9,10,13,ink);oval(x-3,-15,4,4,'white');oval(x+4,-6,2,2,'white')
+ line(s*11,-34,s*29,-35+s*5,4,ink)
+ }
+ let mouth=age<1100?6+4*Math.sin(age/60):6
+ c.beginPath();c.moveTo(-20,12);c.quadraticCurveTo(0,19,20,10);c.quadraticCurveTo(1,28+mouth*2,-20,12);c.fillStyle=ink;c.fill()
+ oval(1,19+mouth*.5,8,mouth*.45,'#ff8172')
+ if(actor===5)for(let s of [-1,1]){c.beginPath();c.moveTo(18*s,13);c.quadraticCurveTo(36*s,33,51*s,17);c.strokeStyle='#803917';c.lineWidth=4;c.stroke()}
+ c.restore();oval(90,109,58,3,'#e4fff4');c.restore();c=old
+}
+$('buddyTap').onclick=tease
+$('chat').onclick=()=>{chat=!chat;$('chat').textContent=chat?'Talking fish: on':'Talking fish: off';$('chat').setAttribute('aria-pressed',chat);chatterState();showWater()}
+
+let camera=true,castAt=0,waitMs=0,nibbleMs=0,bitAt=0
+const dive=$('dive'),under=$('under').getContext('2d')
+function showWater(){
+ dive.hidden=!camera||!['wait','nibble','bite'].includes(phase)
+ $('surface').className=dive.hidden?'scene':'scene split'
+ if(!dive.hidden)describeWater()
+}
+function describeWater(){
+ let f=fish[target],i=caught<0?target:caught,voice=personality(i)[0],line
+ if(phase==='bite')line=rig===2?'The rod tip bends. Lift gently now!':'The float dips under. Lift gently now!'
+ else if(caught<0){
+  line=depthMiss|| (spot!==f[1]?['Try finding me by the lilies!','Try the deeper water!','Look near the willow!'][f[1]]:
+   food!==f[3]?['Any long, wriggly worms?','Got any tiny maggots?','Got anything in yellow, mate?','A flake of bread, please!'][f[3]]:
+   ['Try a light float for little bites.','Try a stronger float rig here.','Try a feeder near the bottom.'][f[2]])
+ }else if(caught!==target)line='Move over, that snack’s mine!'
+ else if(food===f[3])line=['Worm spaghetti! My favourite!','Tiny wrigglers! Save me one!','A golden nugget! Bagsy mine!','Bread? I’ll take the biggest crumb!'][food]
+ else line='Something different for lunch today!'
+ $('comment').textContent=phase==='bite'?line:chat?voice+' • '+line:
+ caught<0?'A fish inspects the bait and turns away.':fish[i][0]+' is moving towards the '+bait[food].toLowerCase()+'.'
+}
+$('camera').onclick=()=>{
+ camera=!camera;$('camera').textContent=camera?'Underwater view: on':'Underwater view: off'
+ $('camera').setAttribute('aria-pressed',camera);showWater()
+}
+function smooth(p){p=Math.min(1,Math.max(0,p));return p*p*(3-2*p)}
+function swim(i,x,y,size,dir,time,angle,near){
+ c.save();c.translate(x,y);c.scale(dir*size,size);c.rotate(angle)
+ let w=Math.sin(time*6+i)
+ if(!near)c.globalAlpha=.47
+ paintFish(i,w)
+ if(near){
+  oval(35,-5,10,11,'#173c38');oval(35,-5,8.6,9.5,'#fffde4')
+  oval(38,-5,5,6,'#173c38');oval(39,-8,2,2,'white')
+  line(29,-16,40,-18+w,2.3,'#163733')
+  c.beginPath();c.moveTo(40,5);c.quadraticCurveTo(46,10,53,i===3?-3:3);c.strokeStyle='#653721';c.lineWidth=1.8;c.stroke()
+ }
+ c.restore()
+}
+function hookBait(x,y,t){
+ c.save();c.translate(x,y)
+ line(-12,-305,0,-5,2,'#f3ffeba6')
+ let radius=10+hookSize*4
+ bend(0,-10,0,radius*1.6,radius,9,3,'#163336');line(radius,9,radius,1,3,'#163336')
+ if(rig===2){
+  c.save();c.translate(-72,4);c.rotate(-.13);line(0,-6,72,4,2,'#fff9ce99')
+  rect(-23,-12,46,26,'#c99a54');for(let k=0;k<7;k++)rect(-23+k*7,-12,3,26,'#3c574c')
+  for(let k=-12;k<16;k+=12)rect(-23,k,46,3,'#253f36');c.restore()
+ }
+ if(food===0){
+  for(let j=0;j<24;j++){let X=9*Math.sin(j*.29+t*2),Y=j*1.22-14;oval(X,Y,5,5,'#9f3634');oval(X,Y,4,4,'#ff9882')}
+ }else if(food===1){
+  for(let j=-1;j<2;j++){let a=j*.55+.17*Math.sin(t*4+j);oval(j*8,0,6,13,'#a66d49',a);oval(j*8,0,4,12,'#ffe6c0',a)}
+ }else if(food===2){
+  oval(0,0,15,13,'#cc7720');oval(0,-2,14,12,'#ffcd18');oval(-5,-7,6,3,'#fff69c',-.4)
+ }else{
+  for(let j=0;j<7;j++)oval(10*Math.cos(j),7*Math.sin(j),10,8,j%2?'#fff5cf':'#ffe1a0')
+ }
+ c.restore()
+}
+function underwater(t){
+ if(dive.hidden)return
+ let old=c;c=under;c.save()
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,time=still?0:t*.001
+ let p=still?(phase==='wait'?.45:phase==='bite'?1:.84):phase==='bite'?1:Math.min(1,Math.max(0,(t-castAt-790)/(waitMs+nibbleMs-790)))
+ let i=caught<0?target:caught,depth=[70,132,202][rigDepth()]
+ let take=phase==='bite'?(still?1:smooth((t-bitAt)/400)):0
+ let X=535-55*take,Y=-20+(depth+20)*smooth(p/.34)+Math.sin(time*3)*3-12*take
+ rect(0,0,960,278,grad(0,278,['#62cead','#4faabd','#50bcb1'][spot],['#073f40','#062d48','#0a4142'][spot]))
+ for(let k=0;k<8;k++){
+  let a=k*143+Math.sin(time+k)*25
+  poly('#fff6b417',a,0,a+40,0,a-40,278,a-193,278)
+  oval(a,2,86,5,'#cffadb66')
+ }
+ for(let j=0;j<85;j++)oval((j*197+time*5)%960,245-(j*71+time*9)%242,1+j%3,1+j%3,'#edffdd47')
+ for(let k=0;k<5;k++){
+  let x=spot===2?790+k*35:40+k*45
+  if(spot===0){line(x,0,x-60,253,5,'#286554');oval(x,1,61,11,'#124f46')}
+  if(spot===2){line(x,0,x-65,75+k*12,9,'#244844');line(x-65,75+k*12,x-127,91+k*14,4,'#244844')}
+ }
+ for(let j=0;j<4;j++)swim((i+2)%6,1060-(time*37+j*117+230)%1230,56+28*(j%2)+6*Math.sin(time+j),.65,-1,time+j,0,false)
+ oval(490,301,780,61,'#164341')
+ for(let k=0;k<110;k++)oval((k*173)%960,248+k*31%28,6+k%18,4+k%8,['#2c6050','#184d47','#617955','#497366'][k%4])
+ for(let j=0;j<46;j++){
+  let x=j%2?960-j*4:j*4,h=37+(j*63)%143,a=Math.sin(time+j)*13
+  c.beginPath();c.moveTo(x-7,278);c.quadraticCurveTo(x+28,278-h*.5,x+a,278-h);c.quadraticCurveTo(x+6,278-h*.4,x+7,278)
+  c.fillStyle=['#0a4542','#297855','#478d5d','#0c5851'][j%4];c.fill()
+ }
+ for(let j=0;j<12;j++){
+  let u=(j*21+time*39)%225,x=738+j%3*12+Math.sin(u/21)*8
+  oval(x,244-u,4+j%5,4+j%5,'#b3ffed41');oval(x-2,242-u,2,2,'#d9fff9ac')
+ }
+ const rival=caught>=0&&caught!==target?target:(i+3)%6
+ let away=smooth((p-.58)/.33)
+ swim(rival,920-234*smooth(p/.58)+275*away,depth>125?96:174,1.26,2*smooth(away*3)-1,time,.08,false)
+ if(phase!=='bite')hookBait(X,Y,time)
+ const leave=caught<0?smooth((p-.6)/.38):0
+ let size=1.98+(boss()&&i===5?.62:i===5?.24:0),at=X-53*size-9*(1-take)
+ let fx=34+(at-34)*smooth((p-.05)/(caught<0?.52:.95))-305*leave,fy=140+(Y-5-140)*smooth((p-.18)/(caught<0?.4:.79))+Math.sin(time*3)*4*(1-p)
+ swim(i,fx,fy,size,1-2*smooth(leave*3),time,(1-p)*.09*Math.cos(time*2),true)
+ if(phase==='bite')line(X-12,-10,X,Y,2,'#fffde7')
+ c.restore();c=old
+}
+
+let fisher=0,opening=true,runAt=-5000,windAt=-5000,pulling=false
+const crew=[
+ ['Finn','#ffbd85','#dc734a','#70331e','#ac5025','#1c775f','#0c483d','#ffbb36'],
+ ['Maya','#b97047','#86412e','#301e26','#553238','#b83451','#752436','#efbc48'],
+ ['Kit','#edaa70','#b65d35','#30272c','#49383a','#356bb1','#213c6a','#e67931']
+]
+function bend(x,y,a,b,X,Y,w,col){
+ c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(a,b,X,Y);c.lineWidth=w;c.strokeStyle=col;c.stroke()
+}
+function face(t,happy=false){
+ const [,skin,shade,hair,shine,cap,trim,coat]=crew[fisher],ink='#203637'
+ if(fisher===1){
+  for(let j=0;j<6;j++)oval(-37+4*Math.sin(j),-12+j*9,15-j,15-j,hair)
+  oval(-39,23,10,5,coat)
+ }
+ oval(-5,-4,39,38,hair)
+ for(let k=0;k<6;k++)oval(-33+k*4,-16+7*k,12,10,k%2?shine:hair)
+ oval(4,2,36,35,'#542f27')
+ oval(5,2,34,33,grad(-22,35,shade,skin))
+ oval(8,6,31,27,skin);oval(-24,9,10,11,skin);oval(-25,10,5,6,shade)
+ oval(-18,22,9,4,shade,.15)
+ for(let k=0;k<4;k++)oval(-23+k*6,-13-k*4,7,14,hair,.58)
+ for(let x of [-2,27]){
+  let small=x>10?.76:1
+  if(t%4.7>4.53||happy)bend(x-7,5,x, -4,x+7,5,3.3,hair)
+  else{
+   oval(x,3,9*small,12,hair);oval(x,4,8*small,11,'#fffcea')
+   oval(x+2,5,6*small,9,ink);oval(x+4,2,2.6,3,'#ffffff');oval(x,9,1,1,'#fffbea')
+  }
+  bend(x-7,-11,x-3,-16,x+6,-12,3,hair)
+ }
+ oval(16,11,5,3,shade)
+ for(let j=0;j<3;j++)oval(-11+5*j,16-j%2*3,1.3,1.4,'#96442c')
+ bend(4,20,14,27,25,17,3,'#7f3528')
+ if(happy){oval(14,23,10,6,'#713020');oval(14,26,6,3,'#f97865')}
+ if(fisher===2){
+  for(let x of [-2,27]){c.beginPath();c.ellipse(x,4,12,14,0,0,2*pi);c.lineWidth=3;c.strokeStyle=ink;c.stroke()}
+  line(10,2,15,2,3,ink);line(-14,0,-24,-3,3,ink)
+ }
+ c.save();c.translate(-3,-30);c.rotate(-.09)
+ oval(-2,-6,40,24,trim);oval(0,-7,38,23,cap);oval(4,-32,6,3,trim)
+ bend(-14,-3,-14,-22,5,-31,2,trim)
+ oval(16,3,43,7,'#1c3030');oval(16,0,44,6,cap)
+ bend(-21,1,25,7,56,1,2,'#ffe7a3')
+ oval(13,-14,14,12,'#ffe7a3');oval(15,-14,7,4,trim);poly(trim,10,-14,4,-18,4,-10);oval(18,-15,1,1,'#fffbea')
+ c.restore()
+}
+function dock(){
+ oval(0,8,98,12,'#082e3a77')
+ for(let j=0;j<4;j++){
+  let y=-13+j*9
+  rect(-80,y,167,9,'#532f26');rect(-80,y,167,7,j%2?'#b97542':'#e6a357')
+  line(-73,y+3,-25+j*5,y+3,1,'#824328')
+  for(let x of [-76,82])oval(x,y+3,1.7,1.7,'#603926')
+ }
+ rect(-77,-28,37,25,'#203832');rect(-75,-25,33,17,'#559383')
+ rect(-79,-31,41,7,'#f5b543');rect(-63,-26,8,8,'#fce09d')
+ bend(-67,-32,-59,-45,-51,-32,4,'#273732')
+ rect(-34,-52,57,46,'#132f34');rect(-31,-43,51,32,'#3b6264')
+ rect(-36,-48,62,7,'#f8bd4b');rect(-10,-45,10,10,'#183133')
+}
+function person(t,px,py,casting,retrieve,haul){
+ const [,skin,shade,hair,shine,cap,trim,coat]=crew[fisher],ink='#162d34'
+ c.save();c.translate(px,py);c.lineCap='round';dock()
+ for(let j=1;j>=0;j--){
+  let dx=j*15,y=j?-12:-2
+  bend(-4,-57,18,-57,35+dx,-45,27,ink)
+  bend(-4,-58,18,-58,35+dx,-46,22,j?'#243c4b':'#325671')
+  line(35+dx,-45,34+dx,y-11,21,ink);line(35+dx,-44,34+dx,y-11,16,trim)
+  oval(42+dx,y-6,19,9,ink);oval(43+dx,y-8,17,6,cap)
+  line(27+dx,-32,44+dx,-32,5,coat);line(27+dx,y,59+dx,y,4,ink)
+ }
+ let sway=Math.sin(t*2)*1.4,lean=casting*9-haul*6+sway
+ let sx=lean-14,sy=-96+sway
+ c.save();c.translate(lean,sway)
+ oval(-5,-85,33,39,ink);oval(-6,-86,31,36,coat)
+ oval(-2,-106,34,16,trim);oval(-1,-111,32,13,cap)
+ poly('#615136',-29,-104,-14,-112,1,-98,13,-109,21,-103,25,-56,-28,-56)
+ poly('#b6ae64',-25,-102,-16,-109,0,-93,11,-105,19,-101,21,-60,-25,-60)
+ line(3,-95,5,-59,3,'#fff3ae')
+ rect(-21,-80,19,16,'#68613d');rect(-22,-81,21,7,'#ebcf83');oval(-12,-77,2,2,ink)
+ c.save();c.translate(-1,-142);c.rotate(.045+casting*.08-haul*.11);face(t,phase==='land'||phase==='end');c.restore()
+ c.restore()
+ let angle=-.6+casting*.67-haul*.46,dx=Math.cos(angle),dy=Math.sin(angle)
+ let ax=42+lean+8*casting,ay=-99+casting*9-haul*10
+ let bendBy=haul*(24+loadNow*.56)+(phase==='bite'&&rig===2?36:0)+(phase==='nibble'?7:0)
+ let tx=ax+dx*149+haul*29,ty=ay+dy*149+bendBy
+ let midX=ax+dx*85,midY=ay+dy*88-10-haul*17
+ function rod(p){let u=1-p;return [u*u*ax+2*u*p*midX+p*p*tx,u*u*ay+2*u*p*midY+p*p*ty]}
+ let v=rod(0)
+ for(let j=1;j<=28;j++){
+  let z=rod(j/28)
+  line(...v,...z,5.8-j*.13,j%7===0?'#ffc551':ink)
+  if(j%7===0)oval(z[0],z[1]+2,2,3,ink)
+  v=z
+ }
+ line(ax-40*dx,ay-40*dy,ax+dx*8,ay+dy*8,9,ink)
+ line(ax-36*dx,ay-36*dy,ax,ay,5,'#bd7242')
+ let rx=ax+3,ry=ay+20
+ line(ax-13,ay+8,rx,ry,6,ink);oval(rx,ry,13,13,ink);oval(rx,ry,10,10,'#b6dad0');oval(rx,ry,7,7,trim)
+ let gripX=rx-17*Math.cos(retrieve),gripY=ry-15*Math.sin(retrieve)
+ oval(rx,ry,3,3,coat);line(rx,ry,gripX,gripY,4,ink)
+ bend(14+lean,sy,19,-76,ax,ay,18,trim);oval(ax,ay,9,9,skin)
+ bend(sx,sy,-12,-57,gripX,gripY,23,ink);bend(sx,sy,-12,-57,gripX,gripY,18,coat)
+ oval(sx,sy+5,7,7,trim);oval(sx+1,sy+5,4,2,'#fff8da');poly('#fff8da',sx-2,sy+5,sx-5,sy+3,sx-5,sy+7)
+ oval(gripX-4,gripY+1,8,10,trim);oval(gripX,gripY,8,8,skin);oval(gripX+3,gripY-5,5,3,shade)
+ c.restore();return [px+tx,py+ty]
+}
+function spray(x,y,p){
+ if(p<=0||p>=1)return
+ c.save();c.globalAlpha=1-p*p
+ for(let j=0;j<16;j++){
+  let speed=45+(j*47)%75
+  oval(x+(j%2?1:-1)*(9+j*4)*p,y-speed*p*(1-p)*3,2+j%3,3+j%5,j%3?'#edffec':'#83ede2',j%2?.5:-.5)
+ }
+ c.beginPath();c.ellipse(x,y,12+68*p,3+11*p,0,0,2*pi);c.strokeStyle='#d2fff3';c.lineWidth=3;c.stroke();c.restore()
+}
+function playScene(ms){
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let t=still?0:ms/1000,age=still?4:Math.max(0,(ms-castAt)/1000)
+ let casting=phase==='swing'?-power:phase==='wait'?-launch+(.55+launch)*smooth((age-.08)/.35)-.55*smooth((age-.43)/.35):0
+ if(still)casting=0
+ let fighting=phase==='fight',haul=fighting?1:0
+ let u=still?2:(ms-runAt)/1000,retrieve=still?0:smooth((ms-windAt)/480)*2*pi
+ let error=launch?(launch-goal)*110:0;let x=[175,480,785][spot],fx=x+69+offset,fy=(spot===1?193:264)-error*.5,px=x-66
+ if(opening){
+  c.save();c.translate(630,338);c.scale(1.36,1.36);let end=person(t,0,0,0,0,0);c.restore()
+  idleFloat(630+end[0]*1.36,338+end[1]*1.36,882,267,t)
+  return
+ }
+ let tipPos=person(t,px,352,casting,retrieve,haul)
+ let [tx,ty]=tipPos
+ if(phase==='wait'||phase==='nibble'||phase==='bite'){
+  let p=smooth((age-.34)/.45),Y=fy+Math.sin(t*4)*2+(phase==='bite'?22:phase==='nibble'?6:0)
+  let X=tx+(fx-tx)*p-wind*14*p*(1-p),yy=ty+21+(Y-ty-21)*p-(overhead?385:145)*p*(1-p)
+  bend(tx,ty,(tx+X)/2+7,(ty+yy)/2+8,X,yy,1.8,'#fff8df')
+  spray(fx,fy,(age-.79)/.47)
+  if(rig!==2&&phase!=='bite'){rect(X-4,yy-24,8,23,'#ff4422');rect(X-4,yy-16,8,6,'#ffffff');oval(X,yy,shape?10:5,shape?8:11,'#173c37')}
+  else if(p<1)oval(X,yy,7,6,'#79442b')
+  if(phase==='bite'){
+   spray(fx,fy,still?2:(ms-bitAt)/520)
+   const ring=still?1:Math.min(1,(ms-bitAt)/680)
+   c.save()
+   c.beginPath();c.ellipse(fx,fy,26+ring*18,9+ring*6,0,0,2*pi)
+   c.strokeStyle='#153e35';c.lineWidth=7;c.stroke()
+   c.strokeStyle='#ffdf79';c.lineWidth=3;c.stroke()
+   const labelX=Math.max(75,Math.min(885,fx))
+   oval(labelX,fy-33,67,26,'#123e35');oval(labelX,fy-33,64,23,'#ffda70')
+   c.fillStyle='#123e35';c.font='bold 31px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText('BITE!',labelX,fy-33)
+   c.restore()
+  }
+ }else if(phase==='net'){netScene(px,tx,ty,ms)}else if(fighting){
+  let q=$('distance').value/(boss()?5:3),jump=still?0:Math.max(0,Math.sin(Math.min(1,Math.max(0,u/.85))*pi))
+  let X=fx+8-24*q+positionAt(ms)*32+Math.sin(t*5)*8,Y=fy-jump*(boss()?112:65)
+  oval(X,fy,45,11,'#0b403e66')
+  let turn=(u-.42)*2.1,sz=boss()?1.18:.87
+  if(jump<=.03){c.save();c.globalAlpha=.67;c.translate(X,fy);c.scale(side<0?-.7:.7,.7);paintFish(caught);c.restore()}if(jump>.03){
+   c.save();c.translate(X,Y);c.rotate(turn);c.scale(-sz,sz);paintFish(caught,Math.sin(t*15));c.restore()
+  }
+  let lip=jump>.03?53*sz:0;line(tx,ty,X-Math.cos(turn)*lip,Y-Math.sin(turn)*lip,2,'#fffce1')
+  spray(X,fy,u/.5);spray(X,fy,(u-.77)/.55)
+ }else if(phase==='land'){
+  line(px+64,331,fx,fy,7,'#172d32');oval(fx,fy,70,38,'#193735');oval(fx,fy,64,33,'#80b7ae')
+  c.save();c.translate(fx+3,fy);paintFish(caught);c.restore()
+ }else if(['lineup','swing','aim','wild','setup'].includes(phase))idleFloat(tx,ty,tx+3,ty+55,t);else idleFloat(tx,ty,fx+12,fy,t)
+}
+function idleFloat(tx,ty,x,y,t){
+ let Y=y+Math.sin(3*t)*2
+ bend(tx,ty,tx+13,(ty+Y)/2,x,Y,1.6,'#fffee9dc')
+ oval(x,Y,19,4,'#a7f9ef8c');oval(x,Y,5,8,'#142e38');rect(x-3,Y-21,6,17,'#fff9dd');rect(x-3,Y-22,6,9,'#ec4629')
+}
+
+function draw(t){
+ underwater(t)
+ if(!opening)paintBuddy(t)
+ if(view.naturalWidth)c.drawImage(view,0,0,960,380);else c.drawImage(bg,0,0);
+ conditions(t);wildlife(t);waterSigns(t)
+ if(phase==='swing'&&!relaxed){power=.5-.5*Math.cos((t-startTime)/(adventure&&level>=4?680:485));showPower()}
+ let x=[175,480,785][spot],y=264,move=matchMedia('(prefers-reduced-motion: reduce)').matches?0:t/650
+ for(let i=0;i<6;i++)oval(80+i*153+Math.sin(move+i)*23,248+23*Math.cos(i*3+move*.3),24,6,'#103e382f',.15)
+ for(let i=0;i<3;i++){let a=(move*7+i*12)%36;c.strokeStyle='#f8ffdc99';c.lineWidth=1.5;c.beginPath();c.ellipse(x+52,y,a+3,a*.29,0,0,2*pi);c.stroke()}
+ playScene(t);guideCast()
+}
+function animate(t){tick(t);if($('passport').hidden&&t-prev>30){draw(t);prev=t}requestAnimationFrame(animate)}requestAnimationFrame(animate)
+const quiz=[
+['Which fish has olive-green sides and rounded fins?','Tench','Perch','Bream','Tench often have a small red eye too.'],
+['Which fish often feeds in a shoal on the lake bed?','Bream','A kingfisher','A frog','Bream often feed together near the bottom.'],
+['Which fish has dark vertical bars and reddish lower fins?','Perch','Tench','Bream','Look for the stripes on a perch.'],
+['Why wet your hands before touching a fish?','Protect its slimy coating','Make it shiny','Weigh it','The slippery layer helps protect the fish.'],
+['Where should you keep a fish while unhooking it?','Low over a wet mat','High for a photo','On dry gravel','Keep it supported and ask an adult for help.'],
+['Your line gets tangled near the bank. What now?','Stay on land and ask an adult','Wade in','Lean over the edge','Never enter the lake for tackle.'],
+['Before you cast, what should you check?','Behind you and overhead','Only the water','Your score','Look for people, branches and overhead cables.'],
+['What should happen to discarded fishing line?','Take it home safely','Leave it in reeds','Drop it in the lake','Loose line can trap wildlife.'],
+['Which bite signal do you watch on a feeder rod?','The flexible rod tip','The handle','The landing net','A pull on the line can bend the tip.']]
+function button(t,fn,cls='',parent=panel){let b=document.createElement('button');b.textContent=t;b.className=cls;b.onclick=fn;parent.append(b);return b}
+let stepIndex=0
+function compact(){return matchMedia('(max-width:680px)').matches}
+function showStep(i,focus=false){
+ stepIndex=i
+ let labels=[spots[spot],rigs[rig]||'Choose',bait[food]||'Choose']
+ for(let j=0;j<3;j++){
+  let tab=$('step'+j)
+  tab.setAttribute('aria-pressed',i===j)
+  tab.onclick=()=>showStep(j)
+  $('choice'+j).textContent=labels[j]
+  $('group'+j).className='stepBody'+(i===j?' active':'')
+ }
+ let nextButton=$('compactNext'),last=i===2
+ nextButton.hidden=last&&rig>=0
+ nextButton.textContent=last?'Back to tackle':i===0?'Next: Choose tackle →':'Next: Choose bait →'
+ const cast=$('setupCast');cast.hidden=!last||rig<0||food<0
+ nextButton.disabled=i===1&&rig<0
+ nextButton.onclick=()=>showStep(last?1:i+1,true)
+ if(focus){const heading=$('group'+i).querySelector('h3');heading.focus({preventScroll:true});$('steps').scrollIntoView({block:'nearest'})}
+}
+function framePlay(state){
+ $('game').setAttribute('data-phase',state)
+ if(opening||state==='setup'&&!casts)return
+ requestAnimationFrame(()=>{
+  if(opening||phase!==state||!$('passport').hidden)return
+  let scene=$('surface'),rect=scene.getBoundingClientRect(),end=panel.getBoundingClientRect().bottom
+  if(compact()&&(rect.top<0||end>window.innerHeight||window.frameElement))scene.scrollIntoView({block:'start',behavior:'instant'})
+ })
+}
+function fullscreenControls(){
+ const root=document.documentElement
+ if(!root?.requestFullscreen||!document.fullscreenEnabled)return
+ function update(){
+  for(let id of ['full','expand']){
+   $(id).hidden=false
+   $(id).textContent=document.fullscreenElement?'Exit full screen':'Full screen'
+   $(id).onclick=async()=>{
+    try{
+     if(document.fullscreenElement)await document.exitFullscreen()
+     else await root.requestFullscreen()
+    }catch{$(id).textContent='Full screen unavailable'}
+   }
+  }
+ }
+ document.addEventListener('fullscreenchange',update);update()
+}
+fullscreenControls()
+
+function screen(state,html){clearTimeout(timer);phase=state;framePlay(state);$('openPass').disabled=['lineup','wild','swing','aim','wait','bite','nibble','fight','net','land'].includes(state);panel.innerHTML=html;$('pegs').replaceChildren();$('score').textContent='★ '+points+' pts';pathBar();book();chatterState();showWater();weatherUI();draw(performance.now())}
+const layers=['Shallow','Midwater','Lake bed'],hooks=['18 · small','14 · medium','10 · large'],floats=['Slim','Rounded'],feeding=[2,2,1,0,1,2]
+let manual=false,hookSize=0,layer=0,shape=0,depthMiss='',kitPoints=0
+function plan(){
+ return [food<0?1:[1,0,target===5?2:1,1][food],rig===1?1:0,rig===2?2:feeding[target]]
+}
+function guideRig(){[hookSize,shape,layer]=plan()}
+function rigDepth(){return rig===2?2:layer}
+function illustrate(b,id,j){
+ if(id==='pegs')return
+ let art=''
+ const water='<path d="M4 30 Q12 25 21 30T39 30T60 30V39H4Z" fill="#5cbdb4"/><path d="M11 34h12m9 1h19" stroke="white"/>'
+ if(id==='place')art=[
+ '<ellipse cx="32" cy="26" rx="24" ry="8" fill="#4a8d46"/><path d="M32 25Q11 22 16 11L27 16L32 5L37 16L48 11Q52 23 32 25" fill="#fff4ea"/><circle cx="32" cy="20" r="5" fill="#ffaa3a"/>',
+ '<path d="M5 15Q16 7 26 15T46 15T59 15V35H5Z" fill="#347c98"/><path d="M32 5V27M25 20L32 27L39 20" fill="none" stroke="#fff4c0" stroke-width="4"/>',
+ '<path d="M21 32Q18 12 42 11" stroke="#845831" stroke-width="6" fill="none"/><path d="M7 23Q7 1 31 3Q57 1 56 27L49 20L45 26L40 17L35 23L28 15L13 28Z" fill="#58984e"/><path d="M15 20Q16 10 26 8M35 7Q47 9 49 17" fill="none" stroke="#b3d875" stroke-width="3"/>'
+ ][j]+water
+ if(id==='rig'||id==='floatPick')art=j===2?'<g transform="rotate(20 32 21)"><rect x="18" y="6" width="28" height="31" rx="5" fill="#dea352" stroke="#27413e" stroke-width="3"/><path d="M25 6V37M32 6V37M39 6V37M18 16H46M18 26H46" stroke="#27413e" stroke-width="2"/></g>':water+'<g transform="rotate(21 32 22)"><path d="M32 3V39" stroke="#143932" stroke-width="3"/><ellipse cx="32" cy="23" rx="'+(j?10:5)+'" ry="11" fill="#175346"/><path d="M32 4V12" stroke="#f55331" stroke-width="6"/><path d="M32 12v5" stroke="white" stroke-width="4"/></g>'
+ if(id==='food')art=[
+ '<path d="M9 30C19 45 39 3 19 10S18 40 40 26S48 5 56 14" fill="none" stroke="#943d32" stroke-width="10"/><path d="M9 29C19 44 39 2 19 9S18 39 40 25S48 4 56 13" fill="none" stroke="#ff9072" stroke-width="6"/>',
+ [16,32,48].map((x,k)=>'<g transform="translate('+x+' 21) rotate('+(k%2?22:-23)+')"><ellipse rx="6" ry="14" fill="#fff1bd" stroke="#a36634" stroke-width="2"/><path d="M-5 -4H5M-5 1H5M-5 6H5" stroke="#deae62"/></g>').join(''),
+ [14,31,48].map((x,k)=>'<g transform="translate('+x+' '+(k===1?15:25)+')"><rect x="-10" y="-10" width="20" height="19" rx="7" fill="#ffcd24" stroke="#b77616" stroke-width="2"/><ellipse cy="-5" rx="6" ry="2" fill="#fff2a9"/></g>').join(''),
+ '<path d="M14 34V19Q4 6 24 5Q56 0 52 16L48 20V34Z" fill="#ffefbd" stroke="#b9702e" stroke-width="5"/><path d="M22 15L28 12M36 23L40 22" stroke="#dfb676" stroke-width="3"/>'
+ ][j]
+ if(id==='hookPick')art='<g transform="translate(32 19) scale('+[.68,.86,1][j]+')" stroke="#244d48" stroke-width="4" fill="none"><circle cx="-8" cy="-13" r="3"/><path d="M-8 -9V8C-8 24 15 23 12 0L10 -4"/></g>'
+ if(id==='layerPick')art='<rect x="4" y="3" width="56" height="36" rx="6" fill="#348896"/><path d="M4 12H60M4 25H60" stroke="#85cec6"/><path d="M32 3V'+(9+j*12)+'" stroke="white"/><circle cx="32" cy="'+(9+j*12)+'" r="5" fill="#ffda54" stroke="#173e39"/>'
+ let icon=document.createElement('span');icon.className='gearArt';icon.setAttribute('aria-hidden','true')
+ icon.innerHTML='<svg viewBox="0 0 64 42" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg>';b.prepend(icon)
+}
+
+function boxView(){
+ if(!manual)guideRig()
+ let ready=rig>=0&&food>=0
+ $('box').hidden=!ready
+ if(!ready)return
+ let feeder=rig===2,z=rigDepth(),y=[50,103,153][z],want=plan()
+ $('boxTitle').textContent='Tackle box · '+(manual?'My rig':'Guided')
+ $('kitPreview').innerHTML='<svg viewBox="0 0 320 190" role="img" aria-label="Bait at '+layers[z]+'"><defs><linearGradient id="pool" x2="0" y2="1"><stop stop-color="#6ecaba"/><stop offset="1" stop-color="#115457"/></linearGradient></defs><rect width="320" height="190" rx="14" fill="url(#pool)"/><path d="M0 172 Q80 165 180 176 T320 170 V190 H0" fill="#354f3e"/><path stroke="#e6fff3" stroke-width="2" d="M113 0V'+y+'"/>'+
+ (feeder?'<path stroke="#ffe6a2" d="M113 153H60"/><rect x="40" y="143" width="34" height="25" fill="#aa7849" stroke="#123435" stroke-width="4" stroke-dasharray="5 2"/>':'<ellipse cx="113" cy="22" rx="'+(shape?11:5)+'" ry="14" fill="#183831"/><path d="M113 2V16" stroke="#ff6235" stroke-width="6"/>')+
+ '<g transform="translate(113 '+y+') scale('+[.65,.88,1.1][hookSize]+')"><path d="M0 -12V4 C0 19 20 18 18 2" fill="none" stroke="#132d35" stroke-width="3"/><ellipse rx="7" ry="9" fill="'+['#fc8369','#ffe1b2','#ffd236','#fff8df'][food]+'"/></g>'+
+ layers.map((l,i)=>'<text x="175" y="'+[54,107,157][i]+'" font-family="system-ui" font-weight="bold" font-size="15" fill="'+(i===z?'#fff4a4':'white')+'">'+(i===z?'● ':'')+l+'</text>').join('')+'</svg>'
+ for(let [id,list,val] of [['hookPick',hooks,hookSize],['floatPick',floats,shape],['layerPick',layers,z]]){
+  let el=$(id);el.replaceChildren()
+  list.forEach((v,j)=>{
+   let b=button(v,()=>{manual=true;if(id==='hookPick')hookSize=j;else if(id==='floatPick')shape=j;else layer=j;boxView();$(id).children[j].focus({preventScroll:true})},'',el)
+   illustrate(b,id,j);b.setAttribute('aria-pressed',j===val)
+  })
+ }
+ $('floatSection').hidden=feeder
+ $('autoKit').onclick=()=>{manual=false;boxView()}
+ let clue=feeder?'The feeder takes food down to the lake bed. Watch the rod tip.':shape?'A rounder float body helps with stability.':'A slim float helps show delicate bites.'
+ let advice=z!==feeding[target]?'Look for '+fish[target][0].toLowerCase()+' feeding '+['near the surface','in midwater','near the bottom'][feeding[target]]+' in this swim.':hookSize!==want[0]?'Try size '+hooks[want[0]].split(' ')[0]+' for this bait in the game.':!feeder&&shape!==want[1]?'Try the '+floats[want[1]].toLowerCase()+' float for this rig.':'Your set-up matches Rod’s plan for this bait and rig.'
+ $('kitAdvice').textContent=clue+' '+advice
+ $('readyRig').textContent='Size '+hooks[hookSize].split(' ')[0]+' · '+(feeder?'Feeder':floats[shape]+' float')+' · '+layers[z]
+}
+
+const optionNotes={place:['Shelter near the surface','Farther from the bank','Shade close to the bank'],rig:['Spot tiny bites','For bigger fish','Puts food near the lake bed'],food:['Wriggly bait','Small wriggly bait','Bright yellow kernels','Floats near the surface']}
+function setup(){stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
+ if(adventure)target=trail[level][0]
+ const tipShown=()=>adventure?missionHint:tip,clueData=fieldGuide[trail[level][0]]
+ const obs=adventure?'<p id=rodObservation tabindex=-1'+(rippleSeen?'':' hidden')+'><b>Rod spotted it too.</b> '+clueData.observation+'</p>':''
+ const heading=adventure?'<small>Attempt '+(tries+1)+'</small><h2>Catch '+nameOf(target)+'</h2><p>'+trail[level][3]+'</p><div id=equipment></div>':'<div class=row><b class=label>Cast '+(casts+1)+' of 6</b><label>Target <select id=target>'+fish.map((f,i)=>'<option '+(i===target?'selected':'')+'>'+f[0]+'</option>').join('')+'</select></label></div>'
+ screen('setup',heading+obs+'<p id=hint></p><div id=steps><button id=step0>1 · Spot<span id=choice0></span></button><button id=step1>2 · Tackle<span id=choice1></span></button><button id=step2>3 · Bait<span id=choice2></span></button></div><div id=group0 class=stepBody><h3 tabindex="-1">1. Pick a fishing spot</h3><p>Choose where to cast. You can also tap a spot on the lake.</p><div class=options id=place></div></div><div id=group1 class=stepBody><h3 tabindex="-1">2. Choose your tackle</h3><p>A float bobs when a fish bites. With a feeder, watch the rod tip instead.</p><div class=options id=rig></div></div><div id=group2 class=stepBody><h3 tabindex="-1">3. Pick your bait</h3><p>Bait is what the fish tries to eat. Use the fish clue if you’re not sure.</p><div class=options id=food></div></div><button id=compactNext class="wide gold"></button><details id=box hidden><summary id=boxTitle></summary><div id=workbench><div><b class=label>Under the water</b><div id=kitPreview></div><div id=readyRig></div><p id=kitAdvice role=status></p><button id=autoKit>Let Rod set it up</button></div><div><b>Barbless hook size</b><div class=options id=hookPick></div><div id=floatSection><b>Float body</b><div class=options id=floatPick></div><b>Bait depth</b><div class=options id=layerPick></div><p class=safety>Higher numbers mean smaller hooks in this range. These are game examples. Ask an adult to help with real hooks and check local rules.</p></div></div></details>')
+ if(!adventure)$('target').onchange=e=>{target=e.target.selectedIndex;miss='';refresh();chatter('hello')}
+ function refresh(){
+ const hint=$('hint');hint.hidden=adventure&&!miss&&!tipShown();hint.textContent=miss||(tipShown()?fish[target][4]:'Find a '+fish[target][0].toLowerCase()+'. Choose your fishing spot, tackle and bait.')
+ for(let [id,list,key] of [['place',spots,spot],['rig',rigs,rig],['food',bait,food],['pegs',spots,spot]]){
+ let zone=$(id);zone.replaceChildren();list.forEach((v,i)=>{let b=button(v,()=>{if(id==='rig')rig=i;else if(id==='food')food=i;else spot=i;miss='';refresh();if(id==='pegs')showStep(0,true);chatter(tip&&id==='food'&&food===fish[target][3]?'snack':tip&&(id==='place'||id==='pegs')?'spot':'joke');if(id!=='pegs')$(id).children[i].focus({preventScroll:true})},'',zone);illustrate(b,id,i);if(optionNotes[id]){let note=document.createElement('span');note.className='optionNote';note.textContent=optionNotes[id][i];b.append(note)}b.setAttribute('aria-pressed',i===key);if(id==='pegs')b.style.left=[18,50,82][i]+'%'})}
+ kit();boxView();showStep(stepIndex);cast.textContent='Get ready to cast →'
+ }
+ const cast=button('Get ready to cast →',aimCast,'wide gold');cast.id='setupCast';let row=document.createElement('div');row.className='row';row.id='setupTools';panel.append(row)
+ const clue=button(tipShown()?'Hide fish clue':'Show fish clue',()=>{if(adventure)missionHint=!missionHint;else tip=!tip;miss='';clue.textContent=tipShown()?'Hide fish clue':'Show fish clue';clue.setAttribute('aria-expanded',tipShown());refresh()},'',row)
+ clue.setAttribute('aria-controls','hint');clue.setAttribute('aria-expanded',tipShown());
+ const pace=button(relaxed?'Bite timer: off':'Bite timer: on',()=>{relaxed=!relaxed;pace.textContent=relaxed?'Bite timer: off':'Bite timer: on';pace.setAttribute('aria-pressed',!relaxed);paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.'},'',row)
+ pace.setAttribute('aria-pressed',!relaxed);pace.setAttribute('aria-describedby','paceHelp');
+ const paceHelp=document.createElement('small');paceHelp.id='paceHelp';paceHelp.style.cssText='display:block;text-transform:none;letter-spacing:0;margin-top:4px';paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.';panel.append(paceHelp);refresh()
+}
+const biteIcons={
+ wait:'M4 16q4-4 8 0t8 0M4 20q4-4 8 0t8 0M12 3v10M9 10h6',
+ nibble:'M4 8q4-3 8 0t8 0M4 16q4-3 8 0t8 0M12 2v3',
+ bite:'M12 20V4m-6 6 6-6 6 6'
+}
+function castSignal(state,title,line){
+ $('castIcon').setAttribute('d',biteIcons[state])
+ $('castTitle').textContent=title
+ $('cue').textContent=line
+}
+function start(){
+ const match=f=>Number(f[1]===spot)+Number(f[2]===rig)+Number(f[3]===food)
+ let f=fish[target],n=match(f);caught=target;bonus=n*10
+ if(adventure){tries++;if(n<3)caught=-1}else if(n<3){let alt=fish.findIndex(g=>match(g)>=2);if(alt>=0&&alt!==target&&match(fish[alt])>n)caught=alt;else if(n<2||Math.random()<.43)caught=-1}
+ if(!manual)guideRig()
+ depthMiss=''
+ let wanted=plan()
+ kitPoints=manual&&hookSize===wanted[0]&&(rig===2||shape===wanted[1])&&rigDepth()===feeding[target]&&caught===target?10:0
+ if(manual&&caught===target&&rigDepth()!==feeding[target]){
+  depthMiss='Try '+layers[feeding[target]].toLowerCase()+' for '+fish[target][0].toLowerCase()+'.'
+  caught=-1
+ }
+ bonus+=kitPoints
+ castAt=performance.now()
+ waitMs=camera&&relaxed?3000:1100
+ nibbleMs=camera&&relaxed?2600:1250+Math.random()*1300
+ const focusCast=panel.contains(document.activeElement)
+ casts++;rivals();screen('wait','<div id=castSignal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id=castIcon></path></svg><div><b id=castTitle></b><p id=cue></p></div></div>')
+ castSignal('wait','Line in the water',rig===2?'Watch the rod tip for a steady pull.':'Watch the float. Wait for it to go under.')
+ let b=button('Wait for a bite…',()=>{if(phase==='bite')fight();else if(!relaxed)lost('A little early! Wait for the gold Lift button.')},'wide dark')
+ b.id='liftRod';b.disabled=relaxed
+ if(!relaxed)b.focus({preventScroll:true})
+ else if(focusCast)panel.focus({preventScroll:true})
+ const castInfo=document.createElement('small')
+ castInfo.id='castInfo';castInfo.textContent=spots[spot]+' · '+bait[food]+(accuracy?' · Accurate cast (+10 if landed)':'')
+ panel.append(castInfo)
+ if($('surface').getBoundingClientRect?.().top<0)$('surface').scrollIntoView({block:'start'})
+ timer=setTimeout(()=>{
+  phase='nibble';$('game').dataset.phase='nibble'
+  castSignal('nibble','Not yet',rig===2?'The tip twitched. Wait for a steady pull.':'The float bobbed. Wait for it to go under.')
+  timer=setTimeout(()=>{
+   if(depthMiss)return lost('Your bait missed the feeding fish. '+depthMiss+' Open the tackle box to change depth.')
+   if(caught<0)return lost('No bite this time. '+(spot!==f[1]?'Try the '+spots[f[1]].toLowerCase()+'. ':rig!==f[2]?'Try a different rig. ':'Swap your bait. ')+f[4])
+   bitAt=performance.now();phase='bite';$('game').dataset.phase='bite'
+   castSignal('bite','Bite!',(rig===2?'The tip bent.':'The float went under.')+(relaxed?' Lift when you’re ready.':' Lift within 3 seconds.'))
+   b.disabled=false;b.textContent='Lift the rod!';b.className='wide gold'
+   describeWater();ding(730)
+   if(!relaxed)timer=setTimeout(()=>lost('It slipped away. Try relaxed mode for unlimited time.'),3000)
+  },nibbleMs)
+ },waitMs)
+}
+function lost(msg){streak=0;screen('miss','<h2>One that got away</h2><p>'+msg+'</p>');button(adventure?'Retry mission':casts===6||derby&&!remaining?'See results':'Try another cast',next,'wide gold')}
+const extra=[
+['Which fish has an upturned mouth suited to feeding near the surface?','Rudd','Bream','Tench','Watch for rudd picking food off the top.'],
+['What helps you spot a roach?','Silver sides and reddish eyes','A long beak','Dark vertical stripes','Look for several clues together. Roach and rudd can look alike.'],
+['What are the little whiskers near a carp’s mouth called?','Barbels','Scales','Gills','Carp use these sensory organs to help find food.'],
+['A hooked fish surges away. What should you do?','Ease the pressure','Pull as hard as possible','Grab the line','Let the reel’s drag give line. Keep gentle contact.'],
+['What should be ready before your first cast?','A landing net and wet mat','A camera only','A dry towel for the fish','Get organised before you fish so you can return your catch quickly.'],
+['A duck swims towards your bait. What now?','Reel in and wait','Cast past its head','Feed it more bait','Keep lines and hooks away from birds.'],
+['Why try sweetcorn in cloudy water?','Its bright colour can stand out','It makes fish swim faster','Only tench eat it','Many different fish will take sweetcorn.'],
+['Why use a feeder?','To put feed near the hook bait','To weigh a fish','To keep the bait airborne','A feeder can carry a small helping of food to the lake bed.'],
+['What does a light float help you notice?','Small movements of the bait','The weight of the fish','The age of the fish','A sensitive float can show delicate bites.']]
+quiz.push(...extra)
+fish.push(['Rudd',0,0,3,'Little dimples on top by the lilies. Try a light float set shallow with a small flake of bread.','#d49938'],['Roach',1,0,1,'A shoal of silver fish is drifting over open water. Try a sensitive light float and a maggot.','#98b2ac'],['Common carp',2,1,2,'A broad golden back rolls near the shady margin. Try a strong float rig with sweetcorn, clear of branches.','#ba793e'])
+bait.push('Bread')
+const facts=['Tench have small reddish eyes and rounded fins. Bubbles can be a clue to fish feeding on the bottom.','Bream have deep, flat sides. A feeder can take loose feed down to a hungry shoal.','Perch have dark bars and spiny dorsal fins. Ask an adult to help you handle one.','An upturned mouth helps rudd pick food off the surface.','Look for silver flanks and a reddish eye. A light float helps show delicate bites.','Common carp have a full covering of scales and little sensory barbels near the mouth.']
+const saveKey='bac.firstcast.passport.v1'
+let persistent=false,selected=-1,landingScore=0
+function blankPass(){
+ return {counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
+}
+function loadPass(){
+ const data=blankPass()
+ try{
+  const value=JSON.parse(localStorage.getItem(saveKey)||'{}')
+  const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e13
+  for(const key of Object.keys(data)){
+   let x=value[key]
+   if(Array.isArray(data[key])?Array.isArray(x)&&x.length===6&&x.every(valid):valid(x))data[key]=x
+  }
+ }catch{}
+ return data
+}
+let recordBook=loadPass()
+function savePass(){
+ try{localStorage.setItem(saveKey,JSON.stringify(recordBook));persistent=true}catch{persistent=false}
+}
+function countAll(){return recordBook.counts.reduce((n,a)=>n+a,0)}
+function earned(){
+ const d=recordBook
+ return [
+ [countAll()>0,'First splash','Release your first fish.'],
+ [d.clean>0,'Gentle hands','Reel in a fish without a mistake.'],
+ [d.quiz>=6,'Nature detective','Get six fish features or quiz answers right across your trips.'],
+ [d.counts.every(Boolean),'Lake explorer','Collect all six species.'],
+ [d.completed>0,'Barry’s rival','Finish Adventure and beat Big Barry.'],
+ [d.perfect>0,'Golden six','Earn all six trophies in one Adventure.']
+ ]
+}
+function saveRelease(){
+ if(persistent)recordBook=loadPass()
+ let d=recordBook
+ d.counts[caught]++;d.best[caught]=Math.max(d.best[caught],landingScore)
+ if(cleanReel)d.clean++
+ savePass()
+}
+function saveAnswer(win){
+ if(persistent)recordBook=loadPass()
+ const d=recordBook
+ if(win)d.quiz++
+ if(boss()){
+  d.adventure=Math.max(d.adventure,points)
+  d.completed++
+  if(!d.date)d.date=Date.now()
+  if(trophies.length===6&&trophies.every(Boolean))d.perfect++
+ }
+ if(!derby&&!adventure&&casts===6)d.free=Math.max(d.free,points)
+ savePass()
+ return adventure?writeAdventure(level+1):'none'
+}
+function passNote(text){
+ const n=document.createElement('p');n.className='note';n.textContent=text;panel.append(n)
+}
+function showDetails(i){
+ selected=i
+ Array.from($('cards').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
+ let f=fish[i]
+ $('profile').innerHTML='<b>'+f[0]+' · Best catch '+recordBook.best[i]+' pts</b><p>'+facts[i]+'</p><b>Try in the game</b> · '+spots[f[1]]+' · '+rigs[f[2]]+' · '+bait[f[3]]
+ const profile=$('profile'),d=fieldGuide[i]
+ fieldDiagram(profile,i)
+ const fact=document.createElement('p');fact.textContent=d.feature+' · '+d.fact;profile.append(fact)
+ const ref=document.createElement('a');ref.id='fishRef';ref.href=speciesRef+d.source;ref.target='_blank';ref.rel='noopener noreferrer';ref.textContent='See real fish with the Canal & River Trust';profile.append(ref)
+}
+function passportTrail(){
+ const saved=readAdventure()?.saved
+ const here=adventure&&!opening?trophies:null
+ const medals=here??saved?.trophies??[]
+ const historical=!here&&!saved&&!!recordBook.completed
+ const count=historical?trail.length:medals.length
+ const list=$('passRouteStops')
+ $('passRouteCount').textContent=count+' of '+trail.length+' complete'
+ $('passRoute').open=false
+ list.replaceChildren()
+ trail.forEach((stop,i)=>{
+  const item=document.createElement('li'),icon=document.createElement('span'),text=document.createElement('div')
+  const title=document.createElement('b'),sub=document.createElement('small')
+  const species=i===5?'Big Barry':fish[stop[0]][0]
+  icon.setAttribute('aria-hidden','true')
+  icon.textContent=i<count?(medals[i]?'★':'✓'):String(i+1)
+  title.textContent=stop[1]
+  sub.textContent=species+' · '+(i<count?(medals[i]?'Trophy earned':'Complete'):i===count?'Next stop':'Ahead')
+  if(i===count)item.setAttribute('aria-current','step')
+  text.append(title,sub);item.append(icon,text);list.append(item)
+ })
+}
+function showPass(){
+ if($('openPass').disabled)return
+ let d=recordBook,unlocked=d.counts.filter(Boolean).length,awards=earned()
+ resetSpot();passportTrail();$('game').hidden=true;$('passport').hidden=false
+ $('startSpot').hidden=unlocked<2
+ $('spotIntroText').textContent=unlocked<2?'Collect two different fish cards to unlock a three-round challenge.':'Match three clues to fish you’ve caught. No timer and no effect on your Adventure.'
+ $('totals').innerHTML=[[countAll(),'Released'],[d.adventure,'Adventure best'],[d.free,'Free play best']].map(([v,l])=>'<div><strong>'+v+'</strong>'+l+'</div>').join('')
+ $('storage').textContent=persistent?'Records stay in this browser. Your name is used only for printing.':'Saving is unavailable. These records last until you close or reload this page.'
+ $('awardInfo').textContent=d.completed?'You outsmarted Big Barry! Print your certificate with a nickname or leave it blank.':'Finish all six Adventure missions to unlock your certificate.'
+ $('personalise').hidden=!d.completed
+ $('cardTitle').textContent='Fish cards · '+unlocked+' / 6'
+ $('cards').replaceChildren()
+ $('profile').textContent='';passportComparison()
+ fish.forEach((f,i)=>{
+  let item=button(f[0],()=>showDetails(i),'',$('cards'))
+  item.disabled=!d.counts[i];item.prepend(portrait(i))
+  let count=document.createElement('span');count.textContent=d.counts[i]?d.counts[i]+' released':'Release to collect';item.append(count)
+ })
+ if(unlocked)showDetails(d.counts[selected]?selected:d.counts.findIndex(Boolean))
+ $('badgeTitle').textContent='Badges · '+awards.filter(a=>a[0]).length+' / 6'
+ $('badges').innerHTML=awards.map(([ok,title,desc])=>'<div class="'+(ok?'won':'locked')+'"><span>'+(ok?'★':'☆')+'</span><b>'+title+'</b><p>'+(ok?'Earned! ':'')+desc+'</p></div>').join('')
+ $('back').focus()
+}
+function openCertificate(){
+ if(!recordBook.completed||$('openPass').disabled)return
+ showPass()
+ const box=$('awardBox')
+ box.focus({preventScroll:true});box.scrollIntoView({block:'nearest',behavior:'instant'})
+}
+function closePass(){
+ resetSpot();$('nickname').value='';$('recipient').textContent=''
+ $('passport').hidden=true;$('game').hidden=false;if(opening){refreshWelcome();$('begin').focus()}else $('openPass').focus()
+}
+$('back').onclick=$('returnGame').onclick=closePass
+$('openPass').onclick=showPass
+$('erase').onclick=()=>{
+ if(!confirm('Clear all passport records and the saved Adventure in this browser?'))return
+ try{localStorage.removeItem(saveKey);localStorage.removeItem(adventureKey)}catch{}
+ ownedAdventure=null;recordBook=blankPass();selected=-1;savePass();reset();closePass();if(opening)refreshWelcome();else if(adventure)writeAdventure(0,true)
+}
+$('printAward').onclick=()=>{
+ if(!recordBook.completed)return
+ $('recipient').textContent=$('nickname').value.trim().slice(0,24)||'Junior Angler'
+ $('awardDate').textContent='Adventure completed on '+new Date(recordBook.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+ $('certFish').replaceChildren()
+ fish.forEach((f,i)=>{
+  let slot=document.createElement('div');slot.textContent=f[0];slot.prepend(portrait(i));$('certFish').append(slot)
+ })
+ document.body.classList.add('awarding')
+ window.print()
+}
+if(typeof window!=='undefined')window.addEventListener('afterprint',()=>{
+ document.body.classList.remove('awarding');$('recipient').textContent='';$('nickname').value=''
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('passport').hidden){if(!$('spotPanel').hidden)leaveSpot();else closePass()}})
+$('awardLake').src=view.src
+savePass()
+
+let sound=false,audio,accuracy=0,aim=0,startTime=0,delta=0,prize=0,rounds=0
+bag=fish.map(()=>0)
+function ding(hz){if(!sound)return;try{audio=audio||new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=hz;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.3);o.start();o.stop(audio.currentTime+.31)}catch{}}
+function portrait(i){
+let old=c,art=document.createElement('canvas');art.width=310;art.height=148;art.className='portrait';art.setAttribute('aria-label',fish[i][0]);c=art.getContext('2d');c.translate(151,78);c.scale(2,2);paintFish(i);c=old;return art}
+function paintFish(i,beat=0){
+const h=[23,29,20,23,19,26][i],t=fish[i][5],fin=['#405637','#526458','#dc622c','#df4f23','#be553a','#7f4924'][i]
+poly(fin,-29,0,-62+5*beat,-20+7*beat,-54,7*beat,-62+5*beat,20+7*beat);if(i===0){c.beginPath();c.moveTo(-20,-h+4);c.quadraticCurveTo(-12,-h-21,13,-h+6);c.fillStyle=fin;c.fill()}
+ else poly(i===2?'#436a47':fin,-20,-h+4,-5,-h-9,18,-h+5)
+oval(4,0,49,h,grad(-h,h,'#183d33',t));oval(5,3,46,h-4,grad(-h,h,t,'#ffe6a7'))
+if(i===5&&boss()){poly('#ffda45',12,-22,9,-33,19,-27,25,-36,31,-27,40,-33,37,-20);oval(25,-26,2,3,'#cd4833')}
+for(let k=-3;k<4;k++)for(let j=-2;j<3;j++)if(k*k+j*j<12)oval(k*9+(j%2)*4,j*6,3,2,'#ffffff38')
+if(i===2)for(let k=-2;k<3;k++)poly('#183128e0',k*10-4,-15,k*10+3,-16,k*10+1,10,k*10-2,8)
+if(i===5)for(let row=-2;row<=2;row++)for(let j=-3;j<=3;j++){let x=j*10+(row%2)*5,y=row*6;c.beginPath();c.arc(x,y,5,-1.1,1.1);c.strokeStyle='#95603a96';c.lineWidth=.9;c.stroke()}
+poly(fin,16,4,1,15+4*beat,7,4);poly(fin,-12,h-3,-22,h+6,-3,h-3)
+oval(36,-5,5,5,i===4||i===0?'#ef7436':'#ffdd79');oval(36,-5,3,3,'#132e2c');oval(37,-6,1,1,'white')
+line(43,4,53,i===3?-3:3,1.5,'#5f422d');if(i===5){line(50,4,57,13,1.7,'#593822');line(46,5,48,13,1.5,'#593822')}}
+function book(){
+ $('log').replaceChildren()
+ fish.forEach((f,i)=>{let item=button('',()=>{target=i;rig=food=-1;setup()},'', $('log'));item.disabled=adventure||phase!=='setup';item.append(portrait(i));let txt=document.createElement('span');txt.textContent=f[0]+(bag[i]?' × '+bag[i]:'');item.append(txt);if(bag[i])item.className='found'})
+}
+
+let overhead=false,power=0,goal=0,duckAt=-10000,lastSong=0,launch=0
+function wildlife(ms){
+ let still=matchMedia('(prefers-reduced-motion: reduce)').matches,t=still?0:ms/1000
+ let x=[244,549,854][spot],y=spot===1?193:264
+ if(phase==='lineup'||phase==='aim'||phase==='swing'){
+  for(let r of [36,23,9]){c.beginPath();c.ellipse(x,y,r,r*.43,0,0,2*pi);c.strokeStyle=r===23?'#103f34':'#fff491';c.lineWidth=4;c.stroke()}
+ }
+ let block=phase==='wild',away=still?1:smooth((ms-duckAt)/850)
+ let dx=block?x:['aim','swing'].includes(phase)?x+(spot===2?-1:1)*away*173:90+(t*24)%770
+ if(block||phase==='aim'||phase==='swing'&&away<1||opening||phase==='setup'){
+  c.save();c.translate(dx,(block||['aim','swing'].includes(phase)?y:179)+2*Math.sin(t*3));if(spot===2&&!opening)c.scale(-1,1)
+  for(let j=0;j<3;j++){
+   c.save();if(j)c.translate(-37*j-17,6+j*4);if(j)c.scale(.54,.54)
+   oval(-8,4,40,4,'#e1ffef91');oval(0,-4,28,13,j?'#ffce55':'#e4dfc7');oval(-6,-7,18,8,j?'#c18438':'#66534c')
+   oval(17,-11,10,12,j?'#ffca56':'#863b23');oval(18,-18,9,3,'#fff7dc');oval(19,-25,12,12,j?'#ffda64':'#09503e')
+   poly('#ffae32',27,-26,44,-22,27,-19);oval(23,-28,2,2,'#122526');c.restore()
+  }c.restore()
+ }
+ if(!['setup','end'].includes(phase)&&!opening)return
+ let a=(t*109)%1220-110,b=94+28*Math.sin(t*1.7)
+ c.save();c.translate(a,b);poly('#0e5573',-43,-8,-9,6,0,0);oval(0,0,24,11,'#f69735');oval(16,-8,12,11,'#055f90')
+ poly('#172c35',24,-10,52,-6,23,-5);oval(20,-10,2,2,'#fffbca')
+ oval(-5,-5,27,9,'#079ece',Math.sin(t*16)*.96);c.restore()
+ let d=430+Math.sin(t*1.4)*101,h=117+Math.cos(t*3)*22
+ for(let s of [-1,1])for(let q of [-1,1])oval(d+10*s,h+5*q,14,3,'#eafffee6',s*q*(.4+Math.sin(t*31)*.24))
+ oval(d,h,3,14,'#063933');oval(d,h-10,5,5,'#00c9c1')
+ let p=(t%8)/1.2
+ if(p<1&&!still){oval(355,221-Math.sin(pi*p)*13,22,9,'#355947');spray(355,221,p)}
+ if(sound&&audio&&ms-lastSong>7400&&!document.hidden){
+  lastSong=ms
+  for(let i=0;i<3;i++){
+   let o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+i*.18
+   o.connect(g);g.connect(audio.destination);o.frequency.setValueAtTime(1620+i*130,at);o.frequency.exponentialRampToValueAtTime(2730,at+.12)
+   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.016,at+.025);g.gain.linearRampToValueAtTime(0,at+.14);o.start(at);o.stop(at+.15)
+  }
+ }
+}
+function aimCast(){
+ if(casts%3===0){
+  screen('wild','<small>Wildlife watch</small><h2>Ducklings in your swim!</h2><p id=safe>How can you keep the family safe?</p>')
+  button('Wait for them to swim clear',()=>{duckAt=performance.now();chooseCast()},'wide gold')
+  button('Cast just past them',()=>{$('safe').textContent='A bird could swim into your line. Give the whole family space before you cast.'},'wide')
+ }else chooseCast()
+ $('surface').scrollIntoView?.({block:'nearest'})
+}
+function chooseCast(){
+ screen('aim','<small>Look behind you and overhead first</small><h2>'+ (spot===1?'Reach the deep water':'Land softly near the bank')+'</h2><p>Check for people, branches and power lines. Look for the gold rings.</p><p id=advice>Short swings give close control. Overhead casts give more reach in open space.</p>')
+ for(let i=0;i<2;i++)button(i?'Overhead cast · longer reach':'Gentle swing · close control',()=>{
+  if(Boolean(i)!==(spot===1)){$('advice').textContent=i?'Save the big cast for open water. Try a gentle swing to avoid overshooting.':'That suits a nearby spot. Try an overhead cast for the distant rings.';return}
+  overhead=!!i;goal=overhead?.74:.32;power=0;startTime=performance.now()
+  direction()
+ },'wide')
+ button('Change setup',setup,'wide')
+}
+let bearing=0,wind=0,offset=0
+function baseX(){return [244,549,854][spot]}
+function adjust(n){
+ bearing=Math.max(-5,Math.min(5,Math.round(n)))
+ offset=(bearing+wind)*14
+ const risk=Math.abs(offset)>=49
+ $('readout').textContent=(bearing===0?'Straight':Math.abs(bearing)+(bearing<0?' left':' right'))+' · '+(risk?'Blocked by reeds':Math.abs(offset)<=14?(offset?'Inside ring':'Bullseye'):offset>0?'Aim further left':'Aim further right')
+ $('lock').disabled=Math.abs(offset)>14
+ $('lock').textContent=Math.abs(offset)>14?'Move the white dot into the rings':'Aim set: Build your swing →'
+ draw(performance.now())
+}
+function direction(){
+ wind=nextWind()
+ bearing=0;offset=wind*14
+ screen('lineup','<small>'+weatherCopy(wind)+'</small><h2>Aim at the gold rings</h2><p>'+(wind?'The wind pushes your bait '+(wind>0?'right. Aim a little left':'left. Aim a little right')+' to get the white dot back into the rings.':'There’s no wind to push the bait sideways. Line the white dot up with the rings.')+' Tap the lake or use the arrows.</p><div class=row><button id=west aria-label="Aim left">◀ Left</button><b id=readout aria-live=polite></b><button id=east aria-label="Aim right">Right ▶</button></div><button id=lock class="wide gold"></button>')
+ $('west').onclick=()=>adjust(bearing-1)
+ $('east').onclick=()=>adjust(bearing+1)
+ $('lock').onclick=()=>{if(Math.abs(offset)<=14)swingNow()}
+ button('Change setup',setup,'wide')
+ adjust(0)
+ $('surface').scrollIntoView?.({block:'nearest'})
+}
+lake.onclick=e=>{
+ if(phase!=='lineup')return
+ let box=lake.getBoundingClientRect()
+ adjust(((e.clientX-box.left)*960/box.width-baseX())/14)
+}
+document.addEventListener('keydown',e=>{
+ if(phase!=='lineup'||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault();adjust(bearing+(e.key==='ArrowLeft'?-1:1))
+})
+function guideCast(){
+ if(!['lineup','swing','wait','nibble','bite'].includes(phase))return
+ let x=baseX(),y=spot===1?193:264
+ for(let side of [-1,1])for(let j=0;j<7;j++){
+  let a=x+side*(48+j*7),h=18+(j*17)%24
+  line(a,y+5,a+side*6,y-h,4,j%2?'#8eb646':'#285637')
+  if(j%2)oval(a+side*6,y-h,4,9,'#773c20')
+ }
+ if(phase!=='lineup')return
+ let ax=x+14*bearing,bx=Math.min(945,x+offset)
+ for(let j=0;j<15;j++){
+  let u=j/14
+  oval(x-85+(ax-x+85)*u+wind*14*u*u,285+(y-285)*u-240*u*(1-u),3,3,'#ffffff')
+ }
+ line(ax,y-44,ax,y-22,4,'#173633')
+ poly('#ffdb65',ax-10,y-47,ax+10,y-47,ax,y-32)
+ oval(bx,y,12,12,Math.abs(offset)>14?'#b53722':'#145749')
+ oval(bx,y,8,8,'#ffffff')
+}
+
+function swingNow(){power=0;startTime=performance.now()
+  screen('swing','<small>'+(overhead?'Overhead cast':'Gentle swing')+'</small><h2>Time your release</h2><p id=feedback>'+(relaxed?'Tap Add swing power until the marker reaches green. Then tap Release cast.':'Tap Release cast when the moving marker reaches green.')+' An accurate cast earns 10 bonus points.</p><div id=zone class=meter><i id=pin></i></div>')
+  $('zone').style.background='linear-gradient(90deg,#fcd796 '+(goal*100-12)+'%,#398354 '+(goal*100-12)+'% '+(goal*100+12)+'%,#fcd796 '+(goal*100+12)+'%)'
+  if(relaxed)button('Add swing power +',()=>{power=power>=.99?0:power+.1;showPower()},'wide dark')
+  button('Release cast',()=>{
+   if(Math.abs(power-goal)>.22){
+    $('feedback').textContent=power<goal?'Too short! Build a little more swing.':'Too far! Try a smaller swing.'
+    power=0;startTime=performance.now();showPower();return
+   }
+   launch=power;accuracy=Math.abs(power-goal)<=.12&&offset===0?10:0;start()
+  },'wide gold')
+  button('Change setup',setup,'wide')
+  showPower()
+}
+function showPower(){
+ $('pin').style.left=power*99+'%'
+ $('pin').textContent=Math.abs(power-goal)<=.12?'✓':''
+ $('pin').style.color='white'
+}
+let dragLevel=1,loadNow=50,side=0,driftFrom=0,driftTime=0,netLane=0
+function positionAt(t){
+ return matchMedia('(prefers-reduced-motion: reduce)').matches?side:driftFrom+(side-driftFrom)*smooth((t-driftTime)/450)
+}
+function steer(n){
+ let t=performance.now();driftFrom=positionAt(t);driftTime=t;side=n
+}
+function netScene(px,tx,ty,t){
+ let x=px+130,y=269,X=x+positionAt(t)*50
+ line(px+50,310,x,y,7,'#153530')
+ oval(x,y,46,32,'#ffdb76');oval(x,y,42,28,'#18494c')
+ for(let i=-2;i<=2;i++){line(x-30,y+i*9,x+30,y+i*9,1,'#b3eacb');line(x+i*13,y-23,x+i*13,y+23,1,'#b3eacb')}
+ line(tx,ty,X-28,y,2,'#ffffed')
+ c.save();c.translate(X,y);c.scale(driftFrom<0?.65:-.65,.65);paintFish(caught);c.restore()
+}
+function netGame(){
+ const focused=panel.contains(document.activeElement)
+ netLane=side<0?-1:1;side=driftFrom=netLane
+ screen('net','<section id=netCard><small>Landing net</small><h2>Guide the fish over the net</h2><p>Hold the net still. Guide the fish in head first.</p><div id=netMap aria-hidden="true"><div class=netCell><span></span><b>Left</b></div><div class="netCell netCentre"><span></span><b>Net</b></div><div class=netCell><span></span><b>Right</b></div></div><p id=netMsg></p><button id=scoop class="wide gold"></button></section>')
+ const control=$('scoop'),cells=[...$('netMap').children]
+ const icon=document.createElement('span')
+ icon.innerHTML='<svg id="netFishIcon" viewBox="0 0 44 26" fill="none"><path d="M12 13c7-10 20-9 29 0-9 9-22 10-29 0Zm0 0L3 6v14l9-7Z" fill="#397c69" stroke="#153f35" stroke-width="2" stroke-linejoin="round"/><circle cx="33" cy="12" r="2" fill="#fff0bd"/></svg>'
+ function drawGuide(){
+  cells.forEach((cell,i)=>cell.classList.toggle('hasFish',i===netLane+1))
+  cells[netLane+1].firstElementChild.append(icon)
+  if(netLane===0){
+   $('netMsg').textContent='The fish is over the net. Lift gently.'
+   control.textContent='Lift the net'
+  }else{
+   const direction=netLane<0?'right':'left'
+   $('netMsg').textContent='The fish is on the '+(netLane<0?'left':'right')+'. Guide it towards the net.'
+   control.textContent=netLane<0?'Guide right →':'← Guide left'
+   icon.style.transform=direction==='left'?'scaleX(-1)':''
+  }
+ }
+ control.onclick=()=>{
+  if(phase!=='net')return
+  if(netLane!==0){netLane=0;steer(0);drawGuide();return}
+  bonus+=cleanReel?10:0;land()
+ }
+ drawGuide()
+ if(focused)control.focus({preventScroll:true})
+}
+function fight(){
+ runAt=performance.now();windAt=-5000;pulling=false;dragLevel=1;side=driftFrom=0
+ const focused=panel.contains(document.activeElement)
+ screen('fight','<section id=reelCard><div id=reelCardHead><h2>Fish on!</h2><b id=reelProgress></b></div><progress id=distance max=3 value=0 aria-label="Progress to the net"></progress><div id=reelSignal><p id=pull></p><b id=statusLine></b><p id=coach></p></div><button id=dragQuick class=gold hidden></button><div id=actions class=row></div><details id=dragSettings><summary id=dragSummary>Reel drag</summary><p>Drag controls how easily the line slips off the reel. Aim for steady tension.</p><div class=gauge aria-hidden=true><i id=needle></i></div><div class=options id=gears aria-label="Reel drag options"></div></details></section>')
+ const isBoss=boss(),guideReel=relaxed||isBoss
+ const stages=isBoss?[1,0,1,1,0,0,1,0,1,0]:Math.random()<.5?[0,1,0,1,0]:[1,0,0,1,0]
+ let step=0,count=0,clean=true
+ const required=isBoss?5:3,names=['Light','Medium','Firm'],quick=$('dragQuick')
+ $('distance').max=required
+ function render(msg){
+  loadNow=(pulling?78:43)+28*(dragLevel-1)
+  const low=loadNow<30,high=loadNow>65,adjust=low||high
+  $('needle').style.left=Math.min(98,loadNow)+'%'
+  $('reelSignal').dataset.tension=high?'high':low?'low':'steady'
+  $('statusLine').textContent=high?'Line too tight':low?'Line too loose':'Line tension steady'
+  $('dragSummary').textContent='Reel drag: '+names[dragLevel].toLowerCase()
+  $('reelProgress').textContent=count+' of '+required+' reels to the net'
+  $('pull').textContent=(pulling?'The fish is pulling':'The fish has slowed')+(side<0?' · ← Left':' · Right →')
+  $('coach').textContent=msg||(high?'Ease the drag so the fish can take a little line.':low?'Increase the drag to take up the slack.':guideReel?(pulling?'Let it run. Don’t reel against the pull.':'Reel in while the fish is slower.'):'Watch the fish and choose your move.')
+  quick.hidden=!adjust
+  quick.textContent=high?'Switch to light drag':'Switch to medium drag'
+  quick.onclick=()=>{const wasFocused=document.activeElement===quick;setDrag(high?0:1);if(wasFocused)$('actions').children[stages[step]].focus({preventScroll:true})}
+  Array.from($('gears').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===dragLevel))
+  Array.from($('actions').children).forEach((b,i)=>{
+   b.className=(!adjust&&guideReel&&i===stages[step])?'move':''
+  })
+ }
+ function setDrag(level){if(phase!=='fight')return;dragLevel=level;render()}
+ function nextMove(){
+  pulling=!!stages[step];steer((step%2?1:-1)*(pulling?1:.55));render()
+ }
+ function go(choice){
+  if(phase!=='fight')return
+  if(loadNow<30||loadNow>65||choice!==stages[step]){
+   clean=false;ding(190)
+   render(loadNow<30?'Try medium drag before reeling.':loadNow>65?'Try light drag before your next move.':choice?'It’s slowing. Reel steadily now.':'Let the fish run. Ease off instead of winding against the pull.')
+   return
+  }
+  if(choice)runAt=performance.now();else{windAt=performance.now();count++}
+  $('distance').value=count;ding(420+count*100);step++
+  if(count===required){cleanReel=clean;netGame();return}
+  nextMove();chatter(pulling?'surge':'slow',caught)
+ }
+ names.forEach((name,i)=>button(name,()=>setDrag(i),'',$('gears')))
+ button('Reel in',()=>go(0),'',$('actions'))
+ button('Let it run',()=>go(1),'',$('actions'))
+ nextMove()
+ if(focused)panel.focus({preventScroll:true})
+}
+function land(){
+ if(derby){
+ let g=weigh(caught);table[0].g+=g;biggest=Math.max(biggest,g)
+ haulLog.push(fish[caught][0]+' · '+kg(g))
+ report='You landed '+kg(g)+'! '+(g>=1600?'Big Barry wants his scales checked!':'The ducks are taking notes.')
+ }
+
+ bag[caught]++;streak++;landingScore=40+bonus+accuracy;points+=landingScore;ding(910)
+ const focused=panel.contains(document.activeElement)
+ screen('land','<section id=careCard><div id=careHeading><div><small>In the net · +'+landingScore+' pts</small><h2>'+(caught===target?'':'Surprise! ')+nameOf(caught)+'</h2></div></div><ol id=careSteps><li><b>Protect.</b> Keep the fish low over a wet unhooking mat.</li><li><b>Ask for help.</b> Let an adult handle the hook.</li><li><b>Return.</b> Put the fish gently back in the lake as soon as you can.</li></ol></section>')
+ $('careHeading').append(portrait(caught))
+ const card=$('careCard')
+ const release=adventure?button('Return fish & open its field guide',identifyFish,'wide gold',card):button('Return fish to the lake & try the quiz',question,'wide gold',card)
+ if(focused)release.focus({preventScroll:true})
+ const notes=document.createElement('details')
+ const title=document.createElement('summary');title.textContent='About this fish'
+ const fact=document.createElement('p');fact.textContent=facts[caught]
+ const ref=document.createElement('a');ref.href='https://canalrivertrust.org.uk/things-to-do/fishing/learn-to-fish/learn-to-fish/cast-off-and-catch-your-fish';ref.target='_blank';ref.rel='noopener noreferrer';ref.textContent='Canal & River Trust beginner’s guide'
+ notes.append(title,fact,ref);card.append(notes)
+ if(kitPoints){const kit=document.createElement('p');kit.textContent='Includes 10 tackle points.';card.append(kit)}
+}
+// One clue, one feature and one real-species reference per Adventure fish.
+const speciesRef='https://canalrivertrust.org.uk/things-to-do/fishing/caring-for-our-fish/freshwater-fish-species/'
+const fieldGuide=[
+ {name:'Tench',source:'tench',title:'Find a rounded fin',lead:'Tench have rounded fins. Look for the curved fin above the body.',feature:'Rounded top fin',fact:'Rounded fins, a greenish body and small red eyes help identify a tench.',
+ pins:[[18,57,'Tail'],[47,28,'Top of the body'],[78,55,'Head']],pick:1,
+ look:'Look at the bubbles',point:[226,221],effect:'bubbles',observation:'Little bubbles rise beside the lilies. In this mission, look near the stems for a fish feeding below, not at the surface.'},
+ {name:'Bream',source:'bream',title:'Find the bream’s deep body',lead:'Compare the tail, head and side. Where is the bream tallest from top to bottom?',feature:'Deep, flattened body',fact:'A bream has a high back and flattened sides. A shoal is a group of fish swimming together.',
+ pins:[[18,57,'Tail'],[84,52,'Head'],[51,54,'Middle of the body']],pick:2,
+ look:'Watch the deep water',point:[548,212],effect:'shoal',observation:'A group of fish is passing below the surface. Try a way to carry food down near the lake bed.'},
+ {name:'Perch',source:'perch',title:'Find the perch’s dark stripes',lead:'The perch looks a bit like a tiger. Which marker sits on the stripes?',feature:'Dark vertical stripes',fact:'The bars run down the perch’s sides. Its top fin has sharp spines, so ask an adult to help if you catch one.',
+ pins:[[50,47,'Middle of the body'],[79,57,'Head'],[17,60,'Tail']],pick:0,
+ look:'Look for the darting fish',point:[817,219],effect:'dart',observation:'Little fish are darting out of the shade by the willow. In this mission, that’s a clue that a predator is close.'},
+ {name:'Rudd',source:'roach',title:'Find the rudd’s upturned mouth',lead:'The rudd feeds near the surface. Tap the marker where its mouth points up.',feature:'Upturned mouth',fact:'The mouth turns up to pick up food near the surface. That helps tell a rudd from a roach.',
+ pins:[[15,56,'Tail fin'],[53,77,'Belly fin'],[83,46,'Tip of the head']],pick:2,
+ look:'Look at the ripples',point:[230,196],effect:'rings',observation:'Tiny rings show where fish are feeding at the surface by the lilies. Can you choose a bait that floats?'},
+ {name:'Roach',source:'roach',title:'Find the roach’s reddish eye',lead:'The roach has a silver body. Look for a small splash of red near the front.',feature:'Reddish eye',fact:'Reddish eyes and silvery sides are useful clues. Look at the mouth too: a roach’s mouth doesn’t turn up like a rudd’s.',
+ pins:[[72,47,'Just behind the mouth'],[50,72,'Below the middle'],[18,51,'Tail']],pick:0,
+ look:'Look for silver flashes',point:[542,218],effect:'silver',observation:'Silver flashes show a shoal in open water. Try a float sensitive enough to notice a tiny bite in the moving water.'},
+ {name:'Common carp',source:'carp',title:'Find the carp’s whiskers',lead:'The little whiskers are called barbels. Look around the carp’s face.',feature:'Whiskers (barbels)',fact:'Barbels are sensory organs near the carp’s mouth. They help it find food.',
+ pins:[[15,56,'Tail'],[84,57,'Around the mouth'],[50,43,'Side of the body']],pick:1,
+ look:'Look for the rolling back',point:[818,229],effect:'roll',observation:'A broad back just rolled in the shade by the willow. Leave room to steer a strong fish away from the branches.'}
+]
+function activeClue(){return !opening&&phase==='setup'&&adventure?fieldGuide[trail[level][0]]:null}
+function fieldDiagram(parent,i,action,mark){
+ const d=fieldGuide[i],card=document.createElement('div')
+ card.className='ruddDiagram fieldDiagram'
+ const art=portrait(i)
+ art.setAttribute('role','img')
+ art.setAttribute('aria-label','Illustrated '+d.name.toLowerCase()+', tail on the left and head on the right')
+ card.append(art);parent.append(card)
+ const pos=(el,k)=>{el.style.left=d.pins[k][0]+'%';el.style.top=d.pins[k][1]+'%'}
+ if(!action){
+  const marker=document.createElement('span');marker.className='fishDetail';marker.setAttribute('aria-hidden','true')
+  if(mark){marker.style.left=mark[0]+'%';marker.style.top=mark[1]+'%'}else pos(marker,d.pick);card.append(marker)
+  return card
+ }
+ d.pins.forEach((pin,k)=>{
+  const b=button('',()=>action(k),'fishHotspot',card)
+  const tag=document.createElement('span');tag.textContent=k+1;b.append(tag)
+  b.type='button';b.setAttribute('aria-label','Marker '+(k+1)+': '+pin[2]);pos(b,k)
+ })
+ return card
+}
+function identifyFish(){
+ if(phase!=='land'||!adventure)return
+ const i=caught,d=fieldGuide[i],first=!recordBook.counts[i],old=earned()
+ saveRelease()
+ // Preserve the existing scoring slots and local passport schema.
+ used.push(adventureQuestions[level])
+ screen('quiz','<b class=label>Safely returned · '+d.name+' field guide</b><h2>'+d.title+'</h2><p>'+d.lead+'</p>')
+ let missed=false
+ const card=fieldDiagram(panel,i,k=>{
+  if(phase!=='quiz')return
+  if(k!==d.pick){missed=true;$('fieldResponse').textContent=d.pins[k][2]+'. Not quite. '+d.lead;return}
+  finish(true)
+ })
+ const response=document.createElement('p');response.id='fieldResponse';response.setAttribute('role','status');panel.append(response)
+ button('Show me the answer',()=>finish(false),'wide')
+ card.querySelector('button').focus({preventScroll:true})
+ function finish(win){
+  if(phase!=='quiz')return
+  if(win){points+=20;rounds++;ding(850)}
+  screen('answer','<b class=label>Passport · Fish card</b><h2>'+d.name+(first?' card unlocked!':' spotted again!')+'</h2><p>'+(win?'You found it. +20 points. ':'')+d.fact+'</p>'+medalResult(win&&!missed))
+  const art=fieldDiagram(panel,i)
+  panel.insertBefore(art,panel.querySelector('.prize'))
+  const status=saveAnswer(win);chatter(win?'right':'wrong',i)
+  const message=resumeMessage(status,level+1)
+  if(message){const note=document.createElement('p');note.id='checkpointMessage';note.setAttribute('role','status');note.textContent=message;panel.append(note)}
+  if(!boss()){
+   const preview=document.createElement('aside');preview.id='upNext'
+   const label=document.createElement('small'),name=document.createElement('b'),species=document.createElement('p')
+   const stop=trail[level+1]
+   label.textContent=String(level+1)+' of '+trail.length+' complete · Up next'
+   name.textContent=stop[1]
+   species.textContent=level===4?'Your final fish: Big Barry':'Your next fish: '+fish[stop[0]][0]
+   preview.append(label,name,species);panel.append(preview)
+  }
+  button(boss()?'See how I did →':'Next mission →',next,'wide gold')
+  button('View my fish card',()=>{showPass();showDetails(i);$('profile').scrollIntoView({block:'center'})},'wide')
+  const notes=earned().filter((a,k)=>a[0]&&!old[k][0]).map(a=>'★ '+a[1])
+  if(notes.length)passNote(notes.join('   /   '))
+ }
+}
+function passportComparison(){
+ const info=$('compareFish')
+ info.hidden=!(recordBook.counts[3]&&recordBook.counts[4])
+ info.open=false
+ const grid=$('compareGrid');grid.replaceChildren()
+ if(info.hidden)return
+ for(const i of [3,4]){
+  const tile=document.createElement('article'),title=document.createElement('b'),detail=document.createElement('p')
+  title.textContent=fieldGuide[i].name
+  detail.textContent=i===3?'Mouth turns up.':'Mouth faces forward. Often has a reddish eye.'
+  tile.append(title)
+  fieldDiagram(tile,i,null,i===4?[83,53]:null)
+  tile.append(detail); grid.append(tile)
+ }
+}
+
+let spotGame=null
+const spotAlt=[
+ 'Green body, small red eye and softly curved fins',
+ 'Tall, flat-sided fish with a high back',
+ 'Long body with dark bars and a spiny top fin',
+ 'Golden sides, reddish fins and a mouth pointing upwards',
+ 'Silver sides, small red eye and a mouth pointing forwards',
+ 'Broad body and short whiskers at the mouth'
+]
+function spotShuffle(list){
+ const copy=[...list]
+ for(let j=copy.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[copy[j],copy[k]]=[copy[k],copy[j]]}
+ return copy
+}
+function resetSpot(){
+ spotGame=null;$('spotRound').replaceChildren();$('spotPanel').hidden=true;$('passportBook').hidden=false
+}
+function leaveSpot(){resetSpot();$('startSpot').focus()}
+function spotFocus(node){node.tabIndex=-1;node.focus()}
+function spotFrame(label,title,line){
+ const root=$('spotRound')
+ root.replaceChildren()
+ for(const [tag,cls,val] of [['span','label',label],['h2','',title],['p','',line]]){
+  const el=document.createElement(tag);el.className=cls;el.textContent=val;root.append(el)
+ }
+ return root
+}
+function startSpot(){
+ if($('passport').hidden)return
+ const pool=recordBook.counts.flatMap((n,i)=>n?[i]:[])
+ if(pool.length<2)return
+ const deck=spotShuffle(pool).slice(0,3)
+ if(deck.length===2)deck.push(deck[0])
+ spotGame={pool,deck,round:0}
+ $('passportBook').hidden=true;$('spotPanel').hidden=false
+ nextSpot()
+}
+function nextSpot(){
+ const run=spotGame
+ if(!run)return
+ const i=run.deck[run.round],tag='Spot the Fish · '+(run.round+1)+' of 3'
+ const root=spotFrame(tag,'Which fish fits this clue?',fieldGuide[i].feature)
+ const choices=spotShuffle([i,...spotShuffle(run.pool.filter(j=>i!==j)).slice(0,2)])
+ const options=document.createElement('div');options.id='spotOptions';root.append(options)
+ const response=document.createElement('p');response.id='spotResponse';response.setAttribute('role','status')
+ let answered=false
+ choices.forEach((j,k)=>{
+  const label='Fish '+(k+1)
+  const pick=button(label,()=>{
+   if(spotGame!==run||answered||pick.disabled)return
+   if(j===i){reveal(true);return}
+   response.textContent='Not quite. Look for: '+fieldGuide[i].feature.toLowerCase()+'. Try another fish.'
+   const other=[...options.children].find(b=>b!==pick&&!b.disabled)
+   if(other)other.focus()
+   pick.disabled=true
+  },'',options)
+  const art=portrait(j);art.setAttribute('aria-hidden','true');pick.prepend(art)
+  pick.setAttribute('aria-label',label+': '+spotAlt[j])
+ })
+ root.append(response)
+ button('Show the answer',()=>reveal(false),'wide',root)
+ spotFocus(root.querySelector('h2'))
+ function reveal(right){
+  if(spotGame!==run||answered)return
+  answered=true
+  const d=fieldGuide[i]
+  spotFrame(tag,(right?'You spotted it: ':'It was ')+d.name,d.fact)
+  fieldDiagram(root,i)
+  button(run.round<2?'Next fish →':'Finish challenge',()=>{
+   if(spotGame!==run)return
+   run.round++
+   if(run.round<3)nextSpot();else finishSpot()
+  },'wide gold',root)
+  spotFocus(root.querySelector('h2'))
+ }
+}
+function finishSpot(){
+ const root=spotFrame('Spot the Fish · Complete','Three clues explored!','Take those clues to the lake next time. Fish cards and Adventure progress haven’t changed.')
+ button('Back to fish cards',leaveSpot,'wide gold',root)
+ button('Play again',startSpot,'wide',root)
+ spotFocus(root.querySelector('h2'))
+}
+$('startSpot').onclick=startSpot
+$('exitSpot').onclick=leaveSpot
+
+function question(){
+ let old=earned(),first=!recordBook.counts[caught],pb=landingScore>recordBook.best[caught]
+ saveRelease()
+ let fs=[0,1,2,9,10,11][caught],pool=quiz.map((_,i)=>i).filter(i=>!used.includes(i)),id=adventure?[9,2,8,17,3,12][level]:used.includes(fs)||used.length%2?pool[Math.floor(Math.random()*pool.length)]:fs;used.push(id);let q=quiz[id]
+ screen('quiz','<b class=label>Safely returned · Question '+used.length+'</b><h2>'+q[0]+'</h2>')
+ let arr=[1,2,3];for(let k=2;k>0;k--){let n=Math.floor(Math.random()*(k+1));[arr[n],arr[k]]=[arr[k],arr[n]]}
+ for(let i of arr)button(q[i],()=>{let win=i===1;if(phase!=='quiz')return;if(win){points+=20;rounds++;ding(850)}screen('answer','<h2>'+(win?'Spot on! +20':'Now you know!')+'</h2><p><b>'+q[1]+'.</b> '+q[4]+'</p>'+(adventure?medalResult(win):''));saveAnswer(win);chatter(win?'right':'wrong',caught);button(adventure?(boss()?'See my trophies':'Next mission →'):casts>=6||derby&&!remaining?'Show my results':'Next cast →',next,'wide gold')
+ let notes=earned().filter((a,k)=>a[0]&&!old[k][0]).map(a=>'★ '+a[1])
+ if(first)notes.unshift('New card · '+fish[caught][0])
+ else if(pb)notes.unshift('Personal best · '+landingScore+' pts')
+ if(notes.length)passNote(notes.join('   /   '))
+ if(boss())button('Open certificate',showPass,'wide')
+ },'wide')
+}
+function next(){if(derby&&(casts>=6||!remaining))return podium();if(adventure)return adventureNext();if(casts<6){if(phase==='answer'){let n=bag.indexOf(0);target=n<0?(target+1)%6:n;rig=food=-1}setup();return}
+ let total=bag.reduce((a,b)=>a+b,0),species=bag.filter(Boolean).length;recordBook.free=Math.max(recordBook.free,points);savePass();screen('end','<small>St James’ Lake · '+points+' points</small><h2>'+(species===6?'Gold · Lake Explorer':species>=4?'Silver · Fish Finder':species?'Bronze · Junior Angler':'Keep practising!')+'</h2><p>'+total+' released · '+species+' species · '+rounds+' correct quiz answers</p><details><summary>Review Rod’s six fishing plans</summary>'+fish.map((f,i)=>'<p><b>'+f[0]+'</b> · '+spots[f[1]]+', '+rigs[f[2]].toLowerCase()+', '+bait[f[3]].toLowerCase()+'</p>').join('')+'</details>');button('Fish again',reset,'wide gold');button('My passport',showPass,'wide')}
+function reset(draw=true){clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
+$('reset').onclick=()=>{if(adventure){startOrResume(true);return}if(!casts||phase==='end'||confirm('Start again and clear this trip’s points?'))reset()}
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';ding(540)};
+$('help').onclick=()=>{let g=$('guide');g.open=!g.open;if(g.open){g.querySelector('summary').focus({preventScroll:true});g.scrollIntoView({block:'nearest'})}}
+$('guide').addEventListener('toggle',()=>$('help').setAttribute('aria-expanded',$('guide').open))
+document.addEventListener('keydown',e=>{
+ if(phase!=='bite'||e.code!=='Space'||e.repeat)return
+ if(e.target instanceof Element&&e.target.closest('button, summary, select, input, textarea, a, [contenteditable]')&&e.target!==$('liftRod'))return
+ e.preventDefault();fight()
+})
+function chooseFisher(i){
+ fisher=i
+ Array.from($('crew').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ draw(performance.now())
+}
+function titleScreen(){
+ opening=true
+ $('game').className='opening'
+ $('welcome').hidden=false;$('intro').hidden=false;$('otherModes').open=false
+ $('crew').replaceChildren()
+ crew.forEach((person,i)=>{
+  let b=button(person[0],()=>chooseFisher(i),'',$('crew')),art=document.createElement('canvas')
+  art.width=190;art.height=172;let old=c;c=art.getContext('2d');c.save()
+  c.translate(90,108);c.scale(1.53,1.53);fisher=i;face(1);c.restore();c=old;b.prepend(art)
+ })
+ festiveSince=performance.now();weatherUI();refreshWelcome();chooseFisher(readAdventure()?.saved.fisher??0)
+}
+function beginTrip(a,checkpoint=null,match=false){
+ const fromTitle=opening
+ opening=false;derby=!a&&match;adventure=a;relaxed=true
+ $('game').className='';$('welcome').hidden=true;$('intro').hidden=true;$('gameSettings').open=false
+ ownedAdventure=a?checkpoint:null
+ storageLost=false;reset(false)
+ if(a&&checkpoint){
+  const d=checkpoint.saved
+  if(!fromTitle)fisher=d.fisher
+  level=d.mission;points=d.points;casts=d.casts;rounds=d.rounds;trophies=d.trophies.slice()
+  used=adventureQuestions.slice(0,level)
+  for(let k=0;k<level;k++)bag[trail[k][0]]=1
+ }else if(a){writeAdventure(0,true)}
+ setup();showStep(0,true)
+}
+$('begin').onclick=()=>startOrResume()
+$('practice').onclick=()=>beginTrip(false)
+$('change').onclick=()=>{
+ if(!adventure&&casts&&phase!=='end'&&!confirm('Return to the start screen and leave this trip? Your passport will be kept.'))return
+ derby=false;reset();titleScreen();$('begin').focus({preventScroll:true});$('surface').scrollIntoView?.({block:'nearest'})
+}
+// One checkpoint per browser. The passport keeps its existing, separate records.
+const adventureKey='bac.firstcast.adventure.v1'
+const adventureQuestions=[9,2,8,17,3,12]
+let ownedAdventure=null,storageLost=false
+function readAdventure(){
+ try{
+  const raw=localStorage.getItem(adventureKey)
+  if(!raw||raw.length>3500)return null
+  const d=JSON.parse(raw),valid=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max
+  if(!d||d.schema!==1||typeof d.id!=='string'||!d.id||d.id.length>100||!valid(d.mission,5)||
+     !valid(d.points,1e8)||!valid(d.casts,1e6)||d.casts<d.mission||!valid(d.rounds,d.mission)||
+     !valid(d.fisher,crew.length-1)||!Array.isArray(d.trophies)||d.trophies.length!==d.mission||
+     d.trophies.some(v=>typeof v!=='boolean'))return null
+  return {saved:d,raw}
+ }catch{return null}
+}
+function refreshWelcome(){
+ const checkpoint=readAdventure()?.saved
+ const btn=$('begin'),label=$('beginLabel'),detail=$('beginDetail')
+ label.textContent=checkpoint?'Resume Adventure →':'Start guided adventure →'
+ detail.textContent=checkpoint?'Mission '+(checkpoint.mission+1)+' of 6 · '+trail[checkpoint.mission][1]:
+  'Best for beginners. Catch six different fish, one mission at a time.'
+ $('newAdventure').hidden=!checkpoint||checkpoint.mission===0
+ $('resumeNote').hidden=!checkpoint
+ $('welcomePassport').hidden=!countAll()&&!recordBook.completed
+ $('welcomePassport').textContent=recordBook.completed?'My passport & certificate':'Open my passport'
+ if(checkpoint)btn.setAttribute('aria-describedby','resumeNote');else btn.removeAttribute('aria-describedby')
+}
+function writeAdventure(mission,fresh=false){
+ if(!adventure||opening)return 'off'
+ try{
+  if(!fresh&&(!ownedAdventure||localStorage.getItem(adventureKey)!==ownedAdventure.raw))return storageLost?'off':'newer'
+  if(mission>=trail.length){
+   localStorage.removeItem(adventureKey);ownedAdventure=null
+   return 'done'
+  }
+  const id=fresh?(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)):ownedAdventure.saved.id
+  const saved={schema:1,id,mission,points,casts,rounds,fisher,trophies:trophies.slice(0,mission)}
+  const raw=JSON.stringify(saved)
+  localStorage.setItem(adventureKey,raw)
+  ownedAdventure={saved,raw};storageLost=false
+  return 'saved'
+ }catch{storageLost=true;return 'off'}
+}
+function resumeMessage(status,mission){
+ if(status==='saved'&&mission>0)return 'Mission '+(mission+1)+' saved. You can close this page and resume from the start screen.'
+ if(status==='newer')return 'A different Adventure is saved in this browser. This tab didn’t replace it.'
+ if(status==='off'&&mission<trail.length)return 'This browser couldn’t save the trip. Keep this page open if you want to continue.'
+ return ''
+}
+function startOrResume(replace=false){
+ const prior=readAdventure()
+ if(replace&&prior?.saved.mission>0&&!confirm('Start Adventure again? This replaces the saved trip. Your fish cards, badges and certificate stay.'))return
+ beginTrip(true,replace?null:prior)
+}
+$('welcomePassport').onclick=()=>recordBook.completed?openCertificate():showPass()
+$('newAdventure').onclick=()=>startOrResume(true)
+window.addEventListener('storage',ev=>{
+ if(ev.key===saveKey){recordBook=loadPass();if(opening)refreshWelcome()}
+ if(ev.key===adventureKey&&opening)refreshWelcome()
+})
+
+// Game conditions are deliberately simulated, never a live lake forecast.
+const scenes=['Mist and morning light','Clear skies','Light rain','Breezy skies','Golden evening','Sunset']
+const winterView=new Image()
+winterView.src='lake-winter.webp'
+let festiveSince=performance.now(),rippleSeen=false,missionHint=false
+let christmas=(()=>{try{let saved=localStorage.getItem('bac.firstcast.christmas');if(saved!==null)return saved==='on'}catch{} const now=new Date();return now.getMonth()===11||now.getMonth()===0&&now.getDate()<=6})()
+const lessMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function nextWind(){
+ if(adventure)return [christmas?2:0,-2,2,4,-3,3][level]
+ return [christmas?2:0,2,-2,3,-4,4][casts%6]
+}
+function sceneWind(){return opening?(christmas?2:0):['setup','aim','wild'].includes(phase)?nextWind():wind}
+function weatherCopy(w){
+ return !w?'Calm · no drift':(Math.abs(w)>=3?'Breezy':'Light wind')+' '+(w<0?'← blowing left':'blowing right →')
+}
+function weatherUI(){
+ const w=sceneWind(),day=adventure?level:0
+ $('lakeWeather').textContent=christmas?'❄ Snow flurries':(adventure?scenes[day]:'Clear skies')
+ $('lakeWind').textContent=weatherCopy(w)
+ $('game').toggleAttribute('data-winter',christmas)
+ for(const id of ['winterStart','winterSetting']){
+  $(id).setAttribute('aria-pressed',christmas)
+  $(id).textContent='Christmas lake: '+(christmas?'on':'off')
+ }
+ const data=activeClue(),b=$('watchWater')
+ b.hidden=!data
+ b.setAttribute('aria-expanded',rippleSeen)
+ if(data){b.textContent=rippleSeen?'Read the water again':data.look;b.style.setProperty('--clue-x',Math.max(24,Math.min(77,data.point[0]/9.6))+'%')}
+}
+function toggleWinter(){
+ christmas=!christmas;festiveSince=performance.now()
+ try{localStorage.setItem('bac.firstcast.christmas',christmas?'on':'off')}catch{}
+ weatherUI()
+}
+$('winterStart').onclick=$('winterSetting').onclick=toggleWinter
+
+function snowman(x,y,s,scarf){
+ c.save();c.translate(x,y);c.scale(s,s)
+ oval(3,4,28,7,'#26355560');oval(0,-13,23,22,'#c1d8ec');oval(-4,-18,19,19,'#f4fcff')
+ line(-14,-26,-30,-43,3,'#5f4138');line(14,-26,28,-43,3,'#5f4138')
+ line(-26,-39,-25,-47,2,'#5f4138');line(24,-40,22,-47,2,'#5f4138')
+ oval(0,-46,16,16,'#dcecf7');oval(-4,-49,12,12,'#fffdf7')
+ oval(-6,-50,2,2,'#233b48');oval(5,-50,2,2,'#233b48')
+ poly('#ef834c',1,-46,16,-44,1,-42)
+ oval(-5,-40,1.3,1.3,'#324656');oval(-1,-39,1.3,1.3,'#324656');oval(3,-40,1.3,1.3,'#324656')
+ line(-14,-33,14,-33,8,scarf);line(9,-32,14,-17,6,scarf)
+ oval(0,-26,2,2,'#334c56');oval(0,-19,2,2,'#334c56');oval(1,-12,2,2,'#334c56')
+ oval(0,-60,19,4,'#21304b');rect(-12,-77,24,17,'#293957');rect(-12,-65,24,4,scarf)
+ c.restore()
+}
+function deer(x,y,u,n){
+ c.save();c.translate(x,y);const a=Math.sin(u*9+n)*6
+ const hide=n===2?'#d79452':'#af683d',shade='#663e37'
+ oval(-12,0,16,6,hide);line(-1,-1,6,-11,8,hide);oval(13,-12,11,5,hide,-.1)
+ poly(shade,7,-15,4,-23,12,-17);oval(17,-13,1.7,1.7,'#241b32');oval(23,-11,3,3,n===2?'#ff645e':shade)
+ line(10,-16,6,-29,2,shade);line(6,-26,0,-30,2,shade);line(11,-17,14,-30,2,shade);line(13,-26,19,-32,2,shade)
+ poly('#e6b17d',-26,-2,-33,-10,-23,-5)
+ for(let j=0;j<2;j++){
+  const lx=j===0?-23:-7,p=j===0?a:-a
+  line(lx,3,lx+4+p,10,3,hide);line(lx+4+p,10,lx+13+p,12,2.5,shade)
+  line(lx+3,4,lx+2-p*.6,11,2.5,shade);line(lx+2-p*.6,11,lx+9-p*.6,14,2.2,shade)
+ }
+ line(7,-8,3,-3,2.5,'#facd75');c.restore()
+}
+function sleigh(t){
+ if(!(opening||phase==='setup'||phase==='answer'||phase==='end'))return
+ const u=lessMotion.matches?0:(t-festiveSince)/1000
+ const passed=((u+4)%24+24)%24
+ if(!lessMotion.matches&&passed>14.6)return
+ const x=lessMotion.matches?465:-165+passed*84,y=(opening?63:72)+Math.sin(u*.8)*10
+ c.save();c.translate(x,y);c.scale(1.16,1.16)
+ // Short sparkling trail, reins, three reindeer and a red sleigh.
+ for(let j=0;j<11;j++){let z=(j*19+(lessMotion.matches?0:u*20))%165;oval(-71-z,14+Math.sin(j*9+u)*13,1.4+j%3,.8+j%2,'#ffe7af95')}
+ line(8,-9,160,-7,1.7,'#eacb9290')
+ for(let j=0;j<3;j++)deer(58+j*55,-2+Math.sin(u*4+j)*4,u,j)
+ c.beginPath();c.moveTo(-72,6);c.quadraticCurveTo(-56,20,-28,20);c.quadraticCurveTo(10,20,22,-4);c.lineTo(3,-13);c.quadraticCurveTo(4,0,-16,1);c.lineTo(-54,-8);c.closePath();c.fillStyle='#ad294c';c.fill()
+ line(-60,23,-34,25,3,'#edc880');line(-34,25,10,25,3,'#edc880');line(10,25,20,18,3,'#edc880')
+ line(-36,18,-36,24,3,'#9c7751');line(-3,16,-3,25,3,'#9c7751')
+ oval(-43,-11,12,13,'#ab7644');rect(-53,-21,13,10,'#526d79');line(-47,-21,-47,-11,2,'#f1d58a')
+ oval(-21,-12,15,15,'#ca3f53');oval(-15,-33,8,9,'#f7bc8f');oval(-8,-28,10,8,'#fff8eb');oval(-10,-36,1.6,1.6,'#382944')
+ poly('#db4460',-25,-35,-18,-53,-5,-39);oval(-17,-39,13,3,'#fff6eb',-.12);oval(-19,-53,4,4,'#fff9ec')
+ line(-15,-17,5,-10,6,'#be3452');oval(7,-10,4,4,'#f7e1bf')
+ c.restore()
+}
+function winterScene(t,w){
+ if(winterView.naturalWidth)c.drawImage(winterView,0,0,960,380)
+ else {
+  // Cold dusk fallback still has a visible sky, snowy shores and open water.
+  rect(0,0,960,380,'#213d7e66');rect(0,0,960,153,grad(0,153,'#172752d9','#46518f15'))
+  oval(645,65,24,24,'#f4f1f4');oval(654,59,22,22,'#384c7b')
+  for(let k=0;k<33;k++)oval(k*29,137+Math.sin(k*12)*5,16,2+k%5,'#e4f5f5b8')
+  for(let k=0;k<11;k++){oval(k*9,379-k%3*5,19,6+k%4,'#e6f7fb');oval(960-k*8,378-k%3*5,19,6+k%4,'#eff6ff')}
+ }
+ const u=lessMotion.matches?0:t/1000
+ for(let k=0;k<52;k++){
+  const y=(k*71+u*(21+k%5*7))%385
+  const x=((k*145+u*(5+w*11)+Math.sin(u+k)*9)%960+960)%960
+  oval(x,y,1.4+k%4*.47,1.4+k%4*.47,k%4?'#eff9ffab':'#ffffffe9')
+ }
+ snowman(66,372,.89,'#c73855');snowman(103,376,.61,'#386d8e')
+ snowman(917,366,.91,'#563e75')
+ sleigh(t)
+}
+function conditions(t){
+ const w=sceneWind()
+ if(christmas)winterScene(t,w)
+ else {
+  sky(t)
+  if(adventure&&level===0)rect(0,90,960,100,grad(90,190,'#ffffff00','#d7ebcc2c'))
+ }
+ if(w){
+  const u=lessMotion.matches?0:t/1000
+  for(let i=0;i<12;i++){
+   const x=((i*183+u*w*40)%975+975)%975,y=164+(i*41)%128
+   line(x,y,x+w*5,y-.7,1.4,christmas?'#eef7ffa5':'#f6f5cf90')
+  }
+ }
+}
+function waterSigns(t){
+ const d=activeClue();if(!d)return
+ const u=lessMotion.matches?3:t/340,[x,y]=d.point
+ c.save()
+ if(d.effect==='rings'||d.effect==='roll'){
+  for(let i=0;i<3;i++){
+   const p=((u+3*i)%9)/9,a=(d.effect==='roll'?13:7)+p*35
+   c.beginPath();c.ellipse(x,y,a,a*.28,0,0,2*pi)
+   c.strokeStyle='rgba(255,233,154,'+(1-p*.67)+')';c.lineWidth=2;c.stroke()
+  }
+  if(d.effect==='roll'){
+   const p=u%10/10
+   c.globalAlpha=.85*Math.sin(p*pi);oval(x,y-8,37,9,'#bc813e',-.15);oval(x,y-10,29,4,'#f9c874',-.15)
+  }
+ }else if(d.effect==='bubbles'){
+  for(let i=0;i<6;i++){
+   const p=(u/8+i*.18)%1,bx=x+i*7-15+Math.sin(u+i)*7,by=y+17-p*25
+   c.globalAlpha=1-p*.73;c.beginPath();c.arc(bx,by,3+p*4,0,2*pi);c.lineWidth=1.8;c.strokeStyle='#ecffe1';c.stroke()
+  }
+ }else{
+  for(let i=0;i<4;i++){
+   const p=(u/7+i*.25)%1,drift=d.effect==='dart'?58:d.effect==='silver'?38:22,fx=x+(p-.5)*drift+i*8-12,fy=y+i*7+Math.sin(u+i)*3
+   c.globalAlpha=.32+.63*Math.sin(p*pi)
+   const tone=d.effect==='silver'?'#f6fddd':d.effect==='dart'?'#9cebdc':'#c6debc'
+   oval(fx,fy,8+i%3,2+i%2,tone,-.2);poly(tone,fx-4,fy,fx-13,fy-4,fx-13,fy+4)
+  }
+ }
+ c.restore()
+}
+function observeWater(){
+ const d=activeClue(),clue=$('rodObservation')
+ if(!d||!clue)return
+ rippleSeen=true;weatherUI()
+ clue.hidden=false;clue.focus({preventScroll:true})
+ clue.scrollIntoView({block:'center',behavior:'instant'})
+}
+
+$('watchWater').onclick=observeWater
+
+setup();titleScreen()
+</script></html>

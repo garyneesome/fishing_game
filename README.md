@@ -1,2 +1,20 @@
-# fishing_game
-Brackley fishing Game
+# First Cast · Brackley Angling Club
+
+First Cast is a junior angling game set at an illustrated St James’ Lake. Its six-mission Adventure teaches players to read the water, choose tackle and bait, cast into the wind, land fish gently, and identify six species. It also includes Practice, a Junior Cup against computer rivals, and a fish passport.
+
+## Install on WordPress
+
+1. Download [bac-lake-game-14.10.0.zip](release/bac-lake-game-14.10.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
+2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**. Upload the file and activate **BAC Junior Angling – First Cast**. If updating an existing install, choose to replace it.
+3. Add `[bac_first_cast]` to a Shortcode block on your game page, or leave it in place if the game is already embedded. In Elementor, use the Shortcode widget.
+
+The game does not require a separate account or an API key. Saved Adventures and passport records stay in the current browser. The in-game weather is simulated, not a live forecast.
+
+## Run the source locally
+
+Serve the repository folder with `python3 -m http.server 8000` and open `http://localhost:8000/bac-lake-game/game.html`. The PHP wrapper is only needed for the WordPress shortcode.
+
+- `bac-lake-game/`: WordPress wrapper, game source, and lake artwork.
+- `release/`: installable WordPress ZIP.
+
+Version 14.10.0 passed a complete six-mission run at phone width in Chromium, including resuming after closing the page, collecting all six trophies, and reopening the certificate. This was not a live WordPress or physical-phone test.
