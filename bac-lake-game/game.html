@@ -574,13 +574,20 @@ html.panorama-play #game #setupSheet #panel{padding-bottom:max(10px,env(safe-are
 html.panorama-play #game #setupSheet #panel #workbench{display:grid}
 html.panorama-play.short-play #game #setupSheet #panel #workbench{display:block}
 html.panorama-play.full-play #menuToggle,html.panorama-play.full-play.wide-play:not(.in-passport) #menuToggle,html.panorama-play.full-play.short-play:not(.in-passport) #menuToggle{right:max(8px,env(safe-area-inset-right))}
+/* When the bait lands, the whole lake stage becomes the underwater camera. */
 html.panorama-play #game #dive:not([hidden]){
- position:absolute;grid-row:auto;grid-column:auto;z-index:2;top:58px;right:max(8px,env(safe-area-inset-right));height:auto;
- width:clamp(88px,15vw,236px);overflow:hidden;border:1px solid #d1fae0b0;border-radius:10px;pointer-events:none;box-shadow:0 3px 12px #08272255
+ position:absolute;grid-row:1/2;grid-column:1/2;inset:0;z-index:2;overflow:hidden;border:0;background:#124d49;pointer-events:none
 }
-html.panorama-play #game #dive #under{width:100%;height:auto}
-html.panorama-play #game #dive small{top:2px;left:2px;padding:2px 5px;font-size:9px}
-html.panorama-play #game #dive #comment{display:none}
+html.panorama-play #game:has(#dive:not([hidden])) #weatherBand{display:none}
+html.panorama-play #game #dive #under{display:block;width:100%;height:100%;object-fit:cover}
+html.panorama-play #game #dive small{
+ top:max(9px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));padding:4px 9px;font-size:12px
+}
+html.panorama-play #game #dive #comment{
+ position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);
+ padding:5px 12px;border-radius:14px;background:#113c35eb;color:#fffce2;text-align:center;font-size:clamp(12px,1.7vw,15px);
+ text-wrap:pretty
+}
 html.panorama-play #game[data-phase=setup] #pegs button{z-index:1}
 html.panorama-play #game:is([data-phase=wild],[data-phase=aim]) #playRail #panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
 html.panorama-play #game:is([data-phase=wild],[data-phase=aim]) #panel>:is(small,h2,p){grid-column:1/-1}
@@ -603,7 +610,7 @@ html.panorama-play.short-play #game #welcome #crew canvas{max-width:48px}
 </style>
 <main><button id=menuToggle hidden aria-haspopup=dialog aria-expanded=false aria-controls=gameMenu>Menu ▾</button><dialog id=gameMenu aria-labelledby=menuTitle><div class=menuHead><strong id=menuTitle>First Cast menu</strong><button id=closeGameMenu>Close</button></div><div class=menuActions id=menuActions><button id=focusExit>Exit full screen</button><button id=menuExpand>Full screen</button></div><div id=menuContents></div></dialog><div id=game><div id=gameChrome><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section></div><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span><button id=full hidden>Full screen</button></div>
 <div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><div id=pegs></div><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
-<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>● Fish cam</small><canvas id=under width=960 height=278 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
+<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
 <div id=gameExtras><footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
 <details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div></div><section id=passport hidden>
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
@@ -907,10 +914,16 @@ $('buddyTap').onclick=tease
 $('chat').onclick=()=>{chat=!chat;$('chat').textContent=chat?'Talking fish: on':'Talking fish: off';$('chat').setAttribute('aria-pressed',chat);chatterState();showWater()}
 
 let camera=true,castAt=0,waitMs=0,nibbleMs=0,bitAt=0
-const dive=$('dive'),under=$('under').getContext('2d')
+const dive=$('dive'),under=$('under').getContext('2d'),splashAt=790
+function updateWater(now){
+ const hidden=!camera||!['wait','nibble','bite'].includes(phase)||(phase==='wait'&&!motionReduced()&&now-castAt<splashAt+160)
+ if(hidden===dive.hidden)return
+ dive.hidden=hidden
+ $('surface').classList.toggle('split',!hidden)
+ if(!hidden)describeWater()
+}
 function showWater(){
- dive.hidden=!camera||!['wait','nibble','bite'].includes(phase)
- $('surface').className=dive.hidden?'scene':'scene split'
+ updateWater(performance.now())
  if(!dive.hidden)describeWater()
 }
 function describeWater(){
@@ -967,9 +980,9 @@ function hookBait(x,y,t){
 }
 function underwater(t){
  if(dive.hidden)return
- let old=c;c=under;c.save()
+ let old=c;c=under;c.save();c.scale(1.5,1.5)
  const still=motionReduced(),time=still?0:t*.001
- let p=still?(phase==='wait'?.45:phase==='bite'?1:.84):phase==='bite'?1:Math.min(1,Math.max(0,(t-castAt-790)/(waitMs+nibbleMs-790)))
+ let p=still?(phase==='wait'?.45:phase==='bite'?1:.84):phase==='bite'?1:Math.min(1,Math.max(0,(t-castAt-splashAt)/(waitMs+nibbleMs-splashAt)))
  let i=caught<0?target:caught,depth=[70,132,202][rigDepth()]
  let take=phase==='bite'?(still?1:smooth((t-bitAt)/400)):0
  let X=535-55*take,Y=-20+(depth+20)*smooth(p/.34)+Math.sin(time*3)*3-12*take
@@ -1002,7 +1015,7 @@ function underwater(t){
  swim(rival,920-234*smooth(p/.58)+275*away,depth>125?96:174,1.26,2*smooth(away*3)-1,time,.08,false)
  if(phase!=='bite')hookBait(X,Y,time)
  const leave=caught<0?smooth((p-.6)/.38):0
- let size=1.98+(boss()&&i===5?.62:i===5?.24:0),at=X-53*size-9*(1-take)
+ let size=(document.documentElement.classList.contains('panorama-play')?1.66:1.98)+(boss()&&i===5?.62:i===5?.24:0),at=X-53*size-9*(1-take)
  let fx=34+(at-34)*smooth((p-.05)/(caught<0?.52:.95))-305*leave,fy=140+(Y-5-140)*smooth((p-.18)/(caught<0?.4:.79))+Math.sin(time*3)*4*(1-p)
  swim(i,fx,fy,size,1-2*smooth(leave*3),time,(1-p)*.09*Math.cos(time*2),true)
  if(phase==='bite')line(X-12,-10,X,Y,2,'#fffde7')
@@ -1182,7 +1195,9 @@ function idleFloat(tx,ty,x,y,t){
 }
 
 function draw(t){
+ updateWater(t)
  underwater(t)
+ if(!dive.hidden&&document.documentElement.classList.contains('panorama-play'))return
  if(!opening)paintBuddy(t)
  if(view.naturalWidth)c.drawImage(view,0,0,960,380);else c.drawImage(bg,0,0);
  conditions(t);lakeGlints(t);wildlife(t);waterSigns(t)
@@ -1778,7 +1793,7 @@ function adjust(n){
  bearing=Math.max(-5,Math.min(5,Math.round(n)))
  offset=(bearing+wind)*14
  const risk=Math.abs(offset)>=49
- $('readout').textContent=(bearing===0?'Straight':Math.abs(bearing)+(bearing<0?' left':' right'))+' · '+(risk?'Blocked by reeds':Math.abs(offset)<=14?(offset?'Inside ring':'Bullseye'):offset>0?'Aim further left':'Aim further right')
+ $('readout').textContent=(bearing===0?'Straight':Math.abs(bearing)+(bearing<0?' left':' right'))+' · '+(risk?(spot===1?'Well outside the ring':'Too close to the reeds'):Math.abs(offset)<=14?(offset?'Inside ring':'Bullseye'):offset>0?'Aim further left':'Aim further right')
  $('lock').disabled=Math.abs(offset)>14
  $('lock').textContent=Math.abs(offset)>14?'Move the white dot into the rings':'Aim set: Build your swing →'
  draw(performance.now())
@@ -1806,10 +1821,17 @@ document.addEventListener('keydown',e=>{
 function guideCast(){
  if(!['lineup','swing','wait','nibble','bite'].includes(phase))return
  let x=baseX(),y=spot===1?193:264
- for(let side of [-1,1])for(let j=0;j<7;j++){
-  let a=x+side*(48+j*7),h=18+(j*17)%24
-  line(a,y+5,a+side*6,y-h,4,j%2?'#8eb646':'#285637')
-  if(j%2)oval(a+side*6,y-h,4,9,'#773c20')
+ // Open water stays clear; reed clumps mark the margins at the bank.
+ if(spot!==1)for(let side of [-1,1]){
+  const at=x+side*67
+  oval(at,y+7,23,4,'#173f3b80')
+  for(let j=0;j<6;j++){
+   const a=at+(j-2.5)*5,h=15+(j*17)%23,d=(j-2.5)*3
+   const blade=j%2?'#789642':'#3e6647'
+   c.beginPath();c.moveTo(a-2,y+7);c.quadraticCurveTo(a+1,y-h*.42,a+d,y-h)
+   c.quadraticCurveTo(a+5,y-6,a+2,y+7);c.fillStyle=blade;c.fill()
+   if(j===1||j===3||j===4){bend(a,y+6,a,y-h*.52,a+d,y-h,1.7,'#627444');oval(a+d,y-h-3,2.6,6.2,'#79482c',-d*.045)}
+  }
  }
  if(phase!=='lineup')return
  let ax=x+14*bearing,bx=Math.min(945,x+offset)
