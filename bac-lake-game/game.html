@@ -534,10 +534,76 @@ html[data-game-motion=on] #gameMenu[open]{animation:menu-drop .18s ease-out both
 #gameMenu #controlHelp{padding-left:20px}
 #gameMenu #gameSettings{padding:5px 8px}
 html:not(.immersive-play) #menuToggle{display:none}
+/* Wide play uses the entire lake. Controls occupy only the current action dock. */
+html.setup-tray #setupDock:not([hidden])+#panel{display:none}
+html.panorama-play #game #playStage{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;
+ height:var(--play-height,100dvh);min-height:0;overflow:hidden;background:#103e36
+}
+html.panorama-play #game #surface{grid-column:1;grid-row:1;min-height:0;height:100%;overflow:hidden;align-self:stretch}
+html.panorama-play.immersive-play #game #surface #lake,
+html.panorama-play.immersive-play #game #surface.split #lake{
+ width:100%;height:100%;max-height:none;margin:0
+}
+html.panorama-play #game #playRail{
+ grid-column:1;grid-row:2;min-height:0;max-height:calc(var(--play-height,100dvh)*.57);overflow:auto;
+ padding:5px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ border:0;background:#103e36;overscroll-behavior:contain
+}
+html.panorama-play #game #playRail :is(#panel,#setupDock,#welcome){
+ width:min(100%,820px);margin-inline:auto;border:1px solid #d0ddcb;border-radius:15px;background:#fffdf4
+}
+html.panorama-play #game #playRail #panel{padding:8px 12px}
+html.panorama-play #game #playRail #panel h2{font-size:clamp(19px,2.1vw,27px);margin:2px 0 4px}
+html.panorama-play #game #playRail #panel p{margin:4px 0;font-size:14px;text-wrap:pretty}
+html.panorama-play #game #playRail #panel .wide{min-height:44px;margin-block:3px;font-size:16px;line-height:1.2;padding:7px 11px}
+html.panorama-play #game #setupDock:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,auto);gap:2px 14px;align-items:center;padding:7px 11px
+}
+html.panorama-play #game #setupDock strong{grid-column:1;grid-row:2;font-size:clamp(18px,2.8vw,25px);margin:0}
+html.panorama-play #openSetup{grid-column:2;grid-row:1/3;padding:7px 12px}
+html.panorama-play #game #welcome{padding:10px 4%;text-align:center}
+html.panorama-play #game #welcome #crew{margin:6px auto;max-width:390px}
+html.panorama-play #game #welcome #crew canvas{max-width:86px}
+html.panorama-play #game #welcome p{margin:3px auto 6px}
+html.panorama-play #game #welcome #begin{min-height:45px;margin:5px auto;padding:6px 10px}
+html.panorama-play #game #welcome .modeDesc{font-size:12px}
+html.panorama-play #game #intro{justify-content:flex-start;padding-top:clamp(24px,6vh,80px)}
+html.panorama-play #game #setupSheet{inset:auto 0 var(--sheet-bottom,0px);width:min(760px,calc(100% - 16px));border-radius:18px 18px 0 0}
+html.panorama-play #game #setupSheet #panel{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+html.panorama-play #game #setupSheet #panel #workbench{display:grid}
+html.panorama-play.short-play #game #setupSheet #panel #workbench{display:block}
+html.panorama-play.full-play #menuToggle,html.panorama-play.full-play.wide-play:not(.in-passport) #menuToggle,html.panorama-play.full-play.short-play:not(.in-passport) #menuToggle{right:max(8px,env(safe-area-inset-right))}
+html.panorama-play #game #dive:not([hidden]){
+ position:absolute;grid-row:auto;grid-column:auto;z-index:2;top:58px;right:max(8px,env(safe-area-inset-right));height:auto;
+ width:clamp(88px,15vw,236px);overflow:hidden;border:1px solid #d1fae0b0;border-radius:10px;pointer-events:none;box-shadow:0 3px 12px #08272255
+}
+html.panorama-play #game #dive #under{width:100%;height:auto}
+html.panorama-play #game #dive small{top:2px;left:2px;padding:2px 5px;font-size:9px}
+html.panorama-play #game #dive #comment{display:none}
+html.panorama-play #game[data-phase=setup] #pegs button{z-index:1}
+html.panorama-play #game:is([data-phase=wild],[data-phase=aim]) #playRail #panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+html.panorama-play #game:is([data-phase=wild],[data-phase=aim]) #panel>:is(small,h2,p){grid-column:1/-1}
+html.panorama-play #game[data-phase=aim] #panel button:last-child{grid-column:1/-1;width:auto;min-height:44px;justify-self:center;background:transparent;border-color:transparent;text-decoration:underline;font-size:13px}
+html.panorama-play #game:is([data-phase=wait],[data-phase=nibble],[data-phase=bite]) #playRail #panel{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto);gap:4px 8px;align-items:center
+}
+html.panorama-play #game #playRail #castSignal{margin:0;padding:6px 8px}
+html.panorama-play #game #playRail #liftRod{width:auto;min-height:48px}
+html.panorama-play #game #playRail #castInfo{grid-column:1/-1;font-size:10px}
+html.panorama-play.short-play #game #playRail #panel>small:first-child{font-size:10px}
+html.panorama-play.short-play #game #playRail #panel p{font-size:13px;line-height:1.24}
+html.panorama-play.short-play #game #playRail #panel .wide{font-size:14px}
+html.panorama-play.short-play #game #playRail #panel .meter{margin:8px 0}
+html.panorama-play.short-play #game #playRail #panel #reelCard{padding:0}
+html.panorama-play.short-play #game #playRail #panel #reelSignal{padding:4px 8px;margin:4px 0}
+html.panorama-play.short-play #game #playRail #panel #netMap{margin:4px 0}
+html.panorama-play.short-play #game #playRail #welcomeNote{display:none}
+html.panorama-play.short-play #game #welcome #crew canvas{max-width:48px}
 </style>
 <main><button id=menuToggle hidden aria-haspopup=dialog aria-expanded=false aria-controls=gameMenu>Menu ▾</button><dialog id=gameMenu aria-labelledby=menuTitle><div class=menuHead><strong id=menuTitle>First Cast menu</strong><button id=closeGameMenu>Close</button></div><div class=menuActions id=menuActions><button id=focusExit>Exit full screen</button><button id=menuExpand>Full screen</button></div><div id=menuContents></div></dialog><div id=game><div id=gameChrome><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section></div><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span><button id=full hidden>Full screen</button></div>
 <div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><div id=pegs></div><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
-<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>● Fish cam</small><canvas id=under width=960 height=278 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
+<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>● Fish cam</small><canvas id=under width=960 height=278 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
 <div id=gameExtras><footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
 <details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div></div><section id=passport hidden>
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
@@ -1157,7 +1223,7 @@ function showStep(i,focus=false){
  nextButton.disabled=i===1&&rig<0
  nextButton.onclick=()=>showStep(last?1:i+1,true)
  updateDock()
- if(focus&&(!root.classList.contains('mobile-play')||sheet.open)){const heading=$('group'+i).querySelector('h3');heading.focus({preventScroll:true});if(sheet.open)sheet.scrollTop=0;else $('steps').scrollIntoView({block:'nearest'})}
+ if(focus&&(!root.classList.contains('setup-tray')||sheet.open)){const heading=$('group'+i).querySelector('h3');heading.focus({preventScroll:true});if(sheet.open)sheet.scrollTop=0;else $('steps').scrollIntoView({block:'nearest'})}
 }
 function framePlay(state){
  $('game').setAttribute('data-phase',state)
@@ -1165,7 +1231,7 @@ function framePlay(state){
  requestAnimationFrame(()=>{
   if(opening||phase!==state||!$('passport').hidden)return
   let scene=$('surface'),rect=scene.getBoundingClientRect(),end=panel.getBoundingClientRect().bottom
-  if(root.classList.contains('mobile-play')&&!sheet.open){
+  if((root.classList.contains('mobile-play')||root.classList.contains('panorama-play'))&&!sheet.open){
    scene.scrollIntoView({block:'start',behavior:'instant'})
   }else if(state!=='setup'&&compact()&&!sheet.open&&(rect.top<0||end>window.innerHeight||hostFrame))scene.scrollIntoView({block:'start',behavior:'instant'})
  })
@@ -1231,14 +1297,17 @@ gameMenu.addEventListener('click',e=>{
 
 function viewportLayout(){
  const w=screenWindow.innerWidth,h=visual?.height??screenWindow.innerHeight
- const rotated=w>=560&&w<=1100&&w>h&&screenWindow.matchMedia('(orientation: landscape)').matches
+ const rotated=w>=540&&w<=1100&&w>h&&screenWindow.matchMedia('(orientation: landscape)').matches
+ const full=Boolean(theatre||document.fullscreenElement), panorama=typeof sheet.showModal==='function'&&(rotated||full&&w>h&&w>=540)
  root.classList.toggle('mobile-play',typeof sheet.showModal==='function'&&(w<=680||rotated))
  root.classList.toggle('wide-play',rotated||Boolean((theatre||document.fullscreenElement)&&w>=900&&w>h))
  root.classList.toggle('short-play',rotated&&h<570)
+ root.classList.toggle('panorama-play',panorama)
+ root.classList.toggle('setup-tray',panorama||root.classList.contains('mobile-play'))
  root.style.setProperty('--play-height',h+'px')
- if(sheet.open&&!root.classList.contains('mobile-play'))closeSetup(false)
+ if(sheet.open&&!root.classList.contains('setup-tray'))closeSetup(false)
  if(sheet.open)sheetBounds()
- compactChrome(Boolean(theatre||document.fullscreenElement))
+ compactChrome(full)
  if(gameMenu.open)menuBounds()
 }
 function sheetBounds(){
@@ -1257,7 +1326,7 @@ function updateDock(){
  if(rig>=0&&food>=0)$('openSetup').textContent='Review setup & cast ↑'
 }
 function openSetup(){
- if(opening||phase!=='setup'||!root.classList.contains('mobile-play')||sheet.open)return
+ if(opening||phase!=='setup'||!root.classList.contains('setup-tray')||sheet.open)return
  returnFocus=$('openSetup')
  // Open from the visible lake dock; the existing form keeps every chosen option.
  sheet.append(panel);sheetBounds();sheet.showModal();sheetBounds()
