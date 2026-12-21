@@ -682,7 +682,7 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
 #game[data-phase=lineup] #readout{align-self:center;color:#144d40}
 #game[data-phase=lineup] #panel #lock{min-height:44px}
 @media(max-width:520px){#aimTools{gap:3px}html.panorama-play #game[data-phase=lineup] #playRail #panel{grid-template-columns:1fr auto}html.panorama-play #game[data-phase=lineup] #panel #lock{max-width:138px;padding:5px}#aimTools select{font-size:12px}}
-#feedBox{grid-column:1/-1;background:#ecf3e4;padding:8px 12px;margin:5px 0;border-radius:12px;color:#163f32}#feedPicks{display:flex;gap:5px;margin:7px 0}#game #panel #feedPicks button{flex:1;font-size:13px;padding:6px 3px;min-height:44px;margin:0;width:auto}#feedBox label{display:flex;gap:7px;align-items:center;font-weight:650}#extraFeed{width:22px;height:22px;accent-color:#174d40}#feedBox small{font:12px system-ui;text-transform:none;letter-spacing:0}</style>
+#feedBox{grid-column:1/-1;background:#ecf3e4;padding:8px 12px;margin:5px 0;border-radius:12px;color:#163f32}#feedPicks{display:flex;gap:5px;margin:7px 0}#game #panel #feedPicks button{flex:1;font-size:13px;padding:6px 3px;min-height:44px;margin:0;width:auto}#feedBox label{display:flex;gap:7px;align-items:center;font-weight:650}#extraFeed{width:22px;height:22px;accent-color:#174d40}#feedBox small{font:12px system-ui;text-transform:none;letter-spacing:0}#secretShelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px;align-items:start}#passport #secretShelf details{padding:15px;background:#fff2c6;border:1px solid #d8b964;border-radius:15px;margin:0}#secretShelf p{font-size:14px}</style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
 <div class=offerActions><button id=offerAccept class=gold type=button>Go fullscreen</button><button id=offerDecline type=button>Stay on this page</button></div>
@@ -707,7 +707,7 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
 <p>Tap an unlocked card to see your best catch and learn how to recognise the fish.</p>
 <aside id=spotIntro><b>Spot the Fish</b><p id=spotIntroText></p><button id=startSpot class=dark hidden>Play Spot the Fish</button></aside>
 <div id=cards></div><div id=profile aria-live=polite></div><details id=compareFish hidden><summary>Compare rudd and roach</summary><div id=compareGrid></div></details>
-<h2 id=badgeTitle></h2><div id=badges></div>
+<h2 id=secretTitle></h2><p>Hunt for these in Practice. Return the fish to collect your stamp.</p><div id=secretShelf></div><h2 id=badgeTitle></h2><div id=badges></div>
 <button class="wide dark" id=returnGame>Back to game</button>
 <details><summary>Manage my records</summary><p>Everyone playing in this browser shares this passport. Clearing it removes all cards, badges, records and the saved Adventure.</p><button id=erase>Clear passport and restart</button></details>
 </div>
@@ -1030,7 +1030,7 @@ function swim(i,x,y,size,dir,time,angle,near){
  c.save();c.translate(x,y);c.scale(dir*size,size);c.rotate(angle)
  let w=Math.sin(time*6+i)
  if(!near)c.globalAlpha=.47
- paintFish(i,w)
+ paintFish(i,w,near&&i===caught?special:0)
  if(near){
   oval(35,-5,10,11,'#173c38');oval(35,-5,8.6,9.5,'#fffde4')
   oval(38,-5,5,6,'#173c38');oval(39,-8,2,2,'white')
@@ -1303,14 +1303,14 @@ function playScene(ms){
   let X=fx+8-24*q+positionAt(ms)*32+Math.sin(t*5)*8,Y=fy-jump*(boss()?112:65)
   oval(X,fy,45,11,'#0b403e66')
   let turn=(u-.42)*2.1,sz=boss()?1.18:.87
-  if(jump<=.03){c.save();c.globalAlpha=.67;c.translate(X,fy);c.scale(side<0?-.7:.7,.7);paintFish(caught);c.restore()}if(jump>.03){
-   c.save();c.translate(X,Y);c.rotate(turn);c.scale(-sz,sz);paintFish(caught,Math.sin(t*15));c.restore()
+  if(jump<=.03){c.save();c.globalAlpha=.67;c.translate(X,fy);c.scale(side<0?-.7:.7,.7);paintFish(caught,0,special);c.restore()}if(jump>.03){
+   c.save();c.translate(X,Y);c.rotate(turn);c.scale(-sz,sz);paintFish(caught,Math.sin(t*15),special);c.restore()
   }
   let lip=jump>.03?53*sz:0;line(tx,ty,X-Math.cos(turn)*lip,Y-Math.sin(turn)*lip,2,'#fffce1')
   spray(X,fy,u/.5);spray(X,fy,(u-.77)/.55)
  }else if(phase==='land'){
   line(px+64,331,fx,fy,7,'#172d32');oval(fx,fy,70,38,'#193735');oval(fx,fy,64,33,'#80b7ae')
-  c.save();c.translate(fx+3,fy);paintFish(caught);c.restore()
+  c.save();c.translate(fx+3,fy);paintFish(caught,0,special);c.restore()
  }else if(['lineup','swing','aim','setup'].includes(phase))idleFloat(tx,ty,tx+3,ty+55,t);else if(phase!=='wild')idleFloat(tx,ty,fx+12,fy,t)
 }
 function idleFloat(tx,ty,x,y,t){
@@ -1686,6 +1686,35 @@ function castSignal(state,title,line){
  $('castTitle').textContent=title
  $('cue').textContent=line
 }
+let special=0
+const secrets=[
+ ['Golden tench','Try tench at the lilies with a small helping of groundbait.','Look for a golden body and the rounded fins of a tench.'],
+ ['Mirror carp','Aim for a carp at the willow. Land a bullseye with a green release.','Look for scattered patches of large scales. Compare them with the regular rows on a common carp.'],
+ ['The double-figure club','Return a mirror carp with a mistake-free retrieve.','Your simulated catch weighed 12 lb (about 5.44 kg). Double figures here means at least 10 lb.']
+]
+function discovery(){
+ if(adventure||derby||caught!==target||fish[target][1]!==spot||fish[target][2]!==rig||fish[target][3]!==food)return 0
+ if(caught===0&&loosePlan===2&&!largePortion)return 1
+ if(caught===5&&precision>0&&accuracy===precision+10)return 2
+ return 0
+}
+function stampSecrets(d){
+ if(!special||adventure||derby)return
+ d.secrets[special-1]++
+ if(special===2&&cleanReel)d.secrets[2]++
+}
+function secretShelf(d){
+ const area=$('secretShelf');area.replaceChildren()
+ $('secretTitle').textContent='Secret catches · '+d.secrets.slice(0,3).filter(Boolean).length+' / 3'
+ secrets.forEach(([name,hint,fact],k)=>{
+  let card=document.createElement('details'),label=document.createElement('summary'),p=document.createElement('p')
+  label.textContent=d.secrets[k]?'★ '+name+' × '+d.secrets[k]:'Mystery '+(k+1)+' · Reveal clue'
+  p.textContent=d.secrets[k]?fact:hint;card.append(label)
+  if(d.secrets[k]){card.open=true;card.append(portrait(k?5:0,k?2:1))}
+  card.append(p);area.append(card)
+ })
+}
+
 function start(){
  const match=f=>Number(f[1]===spot)+Number(f[2]===rig)+Number(f[3]===food)
  let f=fish[target],n=match(f);caught=target;bonus=n*10
@@ -1698,6 +1727,7 @@ function start(){
   depthMiss='Try fishing '+['nearer the surface','in midwater','near the lake bed'][feeding[target]]+' for '+fish[target][0].toLowerCase()+'.'
   caught=-1
  }
+ special=discovery()
  bonus+=kitPoints
  castAt=performance.now()
  waitMs=camera&&relaxed?3000:1100
@@ -1791,7 +1821,7 @@ const facts=['Tench have small reddish eyes and rounded fins. Bubbles can be a c
 const saveKey='bac.firstcast.passport.v1'
 let persistent=false,selected=-1,landingScore=0
 function blankPass(){
- return {counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
+ return {secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
 }
 function loadPass(){
  const data=blankPass()
@@ -1824,6 +1854,7 @@ function earned(){
 function saveRelease(){
  if(persistent)recordBook=loadPass()
  let d=recordBook
+ stampSecrets(d)
  d.counts[caught]++;d.best[caught]=Math.max(d.best[caught],landingScore)
  if(cleanReel)d.clean++
  savePass()
@@ -1897,6 +1928,7 @@ function showPass(){
   let count=document.createElement('span');count.textContent=d.counts[i]?d.counts[i]+' released':'Release to collect';item.append(count)
  })
  if(unlocked)showDetails(d.counts[selected]?selected:d.counts.findIndex(Boolean))
+ secretShelf(d)
  $('badgeTitle').textContent='Badges · '+awards.filter(a=>a[0]).length+' / 6'
  $('badges').innerHTML=awards.map(([ok,title,desc])=>'<div class="'+(ok?'won':'locked')+'"><span>'+(ok?'★':'☆')+'</span><b>'+title+'</b><p>'+(ok?'Earned! ':'')+desc+'</p></div>').join('')
  $('back').focus()
@@ -1939,17 +1971,21 @@ savePass()
 let sound=false,audio,accuracy=0,aim=0,startTime=0,delta=0,prize=0,rounds=0
 bag=fish.map(()=>0)
 function ding(hz){if(!sound)return;try{audio=audio||new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=hz;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.3);o.start();o.stop(audio.currentTime+.31)}catch{}}
-function portrait(i){
-let old=c,art=document.createElement('canvas');art.width=310;art.height=148;art.className='portrait';art.setAttribute('aria-label',fish[i][0]);c=art.getContext('2d');c.translate(151,78);c.scale(2,2);paintFish(i);c=old;return art}
-function paintFish(i,beat=0){
-const h=[23,29,20,23,19,26][i],t=fish[i][5],fin=['#405637','#526458','#dc622c','#df4f23','#be553a','#7f4924'][i]
+function portrait(i,kind=0){
+let old=c,art=document.createElement('canvas');art.width=310;art.height=148;art.className='portrait';art.setAttribute('aria-label',kind?secrets[kind-1][0]:fish[i][0]);c=art.getContext('2d');c.translate(151,78);c.scale(2,2);paintFish(i,0,kind);c=old;return art}
+function paintFish(i,beat=0,kind=0){
+const h=[23,29,20,23,19,26][i],t=kind===1?'#ffbd13':kind===2?'#926240':fish[i][5],fin=kind===1?'#de771a':['#405637','#526458','#dc622c','#df4f23','#be553a','#7f4924'][i]
 poly(fin,-29,0,-62+5*beat,-20+7*beat,-54,7*beat,-62+5*beat,20+7*beat);if(i===0){c.beginPath();c.moveTo(-20,-h+4);c.quadraticCurveTo(-12,-h-21,13,-h+6);c.fillStyle=fin;c.fill()}
  else poly(i===2?'#436a47':fin,-20,-h+4,-5,-h-9,18,-h+5)
 oval(4,0,49,h,grad(-h,h,'#183d33',t));oval(5,3,46,h-4,grad(-h,h,t,'#ffe6a7'))
-if(i===5&&boss()){poly('#ffda45',12,-22,9,-33,19,-27,25,-36,31,-27,40,-33,37,-20);oval(25,-26,2,3,'#cd4833')}
+if(!kind&&i===5&&boss()){poly('#ffda45',12,-22,9,-33,19,-27,25,-36,31,-27,40,-33,37,-20);oval(25,-26,2,3,'#cd4833')}
 for(let k=-3;k<4;k++)for(let j=-2;j<3;j++)if(k*k+j*j<12)oval(k*9+(j%2)*4,j*6,3,2,'#ffffff38')
 if(i===2)for(let k=-2;k<3;k++)poly('#183128e0',k*10-4,-15,k*10+3,-16,k*10+1,10,k*10-2,8)
-if(i===5)for(let row=-2;row<=2;row++)for(let j=-3;j<=3;j++){let x=j*10+(row%2)*5,y=row*6;c.beginPath();c.arc(x,y,5,-1.1,1.1);c.strokeStyle='#95603a96';c.lineWidth=.9;c.stroke()}
+if(kind===2)for(let [x,y] of [[-26,-7],[-14,-11],[-1,-12],[12,-11],[23,-8],[-17,5],[9,8]]){
+ oval(x,y,6,5,'#7b5936');oval(x,y-1,5,4,'#ffe0a0');oval(x-1,y-2,3,1,'#fffbe7')
+}
+if(kind===1)for(let x of [-24,-8,8,24]){line(x,-10,x,-2,1.5,'#fff6ac');line(x-4,-6,x+4,-6,1.5,'#fff6ac')}
+if(i===5&&kind!==2)for(let row=-2;row<=2;row++)for(let j=-3;j<=3;j++){let x=j*10+(row%2)*5,y=row*6;c.beginPath();c.arc(x,y,5,-1.1,1.1);c.strokeStyle='#95603a96';c.lineWidth=.9;c.stroke()}
 poly(fin,16,4,1,15+4*beat,7,4);poly(fin,-12,h-3,-22,h+6,-3,h-3)
 oval(36,-5,5,5,i===4||i===0?'#ef7436':'#ffdd79');oval(36,-5,3,3,'#132e2c');oval(37,-6,1,1,'white')
 line(43,4,53,i===3?-3:3,1.5,'#5f422d');if(i===5){line(50,4,57,13,1.7,'#593822');line(46,5,48,13,1.5,'#593822')}}
@@ -2105,6 +2141,9 @@ function chooseCast(clear=''){
  const long=spot===1
  screen('aim','<small>'+(clear||'Ready to cast')+'</small><h2>'+(long?'Reach the deep water':'Land softly near the bank')+'</h2><p>'+(long?'An overhead cast reaches the feeding fish in deeper water.':'A gentle swing lands the bait quietly near the bank.')+' Check behind and above you first.</p>')
  feedControls()
+ if(!adventure&&!derby&&(target===0||target===5)){
+ const tip=document.createElement('details');tip.innerHTML='<summary>★ Secret catch clue</summary><p>'+secrets[target===0?0:1][1]+'</p>';panel.append(tip)
+ }
  button(long?'Use an overhead cast':'Use a gentle swing',()=>{
   overhead=long;goal=overhead?.74:.32;power=0;startTime=performance.now()
   direction();panel.focus({preventScroll:true})
@@ -2232,7 +2271,7 @@ function netScene(px,tx,ty,t){
  oval(x,y,46,32,'#ffdb76');oval(x,y,42,28,'#18494c')
  for(let i=-2;i<=2;i++){line(x-30,y+i*9,x+30,y+i*9,1,'#b3eacb');line(x+i*13,y-23,x+i*13,y+23,1,'#b3eacb')}
  line(tx,ty,X-28,y,2,'#ffffed')
- c.save();c.translate(X,y);c.scale(driftFrom<0?.65:-.65,.65);paintFish(caught);c.restore()
+ c.save();c.translate(X,y);c.scale(driftFrom<0?.65:-.65,.65);paintFish(caught,0,special);c.restore()
 }
 function netGame(){
  const focused=panel.contains(document.activeElement)
@@ -2320,8 +2359,8 @@ function land(){
 
  bag[caught]++;streak++;landingScore=40+bonus+accuracy;points+=landingScore;ding(910)
  const focused=panel.contains(document.activeElement)
- screen('land','<section id=careCard><div id=careHeading><div><small>In the net · +'+landingScore+' pts</small><h2>'+(caught===target?'':'Surprise! ')+nameOf(caught)+'</h2></div></div><ol id=careSteps><li><b>Protect.</b> Keep the fish low over a wet unhooking mat.</li><li><b>Ask for help.</b> Let an adult handle the hook.</li><li><b>Return.</b> Put the fish gently back in the lake as soon as you can.</li></ol></section>')
- $('careHeading').append(portrait(caught))
+ screen('land','<section id=careCard><div id=careHeading><div><small>In the net · +'+landingScore+' pts</small><h2>'+(caught===target?'':'Surprise! ')+(special?secrets[special-1][0]:nameOf(caught))+'</h2></div></div><ol id=careSteps><li><b>Protect.</b> Keep the fish low over a wet unhooking mat.</li><li><b>Ask for help.</b> Let an adult handle the hook.</li><li><b>Return.</b> Put the fish gently back in the lake as soon as you can.</li></ol></section>')
+ $('careHeading').append(portrait(caught,special))
  const card=$('careCard')
  const release=adventure?button('Return fish & open its field guide',identifyFish,'wide gold',card):button('Return fish to the lake & try the quiz',question,'wide gold',card)
  if(focused)release.focus({preventScroll:true})
@@ -2524,6 +2563,7 @@ function question(){
  let arr=[1,2,3];for(let k=2;k>0;k--){let n=Math.floor(Math.random()*(k+1));[arr[n],arr[k]]=[arr[k],arr[n]]}
  for(let i of arr)button(q[i],()=>{let win=i===1;if(phase!=='quiz')return;if(win){points+=20;rounds++;ding(850)}screen('answer','<h2>'+(win?'Spot on! +20':'Now you know!')+'</h2><p><b>'+q[1]+'.</b> '+q[4]+'</p>'+(adventure?medalResult(win):''));saveAnswer(win);chatter(win?'right':'wrong',caught);button(adventure?(boss()?'See my trophies':'Next mission →'):casts>=6||derby&&!remaining?'Show my results':'Next cast →',next,'wide gold')
  let notes=earned().filter((a,k)=>a[0]&&!old[k][0]).map(a=>'★ '+a[1])
+ if(special)notes.unshift('★ '+secrets[special-1][0]+' stamp! '+(special===2&&cleanReel?'12 lb · Double-figure club! ':'')+secrets[special-1][2])
  if(first)notes.unshift('New card · '+fish[caught][0])
  else if(pb)notes.unshift('Personal best · '+landingScore+' pts')
  if(notes.length)passNote(notes.join('   /   '))
@@ -2532,7 +2572,7 @@ function question(){
 }
 function next(){if(derby&&(casts>=6||!remaining))return podium();if(adventure)return adventureNext();if(casts<6){if(phase==='answer'){let n=bag.indexOf(0);target=n<0?(target+1)%6:n;rig=food=-1}setup();return}
  let total=bag.reduce((a,b)=>a+b,0),species=bag.filter(Boolean).length;recordBook.free=Math.max(recordBook.free,points);savePass();screen('end','<small>St James’ Lake · '+points+' points</small><h2>'+(species===6?'Gold · Lake Explorer':species>=4?'Silver · Fish Finder':species?'Bronze · Junior Angler':'Keep practising!')+'</h2><p>'+total+' released · '+species+' species · '+rounds+' correct quiz answers</p><details><summary>Review Rod’s six fishing plans</summary>'+fish.map((f,i)=>'<p><b>'+f[0]+'</b> · '+spots[f[1]]+', '+rigs[f[2]].toLowerCase()+', '+bait[f[3]].toLowerCase()+'</p>').join('')+'</details>');button('Fish again',reset,'wide gold');button('My passport',showPass,'wide')}
-function reset(draw=true){clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
+function reset(draw=true){special=0;clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
 $('reset').onclick=()=>{if(adventure){startOrResume(true);return}if(!casts||phase==='end'||confirm('Start again and clear this trip’s points?'))reset()}
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';ding(540)};
 $('help').onclick=()=>{let g=$('guide');g.open=!g.open;if(g.open){g.querySelector('summary').focus({preventScroll:true});g.scrollIntoView({block:'nearest'})}}
