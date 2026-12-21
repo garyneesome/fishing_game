@@ -1989,6 +1989,7 @@ function useClearPatch(){
  chooseCast('New cast spot · safely away from the birds')
 }
 function aimCast(){
+ shoalShift=(shoalShift+1+Math.floor(Math.random()*4))%5
  lane=0;lockedWaterY=null;birdRoute=null
  if(casts%3===0){
   const swans=Math.floor(casts/3)%2===1
@@ -2022,14 +2023,15 @@ function chooseCast(clear=''){
  button('Change setup',setup,'quiet-choice')
  panel.focus({preventScroll:true})
 }
-let bearing=0,wind=0,offset=0,rangeStep=0,skill=0,dragAim=null,precision=0
+let shoalShift=0,bearing=0,wind=0,offset=0,rangeStep=0,skill=0,dragAim=null,precision=0
 function baseX(){return waters[spot]+lane}
 function swimPlan(){
  const x=baseX(),y=waterY()
- const near=spot!==1
- const tx=x+(spot===2?-1:1)*(lane?0:near?18:32)
- const ty=Math.max(122,y-(near?20:32))
- return {tx,ty,x,y,w}
+ const dx=[12,36,-12,24,0][shoalShift]
+ const tx=x+(spot===2?-1:1)*dx
+ const distance=[20,10,30,40,20][shoalShift]+(spot===1?10:0)
+ const ty=Math.max(122,y-distance)
+ return {tx,ty,x,y}
 }
 function aimPoint(){
  const {tx,ty,x,y}=swimPlan()
@@ -2054,7 +2056,7 @@ function direction(){
  const select=$('skillPick');select.selectedIndex=skill
  select.onchange=()=>{
   skill=select.selectedIndex
-  $('aimTip').textContent=['Tap or drag to the gold rings. The white dot shows wind drift.','Find the bubbles. Aim into the wind to land beside them.','No guide line. Read the ripples and allow for the wind.'][skill]
+  $('aimTip').textContent=['Tap or drag to the gold rings. The white dot shows wind drift.',fieldGuide[target].look+'. Allow for wind drift.',fieldGuide[target].look+'. Judge the drift without a guide line.'][skill]
   adjust(bearing)
  }
  for(const [id,h,v] of [['west',-1,0],['east',1,0],['far',0,1],['near',0,-1]])$(id).onclick=()=>adjust(bearing+h,rangeStep+v)
@@ -2096,11 +2098,11 @@ function guideCast(){
   let x=tx+dir*(69+i*5);line(x,ty+6,x+dir*5,ty-12-i*3,4,i%2?'#aec366':'#315745')
  }
  if(!skill)targetRings(tx,ty)
- for(let i=0;i<4;i++){
+ if(!skill)for(let i=0;i<4;i++){
   let z=(t+i*1.57),x=tx+Math.sin(z)*13,y=ty+Math.cos(z)*5
   oval(x,y,3,3,'#fffbe4');oval(x,y,1.5,1.5,'#417672')
  }
- c.beginPath();c.ellipse(tx,ty,21+Math.sin(t)*6,9,0,0,2*pi);c.strokeStyle='#fffad8';c.lineWidth=2;c.stroke()
+ if(skill!==2){c.beginPath();c.ellipse(tx,ty,21+Math.sin(t)*6,9,0,0,2*pi);c.strokeStyle='#fffad8';c.lineWidth=2;c.stroke()}
  if(skill!==2)for(let j=0;j<15;j++){
   let u=j/14
   oval(baseX()-85+(ax-baseX()+85)*u+wind*12*u*u,285+(by-285)*u-230*u*(1-u),3,3,'#ffffff')
@@ -2704,7 +2706,7 @@ function conditions(t){
  }
 }
 function waterSigns(t){
- const d=activeClue();if(!d)return
+ const d=phase==='lineup'?{...fieldGuide[target],point:[swimPlan().tx,swimPlan().ty]}:activeClue();if(!d)return
  const u=motionReduced()?3:t/340,[x,y]=d.point
  c.save()
  if(d.effect==='rings'||d.effect==='roll'){
