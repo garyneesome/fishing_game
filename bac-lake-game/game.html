@@ -1007,6 +1007,10 @@ function showWater(){
 function describeWater(){
  let f=fish[target],i=caught<0?target:caught,voice=personality(i)[0],line
  if(phase==='bite')line=rig===2?'The rod tip bends. Lift gently now!':'The float dips under. Lift gently now!'
+ else if(phase==='nibble'&&caught>=0){
+  $('comment').textContent=chat?voice+' • '+(boss()&&i===5?'Fooled you! I might come back for seconds…':fishWatch[i][0]):fishWatch[i][1]
+  return
+ }
  else if(caught<0){
   line=depthMiss|| (spot!==f[1]?['Try finding me by the lilies!','Try the deeper water!','Look near the willow!'][f[1]]:
    food!==f[3]?['Any long, wriggly worms?','Got any tiny maggots?','Got anything in yellow, mate?','A flake of bread, please!'][f[3]]:
@@ -1056,6 +1060,49 @@ function hookBait(x,y,t){
  }
  c.restore()
 }
+const fishWatch=[
+ ['Who put a snack in my bubble bath?','Watch the tench nose along the bottom.'],
+ ['Make room! I brought the whole class.','Bream often feed together in a shoal.'],
+ ['Shhh… I’m practising my ambush!','Watch the perch pause, then dart forward.'],
+ ['Table for one, right at the top!','The rudd comes up to inspect the bait.'],
+ ['Last one there is a slowcoach!','Look for silver flashes as the roach turn.'],
+ ['Just looking… or am I?','The carp backs away before taking another look.']
+]
+function approachFish(i,p,x,y,size,time,still,miss,king){
+ const q=miss?Math.min(1,p/.61):p
+ const retreat=miss?smooth((p-.61)/.38):0
+ let progress=smooth((q-.035)/.965),height=140,angle=0
+ if(i===0){
+  height=200;angle=.18*Math.sin(q*5*Math.PI)
+  if(!still&&p<1)for(let k=0;k<5;k++){
+   const rise=(time*.48+k*.2)%1
+   oval(282+k*12+Math.sin(time+k)*5,225-rise*96,3+k%3,3+k%3,'#d9fff9a8')
+  }
+ }else if(i===1||i===4){
+  const silver=i===4
+  for(let j=0;j<(silver?3:2);j++){
+   let cx=45+smooth(q/.85)*(255+j*90)-retreat*180
+   let cy=(y>130?52:183)+j*23+Math.sin(time*3+j)*6
+   swim(i,cx,cy,silver?.71:1.04,1,time+j,.08,false)
+   if(silver&&!still)oval(cx,cy,5+4*Math.sin(time*6+j),1.7,'#fffde4ab')
+  }
+  progress=silver?.44*smooth(q/.32)+.56*smooth((q-.45)/.55):smooth(q)
+ }else if(i===2){
+  progress=.53*smooth(q/.34)+.47*smooth((q-.72)/.23)
+  height=184;angle=-.14*(1-smooth(q/.9))
+ }else if(i===3){
+  height=168;progress=.7*smooth(q/.61)+.3*smooth((q-.65)/.35)
+  angle=-.28*Math.sin(q*Math.PI)
+ }else{
+  const back=king?.43:.23
+  progress=.88*smooth(q/.43)-back*smooth((q-.43)/.21)+(.12+back)*smooth((q-.66)/.34)
+  height=175;angle=.13*Math.sin(q*4*Math.PI)
+ }
+ const fx=34+(x-34)*progress-318*retreat
+ const fy=height+(y-height)*smooth((q-.09)/.85)+Math.sin(time*3)*4*(1-q)
+ swim(i,fx,fy,size,1-2*smooth(retreat*3),time,angle*(1-q),true)
+}
+
 function underwater(t){
  if(dive.hidden)return
  let old=c;c=under;c.save();c.scale(1.5,1.5)
@@ -1091,12 +1138,11 @@ function underwater(t){
  feedingScene(p,time)
  const rival=caught>=0&&caught!==target?target:(i+3)%6
  let away=smooth((p-.58)/.33)
- swim(rival,920-234*smooth(p/.58)+275*away,depth>125?96:174,1.26,2*smooth(away*3)-1,time,.08,false)
+ if(i!==1&&i!==4)swim(rival,920-234*smooth(p/.58)+275*away,depth>125?96:174,1.26,2*smooth(away*3)-1,time,.08,false)
  if(phase!=='bite')hookBait(X,Y,time)
- const leave=caught<0?smooth((p-.6)/.38):0
+
  let size=(document.documentElement.classList.contains('panorama-play')?1.66:1.98)+(boss()&&i===5?.62:i===5?.24:0),at=X-53*size-9*(1-take)
- let fx=34+(at-34)*smooth((p-.05)/(caught<0?.52:.95))-305*leave,fy=140+(Y-5-140)*smooth((p-.18)/(caught<0?.4:.79))+Math.sin(time*3)*4*(1-p)
- swim(i,fx,fy,size,1-2*smooth(leave*3),time,(1-p)*.09*Math.cos(time*2),true)
+ approachFish(i,p,at,Y-5,size,time,still,caught<0,boss())
  if(phase==='bite')line(X-12,-10,X,Y,2,'#fffde7')
  c.restore();c=old
 }
@@ -1658,7 +1704,7 @@ function start(){
  nibbleMs=camera&&relaxed?2600:1250+Math.random()*1300
  const effect=feedEffect(loosePlan,largePortion,target)
  feedReward=caught===target?effect.reward:0;bonus+=feedReward
- nibbleMs+=effect.delay
+ nibbleMs+=effect.delay+(camera&&relaxed&&caught===5?(boss()?1300:650):0)
  const focusCast=panel.contains(document.activeElement)
  casts++;rivals();screen('wait','<div id=castSignal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id=castIcon></path></svg><div><b id=castTitle></b><p id=cue></p></div></div>')
  castSignal('wait','Line in the water',rig===2?'Watch the rod tip for a steady pull.':'Watch the float. Wait for it to go under.')
@@ -1673,6 +1719,7 @@ function start(){
  if($('surface').getBoundingClientRect?.().top<0)$('surface').scrollIntoView({block:'start'})
  timer=setTimeout(()=>{
   closeGameMenu(false);phase='nibble';$('game').dataset.phase='nibble'
+  if(!dive.hidden)describeWater()
   castSignal('nibble','Not yet',rig===2?'The tip twitched. Wait for a steady pull.':'The float bobbed. Wait for it to go under.')
   timer=setTimeout(()=>{
    if(depthMiss)return lost(depthMiss,'depth')
