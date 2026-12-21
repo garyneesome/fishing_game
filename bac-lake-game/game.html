@@ -1874,8 +1874,7 @@ function baseX(){return waters[spot]+lane}
 function adjust(n){
  bearing=Math.max(-5,Math.min(5,Math.round(n)))
  offset=(bearing+wind)*14
- const risk=Math.abs(offset)>=49
- $('readout').textContent=(bearing===0?'Straight':Math.abs(bearing)+(bearing<0?' left':' right'))+' · '+(risk?(spot===1?'Well outside the ring':'Too close to the reeds'):Math.abs(offset)<=14?(offset?'Inside ring':'Bullseye'):offset>0?'Aim further left':'Aim further right')
+ $('readout').textContent=(bearing===0?'Straight':Math.abs(bearing)+(bearing<0?' left':' right'))+' · '+(Math.abs(offset)<=14?(offset?'Inside ring':'Bullseye'):offset>0?'Aim further left':'Aim further right')
  $('lock').disabled=Math.abs(offset)>14
  $('lock').textContent=Math.abs(offset)>14?'Move the white dot into the rings':'Aim set: Build your swing →'
  draw(performance.now())
@@ -1904,18 +1903,6 @@ document.addEventListener('keydown',e=>{
 function guideCast(){
  if(!['lineup','swing','wait','nibble','bite'].includes(phase))return
  let x=baseX(),y=waterY()
- // Open water stays clear; reed clumps mark the margins at the bank.
- if(spot!==1)for(let side of [-1,1]){
-  const at=x+side*67
-  oval(at,y+7,23,4,'#173f3b80')
-  for(let j=0;j<6;j++){
-   const a=at+(j-2.5)*5,h=15+(j*17)%23,d=(j-2.5)*3
-   const blade=j%2?'#789642':'#3e6647'
-   c.beginPath();c.moveTo(a-2,y+7);c.quadraticCurveTo(a+1,y-h*.42,a+d,y-h)
-   c.quadraticCurveTo(a+5,y-6,a+2,y+7);c.fillStyle=blade;c.fill()
-   if(j===1||j===3||j===4){bend(a,y+6,a,y-h*.52,a+d,y-h,1.7,'#627444');oval(a+d,y-h-3,2.6,6.2,'#79482c',-d*.045)}
-  }
- }
  if(phase!=='lineup')return
  let ax=x+14*bearing,bx=Math.min(945,x+offset)
  for(let j=0;j<15;j++){
