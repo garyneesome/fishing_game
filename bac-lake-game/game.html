@@ -1,9 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>First Cast · Brackley Angling Club</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#ecf1e6;color:#123f35;font:16px/1.45 system-ui,sans-serif}main{max-width:880px;margin:auto;background:#fffdf4;border-radius:22px;overflow:hidden;box-shadow:0 10px 40px #16383318}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{background:#103e36;color:#fff9dd;padding:14px 4%}h1,h2,p{margin:0}h1,h2{font: bold clamp(23px,4vw,34px)/1.13 Georgia}small,b.label{font:bold 11px system-ui;letter-spacing:1.5px;text-transform:uppercase}header small{color:#b8dacc}#score{font-weight:800;color:#ffe28a}button,select{font:inherit;font-weight:700;cursor:pointer;color:#153e35;border:1px solid #c2d2c2;border-radius:13px;padding:10px;background:white;min-height:45px}button:hover{border-color:#17644e;background:#e6f3df}button[aria-pressed=true],button.dark{background:#145749;color:white;border-color:#145749}button:focus-visible,select:focus-visible{outline:3px solid #d77928;outline-offset:2px}header button{background:transparent;color:white;border-color:#ffffff50;font-size:13px}header button:hover{color:#173e34}.scene{position:relative}canvas{display:block;width:100%;height:auto}.scene button{position:absolute;top:46%;transform:translateX(-50%);box-shadow:0 3px 8px #142c3344;padding:6px 11px;font-size:14px;min-height:40px}.scene button[aria-pressed=true],.gold{background:#ffcf56;color:#163e32;border-color:#dfa933}.panel{padding:19px 4%}#hint,.note{background:#ecf4e4;padding:12px 15px;border-radius:13px;margin:12px 0}p{margin:8px 0}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:5px 0 13px}.options button{font-size:15px;padding:8px 3px}.wide{width:100%;font-size:18px;padding:13px;margin:5px 0}.gold:hover{background:#f9dc82}footer{padding:12px 4%;font-size:13px;background:#f2efdf;flex-wrap:wrap}footer button{font-size:13px}details{padding:10px 4%;font-size:14px}summary{cursor:pointer;font-weight:700}progress{width:100%;accent-color:#24775c}#log{font-size:14px}.fish{max-width:200px;margin:auto}.panel:focus{outline:none}button:disabled{opacity:.65;cursor:default} @media(max-width:520px){body{font-size:15px}main{border-radius:0}.scene button{font-size:12px;padding:4px 7px}.panel{padding:13px 4%}.options button{font-size:13px}header small{font-size:9px}select{font-size:15px}header{padding:10px 4%}}
-#food{grid-template-columns:repeat(4,1fr)}#actions button{flex:1}#log{order:3;display:grid;grid-template-columns:repeat(6,1fr);width:100%;gap:6px}#log button{border:1px dashed #a5b49c;background:#ffffff80;font-size:12px;padding:3px;color:#475f55;opacity:1}#log button:not(.found) canvas{filter:grayscale(1);opacity:.48}#log button.found{background:#dbedcd;border:1px solid #8caf71}#log span{display:block}canvas.portrait{max-width:205px;margin:auto}.meter{position:relative;background:linear-gradient(90deg,#fcd796 35%,#4b9666 35% 65%,#fcd796 65%);height:24px;border-radius:12px;margin:20px 0}.meter i{position:absolute;top:-5px;height:34px;width:7px;border-radius:5px;background:#113a34}#hint{border-left:4px solid #81ac74}#hint:before{content:"Rod’s clue   ";font-weight:bold}#score{white-space:nowrap}.scene button{border:2px solid white}.panel h2{margin:6px 0 12px}.scene{background:#317972}header button{padding:7px}#pegs:empty{display:none}@media(max-width:560px){#log{grid-template-columns:repeat(3,1fr)}header{gap:4px}header small{letter-spacing:0}header button{font-size:12px}#score{font-size:13px}#food button{font-size:12px}.scene canvas{height:190px}.scene button{top:40%}.row select{max-width:151px}.panel .label{letter-spacing:1px}}@media(max-width:359px){header small{display:none}#food{grid-template-columns:1fr 1fr}}
+#food{grid-template-columns:repeat(4,1fr)}#actions button{flex:1}#log{order:3;display:grid;grid-template-columns:repeat(6,1fr);width:100%;gap:6px}#log button{border:1px dashed #a5b49c;background:#ffffff80;font-size:12px;padding:3px;color:#475f55;opacity:1}#log button:not(.found) canvas{filter:grayscale(1);opacity:.48}#log button.found{background:#dbedcd;border:1px solid #8caf71}#log span{display:block}canvas.portrait{max-width:205px;margin:auto}.meter{position:relative;background:linear-gradient(90deg,#fcd796 35%,#4b9666 35% 65%,#fcd796 65%);height:24px;border-radius:12px;margin:20px 0}.meter i{position:absolute;top:-5px;height:34px;width:7px;border-radius:5px;background:#113a34}#hint{border-left:4px solid #81ac74}#hint:before{content:"Rod’s clue   ";font-weight:bold}#score{white-space:nowrap}.scene button{border:2px solid white}.panel h2{margin:6px 0 12px}.scene{background:#317972}header button{padding:7px}@media(max-width:560px){#log{grid-template-columns:repeat(3,1fr)}header{gap:4px}header small{letter-spacing:0}header button{font-size:12px}#score{font-size:13px}#food button{font-size:12px}.scene canvas{height:190px}.scene button{top:40%}.row select{max-width:151px}.panel .label{letter-spacing:1px}}@media(max-width:359px){header small{display:none}#food{grid-template-columns:1fr 1fr}}
  
-#pegs button{top:4%;min-height:38px}
+
 #chum{position:absolute;right:3%;bottom:1%;width:42%;text-align:right;pointer-events:none}
 #chum.left{left:3%;right:auto;text-align:left}
 #words{position:relative;display:inline-block;max-width:245px;background:#fffef1;color:#123a35;padding:9px 15px;border:2px solid #16443b;border-radius:19px;text-align:left;font-size:clamp(13px,2vw,17px);line-height:1.2;font-weight:750;box-shadow:0 4px 8px #07323c33;margin-bottom:8px}
@@ -95,7 +95,7 @@ nav button{padding:7px 3px}
  #certFish canvas{width:36mm}
  #awardDate{font:11pt system-ui}
 }
-#game.opening #gameChrome,#game.opening #trail,#game.opening #panel,#game.opening #pegs,#game.opening #chum,#game.opening #gameExtras{display:none}
+#game.opening #gameChrome,#game.opening #trail,#game.opening #panel,#game.opening #chum,#game.opening #gameExtras{display:none}
 #intro[hidden],#welcome[hidden]{display:none}
 #intro{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#052e29ef,#052e29af 31%,transparent 60%);color:#fff9dc;padding:6% 5%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 #intro small{color:#ffda77;font-size:clamp(10px,1.7vw,15px);letter-spacing:2px}
@@ -244,7 +244,7 @@ main{overflow:clip}
  #compactNext:not([hidden]){display:block}
  #panel .waiting{display:none}
  #panel .meter{margin:13px 0}
- #surface #pegs button{min-height:44px}
+
  #game:not(.opening) #lake{height:clamp(170px,45vw,240px)}
  #game:not(.opening) .split #lake{height:clamp(155px,39vw,212px)}
  #game #under{height:clamp(108px,30vw,170px)}
@@ -321,7 +321,7 @@ main{overflow:clip}
 @media(max-width:680px){
  #game #steps button{font-size:12px}
  #game #steps span{font-size:11px}
- #surface #pegs button{min-width:44px}
+
  #setupTools button{font-size:13px}
  #steps{scroll-margin-top:clamp(180px,45vw,252px)}
 }
@@ -502,7 +502,7 @@ html.immersive-play.mobile-play:not(.wide-play) #game #surface.split #lake{heigh
 html.immersive-play #weatherBand{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:3;max-width:calc(100% - 108px);padding:6px 9px;gap:3px 9px;border:1px solid #e7fff27a;border-radius:12px;background:#0b332ce8;color:#fff9de;font-size:11px;line-height:1.2;pointer-events:none}
 html.immersive-play #game[data-winter] #weatherBand{background:#132945e8;color:#fff9de;border-color:#d6e8ff82}
 html.immersive-play #weatherBand #lakeWind{font-weight:750}
-html.immersive-play #game:not(.opening) #pegs button{top:58px}
+
 html.immersive-play #weatherBand #lakeWeather{font-weight:650}
 html.short-play.immersive-play #weatherBand #lakeWeather{display:none}
 #menuToggle{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));left:auto;z-index:6;min-width:80px;min-height:44px;transform:none;font-size:13px;padding:5px 10px;border:1px solid #e7fff28a;border-radius:13px;background:#103e36ef;color:#fff8df;box-shadow:0 2px 10px #08272255}
@@ -547,6 +547,40 @@ html[data-game-motion=on] #gameMenu[open]{animation:menu-drop .18s ease-out both
 #gameMenu #controlHelp{padding-left:20px}
 #gameMenu #gameSettings{padding:5px 8px}
 html:not(.immersive-play) #menuToggle{display:none}
+/* One spot picker: the numbered cards match the markers on the lake. */
+#spotMap{
+ position:relative;width:100%;max-width:560px;height:clamp(79px,17vh,154px);margin-inline:auto;overflow:hidden;
+ border:1px solid #286568;border-radius:12px;background:#235b64 url(lake.png) center/100% 100% no-repeat
+}
+#game[data-winter] #spotMap,main:has(#game[data-winter]) #setupSheet #spotMap{background-image:url(lake-winter.webp)}
+#spotMap span{
+ position:absolute;left:var(--pin-x);top:var(--pin-y);transform:translate(-50%,-50%);
+ display:grid;place-items:center;min-width:26px;height:26px;
+ border:2px solid #fffce5;border-radius:50%;background:#143b3ae8;color:#fffce5;
+ font-weight:850;font-size:13px;box-shadow:0 1px 7px #052729a6
+}
+#spotMap span.active{background:#ffd76a;color:#203b2b;border-color:#fff3bb;box-shadow:0 0 0 4px #ffd76a70,0 2px 8px #052729a6}
+#panel #place{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:560px;gap:6px;margin:8px auto}
+#panel #place button{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+ min-height:70px;padding:7px 8px;text-align:left;background:#f4f8ee;border:1px solid #bbcdbd;border-radius:10px;
+ color:#17473b;font-size:14px;line-height:1.2
+}
+#panel #place button:hover{border-color:#4b7d69;background:#e7f0dc}
+#panel #place button[aria-pressed=true]{border-color:#9c731e;background:#fff1be;color:#2e422a;box-shadow:inset 0 0 0 1px #b3872a}
+#panel #place .spotName{display:flex;align-items:center;gap:5px;font-weight:825}
+#panel #place .spotNum{
+ display:grid;place-items:center;flex:0 0 19px;height:19px;border-radius:50%;
+ background:#d8e8da;color:#19483c;font-size:11px
+}
+#panel #place button[aria-pressed=true] .spotNum{background:#ffd670;color:#32240b}
+#panel #place .optionNote{font-size:11px;padding:4px 0 0;line-height:1.25}
+#panel #spotHelp{font-size:13px;color:#365b4e}
+@media(max-width:390px){#panel #place button{padding:6px 5px;font-size:12px}#panel #place .spotName{gap:3px}}
+html.short-play #spotMap,html.short-play #panel #place{max-width:435px}
+html.short-play #setupSheet #panel:has(#group0.active)>:is(h2,small,p:not(:is(#hint,#rodObservation)),#steps){display:none}
+html.short-play #setupSheet #panel #place button{min-height:57px}
+html.short-play #setupSheet #panel #group0 h3{margin-top:0}
 /* Wide play uses the entire lake. Controls occupy only the current action dock. */
 html.setup-tray #setupDock:not([hidden])+#panel{display:none}
 html.panorama-play #game #playStage{
@@ -601,7 +635,7 @@ html.panorama-play #game #dive #comment{
  padding:5px 12px;border-radius:14px;background:#113c35eb;color:#fffce2;text-align:center;font-size:clamp(12px,1.7vw,15px);
  text-wrap:pretty
 }
-html.panorama-play #game[data-phase=setup] #pegs button{z-index:1}
+
 #wildChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #wildChoices .wide{line-height:1.2;margin:2px 0}
 #panel .quiet-choice{
@@ -642,7 +676,7 @@ html.panorama-play.short-play #game #welcome #crew canvas{max-width:48px}
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
 <div class=offerActions><button id=offerAccept class=gold type=button>Go fullscreen</button><button id=offerDecline type=button>Stay on this page</button></div>
 </dialog><button id=menuToggle hidden aria-haspopup=dialog aria-expanded=false aria-controls=gameMenu>Menu ▾</button><dialog id=gameMenu aria-labelledby=menuTitle><div class=menuHead><strong id=menuTitle>First Cast menu</strong><button id=closeGameMenu>Close</button></div><div class=menuActions id=menuActions><button id=focusExit>Exit full screen</button><button id=menuExpand>Full screen</button></div><div id=menuContents></div></dialog><div id=game><div id=gameChrome><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section></div><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span><button id=full hidden>Full screen</button></div>
-<div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><div id=pegs></div><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
+<div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
 <div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
 <div id=gameExtras><footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
 <details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div></div><section id=passport hidden>
@@ -1490,7 +1524,7 @@ if(typeof ResizeObserver!=='undefined'){
  new ResizeObserver(()=>$('playStage').style.setProperty('--dock-height',Math.ceil(rail.getBoundingClientRect().height)+'px')).observe(rail)
 }
 
-function screen(state,html){closeSetup(false);closeGameMenu(false);setupDock.hidden=state!=='setup'||opening;rail.scrollTop=0;clearTimeout(timer);phase=state;framePlay(state);$('openPass').disabled=['lineup','wild','swing','aim','wait','bite','nibble','fight','net','land'].includes(state);panel.innerHTML=html;$('pegs').replaceChildren();$('score').textContent='★ '+points+' pts';pathBar();book();chatterState();showWater();weatherUI();draw(performance.now())}
+function screen(state,html){closeSetup(false);closeGameMenu(false);setupDock.hidden=state!=='setup'||opening;rail.scrollTop=0;clearTimeout(timer);phase=state;framePlay(state);$('openPass').disabled=['lineup','wild','swing','aim','wait','bite','nibble','fight','net','land'].includes(state);panel.innerHTML=html;$('score').textContent='★ '+points+' pts';pathBar();book();chatterState();showWater();weatherUI();draw(performance.now())}
 const layers=['Shallow','Midwater','Lake bed'],hooks=['18 · small','14 · medium','10 · large'],floats=['Slim','Rounded'],feeding=[2,2,1,0,1,2]
 let manual=false,hookSize=0,layer=0,shape=0,depthMiss='',kitPoints=0
 function plan(){
@@ -1499,14 +1533,8 @@ function plan(){
 function guideRig(){[hookSize,shape,layer]=plan()}
 function rigDepth(){return rig===2?2:layer}
 function illustrate(b,id,j){
- if(id==='pegs')return
  let art=''
  const water='<path d="M4 30 Q12 25 21 30T39 30T60 30V39H4Z" fill="#5cbdb4"/><path d="M11 34h12m9 1h19" stroke="white"/>'
- if(id==='place')art=[
- '<ellipse cx="32" cy="26" rx="24" ry="8" fill="#4a8d46"/><path d="M32 25Q11 22 16 11L27 16L32 5L37 16L48 11Q52 23 32 25" fill="#fff4ea"/><circle cx="32" cy="20" r="5" fill="#ffaa3a"/>',
- '<path d="M5 15Q16 7 26 15T46 15T59 15V35H5Z" fill="#347c98"/><path d="M32 5V27M25 20L32 27L39 20" fill="none" stroke="#fff4c0" stroke-width="4"/>',
- '<path d="M21 32Q18 12 42 11" stroke="#845831" stroke-width="6" fill="none"/><path d="M7 23Q7 1 31 3Q57 1 56 27L49 20L45 26L40 17L35 23L28 15L13 28Z" fill="#58984e"/><path d="M15 20Q16 10 26 8M35 7Q47 9 49 17" fill="none" stroke="#b3d875" stroke-width="3"/>'
- ][j]+water
  if(id==='rig'||id==='floatPick')art=j===2?'<g transform="rotate(20 32 21)"><rect x="18" y="6" width="28" height="31" rx="5" fill="#dea352" stroke="#27413e" stroke-width="3"/><path d="M25 6V37M32 6V37M39 6V37M18 16H46M18 26H46" stroke="#27413e" stroke-width="2"/></g>':water+'<g transform="rotate(21 32 22)"><path d="M32 3V39" stroke="#143932" stroke-width="3"/><ellipse cx="32" cy="23" rx="'+(j?10:5)+'" ry="11" fill="#175346"/><path d="M32 4V12" stroke="#f55331" stroke-width="6"/><path d="M32 12v5" stroke="white" stroke-width="4"/></g>'
  if(id==='food')art=[
  '<path d="M9 30C19 45 39 3 19 10S18 40 40 26S48 5 56 14" fill="none" stroke="#943d32" stroke-width="10"/><path d="M9 29C19 44 39 2 19 9S18 39 40 25S48 4 56 13" fill="none" stroke="#ff9072" stroke-width="6"/>',
@@ -1546,18 +1574,41 @@ function boxView(){
  $('readyRig').textContent='Size '+hooks[hookSize].split(' ')[0]+' · '+(feeder?'Feeder':floats[shape]+' float')+' · '+layers[z]
 }
 
-const optionNotes={place:['Shelter near the surface','Farther from the bank','Shade close to the bank'],rig:['Spot tiny bites','For bigger fish','Puts food near the lake bed'],food:['Wriggly bait','Small wriggly bait','Bright yellow kernels','Floats near the surface']}
+const optionNotes={place:['Shelter by the lily pads','Open water, farther out','Shade by the bank'],rig:['Spot tiny bites','For bigger fish','Puts food near the lake bed'],food:['Wriggly bait','Small wriggly bait','Bright yellow kernels','Floats near the surface']}
 function setup(){lane=0;lockedWaterY=null;birdRoute=null;stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
  if(adventure)target=trail[level][0]
  const tipShown=()=>adventure?missionHint:tip,clueData=fieldGuide[trail[level][0]]
  const obs=adventure?'<p id=rodObservation tabindex=-1'+(rippleSeen?'':' hidden')+'><b>Rod spotted it too.</b> '+clueData.observation+'</p>':''
  const heading=adventure?'<small>Attempt '+(tries+1)+'</small><h2>Catch '+nameOf(target)+'</h2><p>'+trail[level][3]+'</p><div id=equipment></div>':'<div class=row><b class=label>Cast '+(casts+1)+' of 6</b><label>Target <select id=target>'+fish.map((f,i)=>'<option '+(i===target?'selected':'')+'>'+f[0]+'</option>').join('')+'</select></label></div>'
- screen('setup',heading+obs+'<p id=hint></p><div id=steps><button id=step0>1 · Spot<span id=choice0></span></button><button id=step1>2 · Tackle<span id=choice1></span></button><button id=step2>3 · Bait<span id=choice2></span></button></div><div id=group0 class=stepBody><h3 tabindex="-1">1. Pick a fishing spot</h3><p>Choose where to cast. You can also tap a spot on the lake.</p><div class=options id=place></div></div><div id=group1 class=stepBody><h3 tabindex="-1">2. Choose your tackle</h3><p>A float bobs when a fish bites. With a feeder, watch the rod tip instead.</p><div class=options id=rig></div></div><div id=group2 class=stepBody><h3 tabindex="-1">3. Pick your bait</h3><p>Bait is what the fish tries to eat. Use the fish clue if you’re not sure.</p><div class=options id=food></div></div><button id=compactNext class="wide gold"></button><details id=box hidden><summary id=boxTitle></summary><div id=workbench><div><b class=label>Under the water</b><div id=kitPreview></div><div id=readyRig></div><p id=kitAdvice role=status></p><button id=autoKit>Let Rod set it up</button></div><div><b>Barbless hook size</b><div class=options id=hookPick></div><div id=floatSection><b>Float body</b><div class=options id=floatPick></div><b>Bait depth</b><div class=options id=layerPick></div><p class=safety>Higher numbers mean smaller hooks in this range. These are game examples. Ask an adult to help with real hooks and check local rules.</p></div></div></details>')
+ screen('setup',heading+obs+'<p id=hint></p><div id=steps><button id=step0>1 · Spot<span id=choice0></span></button><button id=step1>2 · Tackle<span id=choice1></span></button><button id=step2>3 · Bait<span id=choice2></span></button></div><div id=group0 class=stepBody><h3 tabindex="-1">1. Where will you fish?</h3><p id=spotHelp>Pick a card below the map, then choose your tackle.</p><div id=spotMap aria-hidden=true></div><div class=options id=place role=group aria-label="Fishing spots" aria-describedby=spotHelp></div></div><div id=group1 class=stepBody><h3 tabindex="-1">2. Choose your tackle</h3><p>A float bobs when a fish bites. With a feeder, watch the rod tip instead.</p><div class=options id=rig></div></div><div id=group2 class=stepBody><h3 tabindex="-1">3. Pick your bait</h3><p>Bait is what the fish tries to eat. Use the fish clue if you’re not sure.</p><div class=options id=food></div></div><button id=compactNext class="wide gold"></button><details id=box hidden><summary id=boxTitle></summary><div id=workbench><div><b class=label>Under the water</b><div id=kitPreview></div><div id=readyRig></div><p id=kitAdvice role=status></p><button id=autoKit>Let Rod set it up</button></div><div><b>Barbless hook size</b><div class=options id=hookPick></div><div id=floatSection><b>Float body</b><div class=options id=floatPick></div><b>Bait depth</b><div class=options id=layerPick></div><p class=safety>Higher numbers mean smaller hooks in this range. These are game examples. Ask an adult to help with real hooks and check local rules.</p></div></div></details>')
  if(!adventure)$('target').onchange=e=>{target=e.target.selectedIndex;miss='';refresh();chatter('hello')}
  function refresh(){
  const hint=$('hint');hint.hidden=adventure&&!miss&&!tipShown();hint.textContent=miss||(tipShown()?fish[target][4]:'Find a '+fish[target][0].toLowerCase()+'. Choose your fishing spot, tackle and bait.')
- for(let [id,list,key] of [['place',spots,spot],['rig',rigs,rig],['food',bait,food],['pegs',spots,spot]]){
- let zone=$(id);zone.replaceChildren();list.forEach((v,i)=>{let b=button(v,()=>{if(id==='rig')rig=i;else if(id==='food')food=i;else spot=i;miss='';refresh();if(id==='pegs')showStep(0,true);chatter(tip&&id==='food'&&food===fish[target][3]?'snack':tip&&(id==='place'||id==='pegs')?'spot':'joke');if(id!=='pegs')$(id).children[i].focus({preventScroll:true})},'',zone);illustrate(b,id,i);if(optionNotes[id]){let note=document.createElement('span');note.className='optionNote';note.textContent=optionNotes[id][i];b.append(note)}b.setAttribute('aria-pressed',i===key);if(id==='pegs')b.style.left=[18,50,82][i]+'%'})}
+ const map=$('spotMap');map.replaceChildren()
+ spots.forEach((_,i)=>{
+  const pin=document.createElement('span')
+  pin.style.setProperty('--pin-x',(waters[i]/9.6)+'%')
+  pin.style.setProperty('--pin-y',([264,193,264][i]/3.8)+'%')
+  pin.classList.toggle('active',i===spot);pin.textContent=i+1;map.append(pin)
+ })
+ for(let [id,list,key] of [['place',spots,spot],['rig',rigs,rig],['food',bait,food]]){
+  let zone=$(id);zone.replaceChildren()
+  list.forEach((v,i)=>{
+   let b=button(v,()=>{
+    if(id==='rig')rig=i;else if(id==='food')food=i;else spot=i
+    miss='';refresh()
+    chatter(tip&&id==='food'&&food===fish[target][3]?'snack':tip&&id==='place'?'spot':'joke')
+    $(id).children[i].focus({preventScroll:true})
+   },'',zone)
+   if(id==='place'){
+    const name=document.createElement('span'),badge=document.createElement('span')
+    name.className='spotName';badge.className='spotNum';badge.setAttribute('aria-hidden','true');badge.textContent=i+1
+    name.append(badge,document.createTextNode(v));b.replaceChildren(name)
+   }else illustrate(b,id,i)
+   const note=document.createElement('span');note.className='optionNote';note.textContent=optionNotes[id][i];b.append(note)
+   b.setAttribute('aria-pressed',i===key)
+  })
+ }
  kit();boxView();showStep(stepIndex);cast.textContent='Get ready to cast →'
  }
  const cast=button('Get ready to cast →',aimCast,'wide gold');cast.id='setupCast';let row=document.createElement('div');row.className='row';row.id='setupTools';panel.append(row)
