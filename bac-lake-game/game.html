@@ -400,11 +400,10 @@ main{overflow:clip}
 #finaleArt canvas{position:relative;max-width:none}
 .finalSpark{position:absolute;color:#ffe0a0;pointer-events:none}
 .finalSpark:nth-child(2){top:13%;left:14%}.finalSpark:nth-child(3){top:30%;right:14%}.finalSpark:nth-child(4){top:63%;right:10%}
-@media(prefers-reduced-motion:no-preference){
- .finalSpark{animation:finale-settle .85s ease-out both}
- .finalSpark:nth-child(3){animation-delay:.10s}.finalSpark:nth-child(4){animation-delay:.20s}
- @keyframes finale-settle{from{opacity:.35;transform:translateY(8px) scale(.78)}to{opacity:1;transform:none}}
-}
+#game[data-motion=animated] .finalSpark{animation:finale-settle .85s ease-out both}
+#game[data-motion=animated] .finalSpark:nth-child(3){animation-delay:.10s}
+#game[data-motion=animated] .finalSpark:nth-child(4){animation-delay:.20s}
+@keyframes finale-settle{from{opacity:.35;transform:translateY(8px) scale(.78)}to{opacity:1;transform:none}}
 #finaleStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
 #finaleStats div{display:grid;justify-items:center;text-align:center;padding:7px 2px;background:#eef4e6;border:1px solid #c9dac8;border-radius:11px}
 #finaleStats strong{font:bold clamp(20px,5vw,28px) Georgia}
@@ -415,12 +414,18 @@ main{overflow:clip}
 #awardBox h2{font-size:clamp(20px,4vw,27px);margin:0 0 4px}
 #awardBox:focus{outline:2px solid #a26a15;outline-offset:3px}
 #finaleHeading:focus{outline:none}
+#welcome #motionDetails{max-width:390px;margin:7px auto;padding:0 9px;border-radius:11px;border:1px solid #c6d8ca;background:#f3f7ee;text-align:left}
+#motionDetails summary{min-height:44px;padding:10px 0}
+.motionControl{display:grid;gap:5px;text-align:left;padding:6px 0;min-width:0}
+.motionControl select{width:100%;font-size:15px}
+.motionControl p{margin:0 0 4px;font-size:13px;line-height:1.3;font-weight:500;color:#3c5e50}
+#settingMotion{grid-column:1/-1}
 #checkpointMessage{padding:9px 12px;margin:8px 0;background:#edf5de;border:1px solid #cbddaf;border-radius:12px;font-size:14px;color:#214e3c;text-wrap:pretty}
 </style>
 <main><div id=game><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=full hidden>Full screen</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span></div>
 <div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><div id=pegs></div><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
-<section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=expand hidden>Full screen</button><button id=winterStart aria-pressed=false>Christmas lake: off</button></section><div class=panel id=panel tabindex=-1 aria-live=polite></div><div id=dive hidden><small>● Fish cam</small><canvas id=under width=960 height=278 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div>
-<footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button></div></details></footer>
+<section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=welcomePassport hidden>Open my passport</button><button id=expand hidden>Full screen</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div class=panel id=panel tabindex=-1 aria-live=polite></div><div id=dive hidden><small>● Fish cam</small><canvas id=under width=960 height=278 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div>
+<footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
 <details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div><section id=passport hidden>
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
 <div class=panel id=passportBook>
@@ -460,6 +465,11 @@ main{overflow:clip}
 
 <script>
 const $=id=>document.getElementById(id),panel=$('panel'),lake=$('lake');let c=lake.getContext('2d'),pi=Math.PI;
+const systemMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let motionChoice='system'
+try{const value=localStorage.getItem('bac.firstcast.motion');if(value==='on'||value==='off')motionChoice=value}catch{}
+function motionReduced(){return motionChoice==='off'||motionChoice==='system'&&systemMotion.matches}
+const narrowLake=matchMedia('(max-width:650px)')
 let seed=742,r=()=>((seed=seed*16807%2147483647)/2147483647)
 function oval(x,y,a,b,f,ang=0){c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,ang,0,2*pi);c.fill()}
 function line(x,y,X,Y,w,f){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
@@ -604,7 +614,7 @@ function kit(){
 }
 function sky(t){
  if(!adventure)return
- const u=matchMedia('(prefers-reduced-motion: reduce)').matches?0:t/1000
+ const u=motionReduced()?0:t/1000
  rect(0,0,960,380,['#c6ebff25','#fff69117','#113c5c69','#45749136','#ed952c42','#96355a53'][level])
  if(level===2){
   for(let k=0;k<93;k++){
@@ -685,7 +695,7 @@ function tease(){
 function paintBuddy(t){
  if($('chum').hidden)return
  let old=c;c=$('buddy').getContext('2d')
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const reduced=motionReduced()
  let time=reduced?0:t/340,w=Math.sin(time),age=reduced?9999:t-saidAt,wink=!reduced&&blinkAt>0&&t-blinkAt<520
  c.clearRect(0,0,360,260);c.save();c.scale(2,2)
  const ink='#103b38',skin=['#91ba46','#efb854','#96cb54','#f69a31','#b7d4dd','#e99436'][actor],fin=['#567d37','#6f6749','#f46331','#dd4326','#e95132','#bc5926'][actor]
@@ -783,7 +793,7 @@ function hookBait(x,y,t){
 function underwater(t){
  if(dive.hidden)return
  let old=c;c=under;c.save()
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches,time=still?0:t*.001
+ const still=motionReduced(),time=still?0:t*.001
  let p=still?(phase==='wait'?.45:phase==='bite'?1:.84):phase==='bite'?1:Math.min(1,Math.max(0,(t-castAt-790)/(waitMs+nibbleMs-790)))
  let i=caught<0?target:caught,depth=[70,132,202][rigDepth()]
  let take=phase==='bite'?(still?1:smooth((t-bitAt)/400)):0
@@ -942,7 +952,7 @@ function spray(x,y,p){
  c.beginPath();c.ellipse(x,y,12+68*p,3+11*p,0,0,2*pi);c.strokeStyle='#d2fff3';c.lineWidth=3;c.stroke();c.restore()
 }
 function playScene(ms){
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const still=motionReduced()
  let t=still?0:ms/1000,age=still?4:Math.max(0,(ms-castAt)/1000)
  let casting=phase==='swing'?-power:phase==='wait'?-launch+(.55+launch)*smooth((age-.08)/.35)-.55*smooth((age-.43)/.35):0
  if(still)casting=0
@@ -1000,9 +1010,9 @@ function draw(t){
  underwater(t)
  if(!opening)paintBuddy(t)
  if(view.naturalWidth)c.drawImage(view,0,0,960,380);else c.drawImage(bg,0,0);
- conditions(t);wildlife(t);waterSigns(t)
+ conditions(t);lakeGlints(t);wildlife(t);waterSigns(t)
  if(phase==='swing'&&!relaxed){power=.5-.5*Math.cos((t-startTime)/(adventure&&level>=4?680:485));showPower()}
- let x=[175,480,785][spot],y=264,move=matchMedia('(prefers-reduced-motion: reduce)').matches?0:t/650
+ let x=[175,480,785][spot],y=264,move=motionReduced()?0:t/650
  for(let i=0;i<6;i++)oval(80+i*153+Math.sin(move+i)*23,248+23*Math.cos(i*3+move*.3),24,6,'#103e382f',.15)
  for(let i=0;i<3;i++){let a=(move*7+i*12)%36;c.strokeStyle='#f8ffdc99';c.lineWidth=1.5;c.beginPath();c.ellipse(x+52,y,a+3,a*.29,0,0,2*pi);c.stroke()}
  playScene(t);guideCast()
@@ -1381,7 +1391,7 @@ function book(){
 
 let overhead=false,power=0,goal=0,duckAt=-10000,lastSong=0,launch=0
 function wildlife(ms){
- let still=matchMedia('(prefers-reduced-motion: reduce)').matches,t=still?0:ms/1000
+ let still=motionReduced(),t=still?0:ms/1000
  let x=[244,549,854][spot],y=spot===1?193:264
  if(phase==='lineup'||phase==='aim'||phase==='swing'){
   for(let r of [36,23,9]){c.beginPath();c.ellipse(x,y,r,r*.43,0,0,2*pi);c.strokeStyle=r===23?'#103f34':'#fff491';c.lineWidth=4;c.stroke()}
@@ -1505,7 +1515,7 @@ function showPower(){
 }
 let dragLevel=1,loadNow=50,side=0,driftFrom=0,driftTime=0,netLane=0
 function positionAt(t){
- return matchMedia('(prefers-reduced-motion: reduce)').matches?side:driftFrom+(side-driftFrom)*smooth((t-driftTime)/450)
+ return motionReduced()?side:driftFrom+(side-driftFrom)*smooth((t-driftTime)/450)
 }
 function steer(n){
  let t=performance.now();driftFrom=positionAt(t);driftTime=t;side=n
@@ -1932,7 +1942,24 @@ const winterView=new Image()
 winterView.src='lake-winter.webp'
 let festiveSince=performance.now(),rippleSeen=false,missionHint=false
 let christmas=(()=>{try{let saved=localStorage.getItem('bac.firstcast.christmas');if(saved!==null)return saved==='on'}catch{} const now=new Date();return now.getMonth()===11||now.getMonth()===0&&now.getDate()<=6})()
-const lessMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function refreshMotion(){
+ const still=motionReduced()
+ $('game').dataset.motion=still?'still':'animated'
+ $('motionSummary').textContent='Lake animations: '+(still?'off':'on')
+ for(const id of ['home','game']){
+  $('motion-'+id).value=motionChoice
+  $('motionNote-'+id).textContent=motionChoice==='system'?(still?'Following your device’s reduced-motion setting.':'Following your device’s setting: animated.'):still?'Scenery stays still on this browser.':'Scenery moves on this browser, even if your device normally reduces motion.'
+ }
+}
+function changeMotion(value){
+ if(!['system','on','off'].includes(value))return
+ motionChoice=value;festiveSince=performance.now()
+ try{localStorage.setItem('bac.firstcast.motion',value)}catch{}
+ refreshMotion();draw(performance.now())
+}
+for(const id of ['home','game'])$('motion-'+id).onchange=e=>changeMotion(e.target.value)
+systemMotion.addEventListener?.('change',()=>{if(motionChoice==='system')refreshMotion()})
+refreshMotion()
 function nextWind(){
  if(adventure)return [christmas?2:0,-2,2,4,-3,3][level]
  return [christmas?2:0,2,-2,3,-4,4][casts%6]
@@ -1992,13 +2019,14 @@ function deer(x,y,u,n){
 }
 function sleigh(t){
  if(!(opening||phase==='setup'||phase==='answer'||phase==='end'))return
- const u=lessMotion.matches?0:(t-festiveSince)/1000
- const passed=((u+4)%24+24)%24
- if(!lessMotion.matches&&passed>14.6)return
- const x=lessMotion.matches?465:-165+passed*84,y=(opening?63:72)+Math.sin(u*.8)*10
- c.save();c.translate(x,y);c.scale(1.16,1.16)
+ const u=motionReduced()?0:(t-festiveSince)/1000
+ const mobile=narrowLake.matches,period=mobile?17:24
+ const passed=((u+(mobile?5:4))%period+period)%period
+ if(!motionReduced()&&passed>14.6)return
+ const x=motionReduced()?465:-165+passed*84,y=(opening?70:79)+Math.sin(u*.8)*10
+ c.save();c.translate(x,y);const scale=mobile?1.38:1.16;c.scale(scale,scale)
  // Short sparkling trail, reins, three reindeer and a red sleigh.
- for(let j=0;j<11;j++){let z=(j*19+(lessMotion.matches?0:u*20))%165;oval(-71-z,14+Math.sin(j*9+u)*13,1.4+j%3,.8+j%2,'#ffe7af95')}
+ for(let j=0;j<11;j++){let z=(j*19+(motionReduced()?0:u*20))%165;oval(-71-z,14+Math.sin(j*9+u)*13,1.4+j%3,.8+j%2,'#ffe7af95')}
  line(8,-9,160,-7,1.7,'#eacb9290')
  for(let j=0;j<3;j++)deer(58+j*55,-2+Math.sin(u*4+j)*4,u,j)
  c.beginPath();c.moveTo(-72,6);c.quadraticCurveTo(-56,20,-28,20);c.quadraticCurveTo(10,20,22,-4);c.lineTo(3,-13);c.quadraticCurveTo(4,0,-16,1);c.lineTo(-54,-8);c.closePath();c.fillStyle='#ad294c';c.fill()
@@ -2019,15 +2047,28 @@ function winterScene(t,w){
   for(let k=0;k<33;k++)oval(k*29,137+Math.sin(k*12)*5,16,2+k%5,'#e4f5f5b8')
   for(let k=0;k<11;k++){oval(k*9,379-k%3*5,19,6+k%4,'#e6f7fb');oval(960-k*8,378-k%3*5,19,6+k%4,'#eff6ff')}
  }
- const u=lessMotion.matches?0:t/1000
+ const u=motionReduced()?0:t/1000
  for(let k=0;k<52;k++){
   const y=(k*71+u*(21+k%5*7))%385
   const x=((k*145+u*(5+w*11)+Math.sin(u+k)*9)%960+960)%960
-  oval(x,y,1.4+k%4*.47,1.4+k%4*.47,k%4?'#eff9ffab':'#ffffffe9')
+  const r=(narrowLake.matches?2.1:1.4)+k%4*.57
+  oval(x,y,r,r,k%4?'#eff9ffb5':'#ffffffe9')
  }
  snowman(66,372,.89,'#c73855');snowman(103,376,.61,'#386d8e')
  snowman(917,366,.91,'#563e75')
  sleigh(t)
+}
+function lakeGlints(t){
+ if(motionReduced())return
+ const small=narrowLake.matches,u=t/1000
+ c.save();c.lineCap='round'
+ for(let i=0;i<11;i++){
+  const age=(u*.34+i*.37)%1
+  const x=(i*193+85+age*(small?49:32))%960,y=163+(i*37)%160
+  c.globalAlpha=Math.sin(age*pi)*(small?.49:.29)
+  line(x,y,x+(small?20:14)+i%4*4,y-.4,small?2.5:1.6,christmas?'#dcf7ff':'#f9ffe5')
+ }
+ c.restore()
 }
 function conditions(t){
  const w=sceneWind()
@@ -2037,7 +2078,7 @@ function conditions(t){
   if(adventure&&level===0)rect(0,90,960,100,grad(90,190,'#ffffff00','#d7ebcc2c'))
  }
  if(w){
-  const u=lessMotion.matches?0:t/1000
+  const u=motionReduced()?0:t/1000
   for(let i=0;i<12;i++){
    const x=((i*183+u*w*40)%975+975)%975,y=164+(i*41)%128
    line(x,y,x+w*5,y-.7,1.4,christmas?'#eef7ffa5':'#f6f5cf90')
@@ -2046,7 +2087,7 @@ function conditions(t){
 }
 function waterSigns(t){
  const d=activeClue();if(!d)return
- const u=lessMotion.matches?3:t/340,[x,y]=d.point
+ const u=motionReduced()?3:t/340,[x,y]=d.point
  c.save()
  if(d.effect==='rings'||d.effect==='roll'){
   for(let i=0;i<3;i++){
