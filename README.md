@@ -4,7 +4,7 @@ First Cast is a junior angling game set at an illustrated St James’ Lake. Its 
 
 ## Install on WordPress
 
-1. Download [bac-lake-game-14.20.0.zip](release/bac-lake-game-14.20.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
+1. Download [bac-lake-game-14.21.0.zip](release/bac-lake-game-14.21.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**. Upload the file and activate **BAC Junior Angling – First Cast**. If updating an existing install, choose to replace it.
 3. Add `[bac_first_cast]` to a Shortcode block on your game page, or leave it in place if the game is already embedded. In Elementor, use the Shortcode widget.
 
@@ -30,3 +30,7 @@ Serve the repository folder with `python3 -m http.server 8000` and open `http://
 - `release/`: installable WordPress ZIP.
 
 Version 14.10.0 passed a complete six-mission run at phone width in Chromium, including resuming after closing the page, collecting all six trophies, and reopening the certificate. This was not a live WordPress or physical-phone test.
+
+## Feeding the swim
+
+Before aiming, open Feed the swim to experiment with loose feed or groundbait. A small helping suited to the target earns five points if landed. A big helping slows the bite. This is a game model. Always check local bait rules.

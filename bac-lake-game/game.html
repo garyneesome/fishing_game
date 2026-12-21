@@ -682,7 +682,7 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
 #game[data-phase=lineup] #readout{align-self:center;color:#144d40}
 #game[data-phase=lineup] #panel #lock{min-height:44px}
 @media(max-width:520px){#aimTools{gap:3px}html.panorama-play #game[data-phase=lineup] #playRail #panel{grid-template-columns:1fr auto}html.panorama-play #game[data-phase=lineup] #panel #lock{max-width:138px;padding:5px}#aimTools select{font-size:12px}}
-</style>
+#feedBox{grid-column:1/-1;background:#ecf3e4;padding:8px 12px;margin:5px 0;border-radius:12px;color:#163f32}#feedPicks{display:flex;gap:5px;margin:7px 0}#game #panel #feedPicks button{flex:1;font-size:13px;padding:6px 3px;min-height:44px;margin:0;width:auto}#feedBox label{display:flex;gap:7px;align-items:center;font-weight:650}#extraFeed{width:22px;height:22px;accent-color:#174d40}#feedBox small{font:12px system-ui;text-transform:none;letter-spacing:0}</style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
 <div class=offerActions><button id=offerAccept class=gold type=button>Go fullscreen</button><button id=offerDecline type=button>Stay on this page</button></div>
@@ -1088,6 +1088,7 @@ function underwater(t){
   let u=(j*21+time*39)%225,x=738+j%3*12+Math.sin(u/21)*8
   oval(x,244-u,4+j%5,4+j%5,'#b3ffed41');oval(x-2,242-u,2,2,'#d9fff9ac')
  }
+ feedingScene(p,time)
  const rival=caught>=0&&caught!==target?target:(i+3)%6
  let away=smooth((p-.58)/.33)
  swim(rival,920-234*smooth(p/.58)+275*away,depth>125?96:174,1.26,2*smooth(away*3)-1,time,.08,false)
@@ -1655,6 +1656,9 @@ function start(){
  castAt=performance.now()
  waitMs=camera&&relaxed?3000:1100
  nibbleMs=camera&&relaxed?2600:1250+Math.random()*1300
+ const effect=feedEffect(loosePlan,largePortion,target)
+ feedReward=caught===target?effect.reward:0;bonus+=feedReward
+ nibbleMs+=effect.delay
  const focusCast=panel.contains(document.activeElement)
  casts++;rivals();screen('wait','<div id=castSignal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id=castIcon></path></svg><div><b id=castTitle></b><p id=cue></p></div></div>')
  castSignal('wait','Line in the water',rig===2?'Watch the rod tip for a steady pull.':'Watch the float. Wait for it to go under.')
@@ -1664,6 +1668,7 @@ function start(){
  else if(focusCast)panel.focus({preventScroll:true})
  const castInfo=document.createElement('small')
  castInfo.id='castInfo';castInfo.textContent=spots[spot]+' · '+bait[food]+(accuracy?' · Casting +'+accuracy+' if landed':'')
+ if(loosePlan)castInfo.textContent+=largePortion?' · Full bellies! Be patient.':feedReward?' · Feeding +5 if landed':' · Watch where the feed settles'
  panel.append(castInfo)
  if($('surface').getBoundingClientRect?.().top<0)$('surface').scrollIntoView({block:'start'})
  timer=setTimeout(()=>{
@@ -2013,9 +2018,46 @@ function aimCast(){
  }else chooseCast()
  $('surface').scrollIntoView?.({block:'nearest'})
 }
+let loosePlan=0,largePortion=false,feedReward=0
+function feedEffect(kind,extra,species){
+ if(!kind)return {delay:0,reward:0,text:'Try just your hook bait. Watch for feeding signs before adding food.'}
+ if(extra)return {delay:2600,reward:0,text:'A feast! Fish may fill up before finding your hook bait. Expect a longer wait.'}
+ const bed=feeding[species]===2,match=kind===(bed?2:1)
+ return {delay:match?-450:0,reward:match?5:0,text:(kind===2?'Groundbait breaks up near the lake bed. ':'Loose pieces flutter down through the water. ')+(match?'That suits this fish here. Give it time!':'Look for fish '+(bed?'feeding on the bottom.':'higher in the water.'))}
+}
+function feedControls(){
+ loosePlan=0;largePortion=false
+ const box=document.createElement('details');box.id='feedBox'
+ box.innerHTML='<summary>Feed the swim · optional</summary><div id="feedPicks"></div><label><input type="checkbox" id="extraFeed"> Try a big helping</label><p id="feedTip" role="status"></p><small>Game example only. Ask a grown-up what the lake allows.</small>'
+ panel.append(box)
+ function refreshFeed(){
+  Array.from($('feedPicks').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===loosePlan))
+  $('extraFeed').disabled=!loosePlan;$('extraFeed').checked=largePortion
+  $('feedTip').textContent=feedEffect(loosePlan,largePortion,target).text
+  box.querySelector('summary').textContent=loosePlan?(largePortion?'Large helping · ':'Small helping · ')+(loosePlan===1?'Loose feed':'Groundbait'):'Feed the swim · optional'
+ }
+ ;['None','Loose feed','Groundbait'].forEach((label,i)=>button(label,()=>{loosePlan=i;largePortion=false;refreshFeed()},'',$('feedPicks')))
+ $('extraFeed').onchange=e=>{largePortion=e.target.checked;refreshFeed()}
+ refreshFeed()
+}
+function feedingScene(p,time){
+ if(!loosePlan)return
+ const bed=loosePlan===2
+ for(let k=0;k<(largePortion?52:17);k++){
+  const u=smooth(p*2.5-k%7*.055),spread=bed?smooth((p-.27)*5):u
+  let x=561+spread*(Math.sin(k*7.3)*88+Math.cos(time+k)*6)
+  let y=bed?u*(235-k%5*4):Math.min(238,(p*320+30)*(1-k%8*.09))
+  oval(x,y,bed?4:5,3,bed?'#e5ac63':'#ffdf79')
+ }
+ if(p>.08)for(let j=0;j<(largePortion?4:2);j++){
+  let arrive=smooth((p-.08)*3-j*.12),exit=smooth((p-.7)*4)
+  swim(target,1010-arrive*(300+j*37)+exit*480,(bed?190:66)+j*16+Math.sin(time*2+j)*7,.63,exit>.45?1:-1,time+j,.06,false)
+ }
+}
 function chooseCast(clear=''){
  const long=spot===1
  screen('aim','<small>'+(clear||'Ready to cast')+'</small><h2>'+(long?'Reach the deep water':'Land softly near the bank')+'</h2><p>'+(long?'An overhead cast reaches the feeding fish in deeper water.':'A gentle swing lands the bait quietly near the bank.')+' Check behind and above you first.</p>')
+ feedControls()
  button(long?'Use an overhead cast':'Use a gentle swing',()=>{
   overhead=long;goal=overhead?.74:.32;power=0;startTime=performance.now()
   direction();panel.focus({preventScroll:true})
