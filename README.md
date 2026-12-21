@@ -4,7 +4,7 @@ First Cast is a junior angling game set at an illustrated St James’ Lake. Its 
 
 ## Install on WordPress
 
-1. Download [bac-lake-game-14.18.0.zip](release/bac-lake-game-14.18.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
+1. Download [bac-lake-game-14.19.0.zip](release/bac-lake-game-14.19.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**. Upload the file and activate **BAC Junior Angling – First Cast**. If updating an existing install, choose to replace it.
 3. Add `[bac_first_cast]` to a Shortcode block on your game page, or leave it in place if the game is already embedded. In Elementor, use the Shortcode widget.
 
@@ -17,6 +17,10 @@ After the bait lands, desktop fullscreen and sideways phones switch to an underw
 When ducks or swans cross the cast, tap the gold rings to use a clear patch, or watch the family pass. The wildlife encounter teaches players to keep line and bait away from birds.
 
 A no-bite result can suggest one change and open that setup control directly. Your other choices stay put on the retry.
+
+## Aim across the water
+
+Drag on the lake or use the four arrow keys. Up casts further and down casts closer. Allow for wind, then lock your aim and time the release. Guided shows gold rings, Explorer shows bubbles and Expert removes the projected line. A bullseye earns 5, 10 or 15 extra points respectively on a landed catch.
 
 ## Run the source locally
 

@@ -675,6 +675,13 @@ html.panorama-play.short-play #game #playRail #panel #reelSignal{padding:4px 8px
 html.panorama-play.short-play #game #playRail #panel #netMap{margin:4px 0}
 html.panorama-play.short-play #game #playRail #welcomeNote{display:none}
 html.panorama-play.short-play #game #welcome #crew canvas{max-width:48px}
+#game[data-phase=lineup] #lake{touch-action:none;cursor:crosshair}
+#aimTools{grid-column:1/-1;display:flex;gap:5px;align-items:center;margin:5px 0}
+#aimTools select{min-width:0;flex:1;padding:5px;font-size:14px}
+html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools button{font:bold 20px system-ui;padding:2px!important;min-height:44px;min-width:40px;flex:0 1 55px}
+#game[data-phase=lineup] #readout{align-self:center;color:#144d40}
+#game[data-phase=lineup] #panel #lock{min-height:44px}
+@media(max-width:520px){#aimTools{gap:3px}html.panorama-play #game[data-phase=lineup] #playRail #panel{grid-template-columns:1fr auto}html.panorama-play #game[data-phase=lineup] #panel #lock{max-width:138px;padding:5px}#aimTools select{font-size:12px}}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
@@ -1227,7 +1234,7 @@ function playScene(ms){
  let [tx,ty]=tipPos
  if(phase==='wait'||phase==='nibble'||phase==='bite'){
   let p=smooth((age-.34)/.45),Y=fy+Math.sin(t*4)*2+(phase==='bite'?22:phase==='nibble'?6:0)
-  let X=tx+(fx-tx)*p-wind*14*p*(1-p),yy=ty+21+(Y-ty-21)*p-(overhead?385:145)*p*(1-p)
+  let X=tx+(fx-tx)*p-wind*12*p*(1-p),yy=ty+21+(Y-ty-21)*p-(overhead?385:145)*p*(1-p)
   bend(tx,ty,(tx+X)/2+7,(ty+yy)/2+8,X,yy,1.8,'#fff8df')
   spray(fx,fy,(age-.79)/.47)
   if(rig!==2&&phase!=='bite'){rect(X-4,yy-24,8,23,'#ff4422');rect(X-4,yy-16,8,6,'#ffffff');oval(X,yy,shape?10:5,shape?8:11,'#173c37')}
@@ -1656,7 +1663,7 @@ function start(){
  if(!relaxed)b.focus({preventScroll:true})
  else if(focusCast)panel.focus({preventScroll:true})
  const castInfo=document.createElement('small')
- castInfo.id='castInfo';castInfo.textContent=spots[spot]+' · '+bait[food]+(accuracy?' · Accurate cast (+10 if landed)':'')
+ castInfo.id='castInfo';castInfo.textContent=spots[spot]+' · '+bait[food]+(accuracy?' · Casting +'+accuracy+' if landed':'')
  panel.append(castInfo)
  if($('surface').getBoundingClientRect?.().top<0)$('surface').scrollIntoView({block:'start'})
  timer=setTimeout(()=>{
@@ -1944,7 +1951,7 @@ function targetRings(x,y){
 }
 function wildlife(ms){
  const still=motionReduced(),t=still?0:ms/1000,y=waterY()
- if(['lineup','aim','swing'].includes(phase))targetRings(baseX(),y)
+ if(phase==='aim'&&!skill)targetRings(swimPlan().tx,swimPlan().ty);if(phase==='swing'&&!skill)targetRings(baseX()+offset,y)
  if(birdRoute&&['wild','aim','lineup','swing','wait'].includes(phase)){
   const {dir,swans,leaving}=birdRoute, moving=leaving!==null
   const away=!moving?0:still?1:smooth((ms-leaving)/birdDrift)
@@ -2007,7 +2014,7 @@ function aimCast(){
 }
 function chooseCast(clear=''){
  const long=spot===1
- screen('aim','<small>'+(clear||'Ready to cast')+'</small><h2>'+(long?'Reach the deep water':'Land softly near the bank')+'</h2><p>'+(long?'An overhead cast reaches the gold rings in deeper water.':'A gentle swing lands the bait quietly in the gold rings.')+' Check behind and above you first.</p>')
+ screen('aim','<small>'+(clear||'Ready to cast')+'</small><h2>'+(long?'Reach the deep water':'Land softly near the bank')+'</h2><p>'+(long?'An overhead cast reaches the feeding fish in deeper water.':'A gentle swing lands the bait quietly near the bank.')+' Check behind and above you first.</p>')
  button(long?'Use an overhead cast':'Use a gentle swing',()=>{
   overhead=long;goal=overhead?.74:.32;power=0;startTime=performance.now()
   direction();panel.focus({preventScroll:true})
@@ -2015,54 +2022,95 @@ function chooseCast(clear=''){
  button('Change setup',setup,'quiet-choice')
  panel.focus({preventScroll:true})
 }
-let bearing=0,wind=0,offset=0
+let bearing=0,wind=0,offset=0,rangeStep=0,skill=0,dragAim=null,precision=0
 function baseX(){return waters[spot]+lane}
-function adjust(n){
- bearing=Math.max(-5,Math.min(5,Math.round(n)))
- offset=(bearing+wind)*14
- $('readout').textContent=(bearing===0?'Straight':Math.abs(bearing)+(bearing<0?' left':' right'))+' · '+(Math.abs(offset)<=14?(offset?'Inside ring':'Bullseye'):offset>0?'Aim further left':'Aim further right')
- $('lock').disabled=Math.abs(offset)>14
- $('lock').textContent=Math.abs(offset)>14?'Move the white dot into the rings':'Aim set: Build your swing →'
+function swimPlan(){
+ const x=baseX(),y=waterY()
+ const near=spot!==1
+ const tx=x+(spot===2?-1:1)*(lane?0:near?18:32)
+ const ty=Math.max(122,y-(near?20:32))
+ return {tx,ty,x,y,w}
+}
+function aimPoint(){
+ const {tx,ty,x,y}=swimPlan()
+ const ax=x+bearing*12,bx=ax+wind*12,by=y-rangeStep*10
+ const dx=bx-tx,dy=by-ty,d=Math.hypot(dx,dy*1.7)
+ const blocked=bx<40||bx>929||by<110||by>314||Math.abs(dx)>66||Math.abs(dy)>54
+ return {tx,ty,ax,bx,by,dx,dy,d,blocked,ok:!blocked&&d<=[36,28,20][skill]}
+}
+function adjust(n,r=rangeStep){
+ bearing=Math.max(-8,Math.min(8,Math.floor((945-baseX())/12)-wind,Math.round(n)))
+ rangeStep=Math.max(-4,Math.min(7,Math.round(r)))
+ let a=aimPoint()
+ const clue=Math.abs(a.dx)>Math.abs(a.dy)*1.7?(a.dx>0?'← Left':'Right →'):(a.dy>0?'↑ Further':'↓ Nearer')
+ $('readout').textContent=a.ok?(a.d<12?'Perfect aim!':'Clear cast'):(a.blocked?'Snag risk · ':'')+(skill===2?'Watch the ripples':clue)
+ $('lock').disabled=!a.ok
+ $('lock').textContent=a.ok?'Build your swing →':'Find clear water'
  draw(performance.now())
 }
 function direction(){
- wind=nextWind()
- bearing=0;offset=wind*14
- screen('lineup','<small>'+weatherCopy(wind)+'</small><h2>Aim at the gold rings</h2><p>'+(wind?'The wind pushes your bait '+(wind>0?'right. Aim a little left':'left. Aim a little right')+' to get the white dot back into the rings.':'There’s no wind to push the bait sideways. Line the white dot up with the rings.')+' Tap the gold rings or use the arrows.</p><div class=row><button id=west aria-label="Aim left">◀ Left</button><b id=readout aria-live=polite></b><button id=east aria-label="Aim right">Right ▶</button></div><button id=lock class="wide gold"></button>')
- $('west').onclick=()=>adjust(bearing-1)
- $('east').onclick=()=>adjust(bearing+1)
- $('lock').onclick=()=>{if(Math.abs(offset)<=14){lockedWaterY=waterY();swingNow()}}
+ wind=nextWind();bearing=rangeStep=offset=precision=0;dragAim=null
+ screen('lineup','<small>'+weatherCopy(wind)+'</small><h2>Read the water</h2><p id="aimTip"></p><div id="aimTools"><select id="skillPick" aria-label="Casting assistance"><option>Guided</option><option>Explorer</option><option>Expert</option></select><button id="west" aria-label="Aim left">←</button><button id="far" aria-label="Cast further">↑</button><button id="near" aria-label="Cast nearer">↓</button><button id="east" aria-label="Aim right">→</button></div><b id="readout" aria-live="polite"></b><button id="lock" class="wide gold"></button>')
+ const select=$('skillPick');select.selectedIndex=skill
+ select.onchange=()=>{
+  skill=select.selectedIndex
+  $('aimTip').textContent=['Tap or drag to the gold rings. The white dot shows wind drift.','Find the bubbles. Aim into the wind to land beside them.','No guide line. Read the ripples and allow for the wind.'][skill]
+  adjust(bearing)
+ }
+ for(const [id,h,v] of [['west',-1,0],['east',1,0],['far',0,1],['near',0,-1]])$(id).onclick=()=>adjust(bearing+h,rangeStep+v)
+ $('lock').onclick=()=>{
+  const a=aimPoint();if(!a.ok)return
+  offset=a.bx-baseX();lockedWaterY=a.by;precision=a.d<12?5*(skill+1):0
+  goal=Math.max(.22,Math.min(.86,(overhead?.66:.26)+rangeStep*.028))
+  swingNow()
+ }
  button('Change setup',setup,'quiet-choice')
- adjust(0)
- $('surface').scrollIntoView?.({block:'nearest'})
+ select.onchange()
 }
+function pointLake(e){
+ const box=lake.getBoundingClientRect()
+ return [(e.clientX-box.left)*960/box.width,(e.clientY-box.top)*380/box.height]
+}
+function placeAim(e){
+ let [x,y]=pointLake(e)
+ adjust((x-baseX())/12,(waterY()-y)/10)
+}
+lake.onpointerdown=e=>{
+ if(phase!=='lineup'||!e.isPrimary)return
+ dragAim=e.pointerId;lake.setPointerCapture?.(dragAim);placeAim(e)
+}
+lake.onpointermove=e=>{if(phase==='lineup'&&e.pointerId===dragAim)placeAim(e)}
+lake.onpointerup=lake.onpointercancel=()=>{dragAim=null}
 lake.onclick=e=>{
- if(!['lineup','wild'].includes(phase))return
- const box=lake.getBoundingClientRect(),x=(e.clientX-box.left)*960/box.width,y=(e.clientY-box.top)*380/box.height
- if(phase==='wild'){if(Math.abs(x-patchX())<41&&Math.abs(y-waterY())<26)useClearPatch();return}
- adjust((x-baseX())/14)
+ if(phase==='wild'){let [x,y]=pointLake(e);if(Math.abs(x-patchX())<41&&Math.abs(y-waterY())<26)useClearPatch()}
 }
 document.addEventListener('keydown',e=>{
- if(gameMenu.open||phase!=='lineup'||!['ArrowLeft','ArrowRight'].includes(e.key))return
- e.preventDefault();adjust(bearing+(e.key==='ArrowLeft'?-1:1))
+ if(gameMenu.open||phase!=='lineup'||e.target===$('skillPick'))return
+ let key={ArrowLeft:'west',ArrowRight:'east',ArrowUp:'far',ArrowDown:'near'}[e.key]
+ if(key){e.preventDefault();$(key).click()}
 })
 function guideCast(){
- if(!['lineup','swing','wait','nibble','bite'].includes(phase))return
- let x=baseX(),y=waterY()
  if(phase!=='lineup')return
- let ax=x+14*bearing,bx=Math.min(945,x+offset)
- for(let j=0;j<15;j++){
-  let u=j/14
-  oval(x-85+(ax-x+85)*u+wind*14*u*u,285+(y-285)*u-240*u*(1-u),3,3,'#ffffff')
+ const {tx,ty,ax,bx,by,ok}=aimPoint(),t=motionReduced()?0:performance.now()/520
+ for(let dir of [-1,1])for(let i=0;i<5;i++){
+  let x=tx+dir*(69+i*5);line(x,ty+6,x+dir*5,ty-12-i*3,4,i%2?'#aec366':'#315745')
  }
- line(ax,y-44,ax,y-22,4,'#173633')
- poly('#ffdb65',ax-10,y-47,ax+10,y-47,ax,y-32)
- oval(bx,y,12,12,Math.abs(offset)>14?'#b53722':'#145749')
- oval(bx,y,8,8,'#ffffff')
+ if(!skill)targetRings(tx,ty)
+ for(let i=0;i<4;i++){
+  let z=(t+i*1.57),x=tx+Math.sin(z)*13,y=ty+Math.cos(z)*5
+  oval(x,y,3,3,'#fffbe4');oval(x,y,1.5,1.5,'#417672')
+ }
+ c.beginPath();c.ellipse(tx,ty,21+Math.sin(t)*6,9,0,0,2*pi);c.strokeStyle='#fffad8';c.lineWidth=2;c.stroke()
+ if(skill!==2)for(let j=0;j<15;j++){
+  let u=j/14
+  oval(baseX()-85+(ax-baseX()+85)*u+wind*12*u*u,285+(by-285)*u-230*u*(1-u),3,3,'#ffffff')
+ }
+ line(ax,by-35,ax,by-14,4,'#173633')
+ poly('#ffdb65',ax-10,by-39,ax+10,by-39,ax,by-24)
+ if(skill!==2){oval(bx,by,11,11,ok?'#145749':'#b53722');oval(bx,by,7,7,'#ffffff')}
 }
-
 function swingNow(){power=0;startTime=performance.now()
-  screen('swing','<small>'+(overhead?'Overhead cast':'Gentle swing')+'</small><h2>Time your release</h2><p id=feedback>'+(relaxed?'Tap Add swing power until the marker reaches green. Then tap Release cast.':'Tap Release cast when the moving marker reaches green.')+' An accurate cast earns 10 bonus points.</p><div id=zone class=meter><i id=pin></i></div>')
+  screen('swing','<small>'+(overhead?'Overhead cast':'Gentle swing')+'</small><h2>Time your release</h2><p id=feedback>'+(relaxed?'Tap Add swing power until the marker reaches green. Then tap Release cast.':'Tap Release cast when the moving marker reaches green.')+' A green release earns 10 points.'+(precision?' Bullseye! +'+precision+' if landed.':'')+'</p><div id=zone class=meter><i id=pin></i></div>')
   $('zone').style.background='linear-gradient(90deg,#fcd796 '+(goal*100-12)+'%,#398354 '+(goal*100-12)+'% '+(goal*100+12)+'%,#fcd796 '+(goal*100+12)+'%)'
   if(relaxed)button('Add swing power +',()=>{power=power>=.99?0:power+.1;showPower()},'wide dark')
   button('Release cast',()=>{
@@ -2070,7 +2118,7 @@ function swingNow(){power=0;startTime=performance.now()
     $('feedback').textContent=power<goal?'Too short! Build a little more swing.':'Too far! Try a smaller swing.'
     power=0;startTime=performance.now();showPower();return
    }
-   launch=power;accuracy=Math.abs(power-goal)<=.12&&offset===0?10:0;start()
+   launch=power;accuracy=Math.abs(power-goal)<=.12?10+precision:precision;start()
   },'wide gold')
   button('Change setup',setup,'wide')
   showPower()
