@@ -17,6 +17,10 @@
 @media(max-width:650px){#lake{height:222px}#buddyTap{width:94px}#words{padding:7px 9px;border-radius:15px;font-size:13px}#words:after{right:36px}.left #words:after{left:36px}}
 @media(max-width:355px){#words{font-size:12px}#lake{height:233px}}
 
+#missTip{padding:9px 12px;border-left:3px solid #c79b38;background:#fff6d9;color:#264438;border-radius:7px}
+#missTip strong{display:block;font-size:13px}
+#depthHeading{display:block;scroll-margin:66px 0 15px}
+#retryDepthCast{margin-top:8px}
 .split{overflow:hidden}
 .split #lake{margin-top:-15%}
 #dive{position:relative;background:#103e36;color:#fffce2;border-top:3px solid #c6f6de}
@@ -1580,7 +1584,7 @@ function setup(){lane=0;lockedWaterY=null;birdRoute=null;stepIndex=rig<0?0:food<
  const tipShown=()=>adventure?missionHint:tip,clueData=fieldGuide[trail[level][0]]
  const obs=adventure?'<p id=rodObservation tabindex=-1'+(rippleSeen?'':' hidden')+'><b>Rod spotted it too.</b> '+clueData.observation+'</p>':''
  const heading=adventure?'<small>Attempt '+(tries+1)+'</small><h2>Catch '+nameOf(target)+'</h2><p>'+trail[level][3]+'</p><div id=equipment></div>':'<div class=row><b class=label>Cast '+(casts+1)+' of 6</b><label>Target <select id=target>'+fish.map((f,i)=>'<option '+(i===target?'selected':'')+'>'+f[0]+'</option>').join('')+'</select></label></div>'
- screen('setup',heading+obs+'<p id=hint></p><div id=steps><button id=step0>1 · Spot<span id=choice0></span></button><button id=step1>2 · Tackle<span id=choice1></span></button><button id=step2>3 · Bait<span id=choice2></span></button></div><div id=group0 class=stepBody><h3 tabindex="-1">1. Where will you fish?</h3><p id=spotHelp>Pick a card below the map, then choose your tackle.</p><div id=spotMap aria-hidden=true></div><div class=options id=place role=group aria-label="Fishing spots" aria-describedby=spotHelp></div></div><div id=group1 class=stepBody><h3 tabindex="-1">2. Choose your tackle</h3><p>A float bobs when a fish bites. With a feeder, watch the rod tip instead.</p><div class=options id=rig></div></div><div id=group2 class=stepBody><h3 tabindex="-1">3. Pick your bait</h3><p>Bait is what the fish tries to eat. Use the fish clue if you’re not sure.</p><div class=options id=food></div></div><button id=compactNext class="wide gold"></button><details id=box hidden><summary id=boxTitle></summary><div id=workbench><div><b class=label>Under the water</b><div id=kitPreview></div><div id=readyRig></div><p id=kitAdvice role=status></p><button id=autoKit>Let Rod set it up</button></div><div><b>Barbless hook size</b><div class=options id=hookPick></div><div id=floatSection><b>Float body</b><div class=options id=floatPick></div><b>Bait depth</b><div class=options id=layerPick></div><p class=safety>Higher numbers mean smaller hooks in this range. These are game examples. Ask an adult to help with real hooks and check local rules.</p></div></div></details>')
+ screen('setup',heading+obs+'<p id=hint></p><div id=steps><button id=step0>1 · Spot<span id=choice0></span></button><button id=step1>2 · Tackle<span id=choice1></span></button><button id=step2>3 · Bait<span id=choice2></span></button></div><div id=group0 class=stepBody><h3 tabindex="-1">1. Where will you fish?</h3><p id=spotHelp>Pick a card below the map, then choose your tackle.</p><div id=spotMap aria-hidden=true></div><div class=options id=place role=group aria-label="Fishing spots" aria-describedby=spotHelp></div></div><div id=group1 class=stepBody><h3 tabindex="-1">2. Choose your tackle</h3><p>A float bobs when a fish bites. With a feeder, watch the rod tip instead.</p><div class=options id=rig></div></div><div id=group2 class=stepBody><h3 tabindex="-1">3. Pick your bait</h3><p>Bait is what the fish tries to eat. Use the fish clue if you’re not sure.</p><div class=options id=food></div></div><button id=compactNext class="wide gold"></button><details id=box hidden><summary id=boxTitle></summary><div id=workbench><div><b class=label>Under the water</b><div id=kitPreview></div><div id=readyRig></div><p id=kitAdvice role=status></p><button id=autoKit>Let Rod set it up</button></div><div><b>Barbless hook size</b><div class=options id=hookPick></div><div id=floatSection><b>Float body</b><div class=options id=floatPick></div><b id=depthHeading tabindex=-1>Bait depth</b><div class=options id=layerPick></div><button type=button id=retryDepthCast class="wide gold" hidden>Get ready to cast again →</button><p class=safety>Higher numbers mean smaller hooks in this range. These are game examples. Ask an adult to help with real hooks and check local rules.</p></div></div></details>')
  if(!adventure)$('target').onchange=e=>{target=e.target.selectedIndex;miss='';refresh();chatter('hello')}
  function refresh(){
  const hint=$('hint');hint.hidden=adventure&&!miss&&!tipShown();hint.textContent=miss||(tipShown()?fish[target][4]:'Find a '+fish[target][0].toLowerCase()+'. Choose your fishing spot, tackle and bait.')
@@ -1637,7 +1641,7 @@ function start(){
  let wanted=plan()
  kitPoints=manual&&hookSize===wanted[0]&&(rig===2||shape===wanted[1])&&rigDepth()===feeding[target]&&caught===target?10:0
  if(manual&&caught===target&&rigDepth()!==feeding[target]){
-  depthMiss='Try '+layers[feeding[target]].toLowerCase()+' for '+fish[target][0].toLowerCase()+'.'
+  depthMiss='Try fishing '+['nearer the surface','in midwater','near the lake bed'][feeding[target]]+' for '+fish[target][0].toLowerCase()+'.'
   caught=-1
  }
  bonus+=kitPoints
@@ -1659,8 +1663,13 @@ function start(){
   closeGameMenu(false);phase='nibble';$('game').dataset.phase='nibble'
   castSignal('nibble','Not yet',rig===2?'The tip twitched. Wait for a steady pull.':'The float bobbed. Wait for it to go under.')
   timer=setTimeout(()=>{
-   if(depthMiss)return lost('Your bait missed the feeding fish. '+depthMiss+' Open the tackle box to change depth.')
-   if(caught<0)return lost('No bite this time. '+(spot!==f[1]?'Try the '+spots[f[1]].toLowerCase()+'. ':rig!==f[2]?'Try a different rig. ':'Swap your bait. ')+f[4])
+   if(depthMiss)return lost(depthMiss,'depth')
+   if(caught<0){
+    if(spot!==f[1])return lost('Try the '+['water by the lily pads','deeper water','shade by the willow'][f[1]]+' for '+f[0].toLowerCase()+'.','spot')
+    if(rig!==f[2])return lost('Try the '+rigs[f[2]].toLowerCase()+' for '+f[0].toLowerCase()+'.','tackle')
+    if(food!==f[3])return lost('Try '+bait[f[3]].toLowerCase()+' instead. Keep the spot and tackle you chose.','bait')
+    return lost('Give the same spot another try.')
+   }
    closeGameMenu(false);bitAt=performance.now();phase='bite';$('game').dataset.phase='bite'
    castSignal('bite','Bite!',(rig===2?'The tip bent.':'The float went under.')+(relaxed?' Lift when you’re ready.':' Lift within 3 seconds.'))
    b.disabled=false;b.textContent='Lift the rod!';b.className='wide gold'
@@ -1669,7 +1678,43 @@ function start(){
   },nibbleMs)
  },waitMs)
 }
-function lost(msg){streak=0;screen('miss','<h2>One that got away</h2><p>'+msg+'</p>');button(adventure?'Retry mission':casts===6||derby&&!remaining?'See results':'Try another cast',next,'wide gold')}
+const retryChanges={
+ depth:['Change bait depth',2],
+ spot:['Choose a different spot',0],
+ tackle:['Change tackle',1],
+ bait:['Change bait',2]
+}
+function retryAvailability(){return adventure||casts<6&&(!derby||remaining>0)}
+function editMissedCast(kind){
+ if(phase!=='miss')return
+ if(!retryAvailability())return next()
+ setup()
+ if(root.classList.contains('setup-tray'))openSetup()
+ showStep(retryChanges[kind][1],true)
+ if(kind!=='depth')return
+ const box=$('box'),heading=$('depthHeading'),castAgain=$('retryDepthCast')
+ box.open=true
+ castAgain.hidden=false
+ castAgain.onclick=()=>{if(phase==='setup')aimCast()}
+ requestAnimationFrame(()=>{
+  if(phase!=='setup'||!heading.isConnected)return
+  heading.focus({preventScroll:true})
+  heading.scrollIntoView({block:'center',behavior:'instant'})
+ })
+}
+function lost(msg,kind=null){
+ streak=0
+ screen('miss','<h2>'+(kind?'No bite this time':'One that got away')+'</h2><p id=missTip></p>')
+ const tip=$('missTip')
+ if(kind){
+  const label=document.createElement('strong');label.textContent='Try one change'
+  tip.append(label)
+ }
+ tip.append(msg)
+ const action=kind&&retryAvailability()?retryChanges[kind][0]:retryAvailability()?(adventure?'Retry mission':'Try another cast'):'See results'
+ button(action+(kind&&retryAvailability()?' →':''),kind&&retryAvailability()?()=>editMissedCast(kind):next,'wide gold')
+ panel.focus({preventScroll:true})
+}
 const extra=[
 ['Which fish has an upturned mouth suited to feeding near the surface?','Rudd','Bream','Tench','Watch for rudd picking food off the top.'],
 ['What helps you spot a roach?','Silver sides and reddish eyes','A long beak','Dark vertical stripes','Look for several clues together. Roach and rudd can look alike.'],
