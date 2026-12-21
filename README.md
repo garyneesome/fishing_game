@@ -4,15 +4,17 @@ First Cast is a junior angling game set at an illustrated St James’ Lake. Its 
 
 ## Install on WordPress
 
-1. Download [bac-lake-game-14.14.0.zip](release/bac-lake-game-14.14.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
+1. Download [bac-lake-game-14.15.0.zip](release/bac-lake-game-14.15.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**. Upload the file and activate **BAC Junior Angling – First Cast**. If updating an existing install, choose to replace it.
 3. Add `[bac_first_cast]` to a Shortcode block on your game page, or leave it in place if the game is already embedded. In Elementor, use the Shortcode widget.
 
 The game does not require a separate account or an API key. Saved Adventures and passport records stay in the current browser. The in-game weather is simulated, not a live forecast. Lake animations follow your device by default; open **Lake animations** on the start screen or under **Game settings** to change them just for First Cast.
 
-For a bigger lake, choose **Full screen**. On desktop fullscreen and landscape phones, the lake spans the screen with the current action below it rather than a right-hand pane. Use the **Choose a fishing spot** tray to pick spot, tackle, and bait. During full-screen or mobile play, open **Menu** to show game modes, progress, sound, the catch book, settings and the full-screen controls. When browser fullscreen is unavailable, First Cast expands within the page instead.
+For a bigger lake, choose **Full screen**. On desktop fullscreen and landscape phones, the lake spans the screen behind a small floating action card rather than ending at a bottom strip or right-hand pane. Use the **Choose a fishing spot** tray to pick spot, tackle, and bait. During full-screen or mobile play, open **Menu** to show game modes, progress, sound, the catch book, settings and the full-screen controls. When browser fullscreen is unavailable, First Cast expands within the page instead.
 
 After the bait lands, desktop fullscreen and sideways phones switch to an underwater view. The surface returns when you lift the rod or end the cast. To stay above water, turn off **Underwater view** in **Game settings**.
+
+When ducks or swans cross the cast, tap the gold rings to use a clear patch, or watch the family pass. The wildlife encounter teaches players to keep line and bait away from birds.
 
 ## Run the source locally
 

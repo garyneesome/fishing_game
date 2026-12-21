@@ -537,7 +537,7 @@ html:not(.immersive-play) #menuToggle{display:none}
 /* Wide play uses the entire lake. Controls occupy only the current action dock. */
 html.setup-tray #setupDock:not([hidden])+#panel{display:none}
 html.panorama-play #game #playStage{
- position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch;
  height:var(--play-height,100dvh);min-height:0;overflow:hidden;background:#103e36
 }
 html.panorama-play #game #surface{grid-column:1;grid-row:1;min-height:0;height:100%;overflow:hidden;align-self:stretch}
@@ -546,12 +546,12 @@ html.panorama-play.immersive-play #game #surface.split #lake{
  width:100%;height:100%;max-height:none;margin:0
 }
 html.panorama-play #game #playRail{
- grid-column:1;grid-row:2;min-height:0;max-height:calc(var(--play-height,100dvh)*.57);overflow:auto;
+ grid-column:1;grid-row:1;align-self:end;z-index:4;min-height:0;max-height:calc(var(--play-height,100dvh)*.58);overflow:auto;pointer-events:none;
  padding:5px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
- border:0;background:#103e36;overscroll-behavior:contain
+ border:0;background:transparent;overscroll-behavior:contain
 }
 html.panorama-play #game #playRail :is(#panel,#setupDock,#welcome){
- width:min(100%,820px);margin-inline:auto;border:1px solid #d0ddcb;border-radius:15px;background:#fffdf4
+ width:min(100%,680px);margin-inline:auto;border:1px solid #d0ddcb;border-radius:15px;background:#fffdf4;pointer-events:auto;box-shadow:0 5px 24px #092b395e
 }
 html.panorama-play #game #playRail #panel{padding:8px 12px}
 html.panorama-play #game #playRail #panel h2{font-size:clamp(19px,2.1vw,27px);margin:2px 0 4px}
@@ -584,14 +584,24 @@ html.panorama-play #game #dive small{
  top:max(9px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));padding:4px 9px;font-size:12px
 }
 html.panorama-play #game #dive #comment{
- position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);
+ position:absolute;bottom:calc(var(--dock-height,100px) + 5px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);
  padding:5px 12px;border-radius:14px;background:#113c35eb;color:#fffce2;text-align:center;font-size:clamp(12px,1.7vw,15px);
  text-wrap:pretty
 }
 html.panorama-play #game[data-phase=setup] #pegs button{z-index:1}
-html.panorama-play #game:is([data-phase=wild],[data-phase=aim]) #playRail #panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
-html.panorama-play #game:is([data-phase=wild],[data-phase=aim]) #panel>:is(small,h2,p){grid-column:1/-1}
-html.panorama-play #game[data-phase=aim] #panel button:last-child{grid-column:1/-1;width:auto;min-height:44px;justify-self:center;background:transparent;border-color:transparent;text-decoration:underline;font-size:13px}
+#wildChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#wildChoices .wide{line-height:1.2;margin:2px 0}
+#panel .quiet-choice{
+ min-height:44px;padding:5px 12px;background:transparent;color:#17473d;
+ border-color:transparent;text-decoration:underline;font-size:13px
+}
+#panel .quiet-choice:hover{background:#e4eee3;color:#12382e}
+#panel #wildChoices .wide small{display:block;font-size:12px;font-weight:600;opacity:.86;margin-top:3px}
+#panel #wildChoices .wide b{display:block}
+#wildHint{font-size:13px;color:#2f574c}
+html.panorama-play #game[data-phase=wild] #panel #wildDetail{min-height:44px;margin:0}
+html.panorama-play #game[data-phase=wild] #panel #wildHint{margin:0 8px 4px}
+@media(max-width:430px){#wildChoices{grid-template-columns:1fr}}
 html.panorama-play #game:is([data-phase=wait],[data-phase=nibble],[data-phase=bite]) #playRail #panel{
  display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto);gap:4px 8px;align-items:center
 }
@@ -600,6 +610,13 @@ html.panorama-play #game #playRail #liftRod{width:auto;min-height:48px}
 html.panorama-play #game #playRail #castInfo{grid-column:1/-1;font-size:10px}
 html.panorama-play.short-play #game #playRail #panel>small:first-child{font-size:10px}
 html.panorama-play.short-play #game #playRail #panel p{font-size:13px;line-height:1.24}
+html.panorama-play #game[data-phase=lineup] #playRail #panel{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center}
+html.panorama-play #game[data-phase=lineup] #panel>small,
+html.panorama-play #game[data-phase=lineup] #panel>p{grid-column:1/-1}
+html.panorama-play #game[data-phase=lineup] #panel>h2{grid-column:1}
+html.panorama-play #game[data-phase=lineup] #panel .row{grid-column:1;width:100%;margin:0;gap:4px}
+html.panorama-play #game[data-phase=lineup] #panel #lock{grid-column:2;width:auto;max-width:260px;font-size:14px}
+html.panorama-play #game[data-phase=lineup] #panel button:last-child{grid-column:2;grid-row:2;width:auto;font-size:13px}
 html.panorama-play.short-play #game #playRail #panel .wide{font-size:14px}
 html.panorama-play.short-play #game #playRail #panel .meter{margin:8px 0}
 html.panorama-play.short-play #game #playRail #panel #reelCard{padding:0}
@@ -1146,7 +1163,7 @@ function playScene(ms){
  if(still)casting=0
  let fighting=phase==='fight',haul=fighting?1:0
  let u=still?2:(ms-runAt)/1000,retrieve=still?0:smooth((ms-windAt)/480)*2*pi
- let error=launch?(launch-goal)*110:0;let x=[175,480,785][spot],fx=x+69+offset,fy=(spot===1?193:264)-error*.5,px=x-66
+ let error=launch?(launch-goal)*110:0;let x=[175,480,785][spot],fx=baseX()+offset,fy=waterY()-error*.5,px=x-66+lane*.62
  if(opening){
   c.save();c.translate(630,338);c.scale(1.36,1.36);let end=person(t,0,0,0,0,0);c.restore()
   idleFloat(630+end[0]*1.36,338+end[1]*1.36,882,267,t)
@@ -1186,7 +1203,7 @@ function playScene(ms){
  }else if(phase==='land'){
   line(px+64,331,fx,fy,7,'#172d32');oval(fx,fy,70,38,'#193735');oval(fx,fy,64,33,'#80b7ae')
   c.save();c.translate(fx+3,fy);paintFish(caught);c.restore()
- }else if(['lineup','swing','aim','wild','setup'].includes(phase))idleFloat(tx,ty,tx+3,ty+55,t);else idleFloat(tx,ty,fx+12,fy,t)
+ }else if(['lineup','swing','aim','setup'].includes(phase))idleFloat(tx,ty,tx+3,ty+55,t);else if(phase!=='wild')idleFloat(tx,ty,fx+12,fy,t)
 }
 function idleFloat(tx,ty,x,y,t){
  let Y=y+Math.sin(3*t)*2
@@ -1418,7 +1435,10 @@ function fitEmbed(){
  const next=Math.ceil(height+2)+'px'
  if(height>0&&hostFrame.style.height!==next)hostFrame.style.height=next
 }
-if(hostFrame&&typeof ResizeObserver!=='undefined')new ResizeObserver(fitEmbed).observe(document.querySelector('main'))
+if(typeof ResizeObserver!=='undefined'){
+ if(hostFrame)new ResizeObserver(fitEmbed).observe(document.querySelector('main'))
+ new ResizeObserver(()=>$('playStage').style.setProperty('--dock-height',Math.ceil(rail.getBoundingClientRect().height)+'px')).observe(rail)
+}
 
 function screen(state,html){closeSetup(false);closeGameMenu(false);setupDock.hidden=state!=='setup'||opening;rail.scrollTop=0;clearTimeout(timer);phase=state;framePlay(state);$('openPass').disabled=['lineup','wild','swing','aim','wait','bite','nibble','fight','net','land'].includes(state);panel.innerHTML=html;$('pegs').replaceChildren();$('score').textContent='★ '+points+' pts';pathBar();book();chatterState();showWater();weatherUI();draw(performance.now())}
 const layers=['Shallow','Midwater','Lake bed'],hooks=['18 · small','14 · medium','10 · large'],floats=['Slim','Rounded'],feeding=[2,2,1,0,1,2]
@@ -1477,7 +1497,7 @@ function boxView(){
 }
 
 const optionNotes={place:['Shelter near the surface','Farther from the bank','Shade close to the bank'],rig:['Spot tiny bites','For bigger fish','Puts food near the lake bed'],food:['Wriggly bait','Small wriggly bait','Bright yellow kernels','Floats near the surface']}
-function setup(){stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
+function setup(){lane=0;lockedWaterY=null;birdRoute=null;stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
  if(adventure)target=trail[level][0]
  const tipShown=()=>adventure?missionHint:tip,clueData=fieldGuide[trail[level][0]]
  const obs=adventure?'<p id=rodObservation tabindex=-1'+(rippleSeen?'':' hidden')+'><b>Rod spotted it too.</b> '+clueData.observation+'</p>':''
@@ -1733,23 +1753,62 @@ function book(){
  fish.forEach((f,i)=>{let item=button('',()=>{target=i;rig=food=-1;setup()},'', $('log'));item.disabled=adventure||phase!=='setup';item.append(portrait(i));let txt=document.createElement('span');txt.textContent=f[0]+(bag[i]?' × '+bag[i]:'');item.append(txt);if(bag[i])item.className='found'})
 }
 
-let overhead=false,power=0,goal=0,duckAt=-10000,lastSong=0,launch=0
-function wildlife(ms){
- let still=motionReduced(),t=still?0:ms/1000
- let x=[244,549,854][spot],y=spot===1?193:264
- if(phase==='lineup'||phase==='aim'||phase==='swing'){
-  for(let r of [36,23,9]){c.beginPath();c.ellipse(x,y,r,r*.43,0,0,2*pi);c.strokeStyle=r===23?'#103f34':'#fff491';c.lineWidth=4;c.stroke()}
- }
- let block=phase==='wild',away=still?1:smooth((ms-duckAt)/850)
- let dx=block?x:['aim','swing'].includes(phase)?x+(spot===2?-1:1)*away*173:90+(t*24)%770
- if(block||phase==='aim'||phase==='swing'&&away<1||opening||phase==='setup'){
-  c.save();c.translate(dx,(block||['aim','swing'].includes(phase)?y:179)+2*Math.sin(t*3));if(spot===2&&!opening)c.scale(-1,1)
-  for(let j=0;j<3;j++){
-   c.save();if(j)c.translate(-37*j-17,6+j*4);if(j)c.scale(.54,.54)
-   oval(-8,4,40,4,'#e1ffef91');oval(0,-4,28,13,j?'#ffce55':'#e4dfc7');oval(-6,-7,18,8,j?'#c18438':'#66534c')
+let overhead=false,power=0,goal=0,lastSong=0,launch=0,lane=0,lockedWaterY=null,birdRoute=null
+const birdDrift=1200
+const waters=[244,549,854]
+function waterY(){
+ if(lockedWaterY!==null)return lockedWaterY
+ const desired=spot===1?193:264
+ if(!root.classList.contains('panorama-play')||!['wild','aim','lineup'].includes(phase))return desired
+ // Reserve enough space above the floating card for the whole aiming target.
+ const h=$('surface').clientHeight,dock=rail.offsetHeight
+ return h?Math.min(desired,Math.max(132,(h-dock-22)*380/h)):desired
+}
+function birdDirection(){return spot===2?1:-1}
+function patchX(){return waters[spot]-birdDirection()*136}
+function drawBirds(x,y,dir,swans,t,moving){
+ c.save();c.translate(x,y);c.scale(dir,1)
+ for(let j=2;j>=0;j--){
+  c.save();c.translate(j?-j*32-14:0,j*5+1.5*Math.sin(t*3+j))
+  const scale=j?(swans?.46:.54):swans?1.16:1;c.scale(scale,scale)
+  if(moving){
+   c.globalAlpha=.5;bend(-5,4,-30,6,-66,15,1.8,'#ebfff6');bend(-6,5,-29,8,-62,3,1.3,'#ebfff6');c.globalAlpha=1
+  }
+  oval(-8,5,38,4,'#e1ffef85')
+  if(swans){
+   const plumage=j?'#b4b7b5':'#fff8e8',shadow=j?'#818d94':'#c8d8de'
+   poly(shadow,-23,0,-36,-12,-16,-9,-5,1)
+   oval(-3,-3,26,12,plumage);oval(-8,-7,17,6,shadow,-.1)
+   bend(17,-5,33,-21,20,-33,j?7:8,shadow)
+   bend(18,-7,34,-22,22,-33,j?6:7,plumage)
+   oval(24,-35,8,6,plumage);poly(j?'#5b6268':'#ef9b47',29,-38,42,-34,29,-32)
+   if(!j)poly('#273335',29,-39,34,-36,29,-33)
+   oval(27,-37,1.25,1.25,'#152d31')
+  }else{
+   oval(0,-4,28,13,j?'#ffce55':'#e4dfc7');oval(-6,-7,18,8,j?'#c18438':'#66534c')
    oval(17,-11,10,12,j?'#ffca56':'#863b23');oval(18,-18,9,3,'#fff7dc');oval(19,-25,12,12,j?'#ffda64':'#09503e')
-   poly('#ffae32',27,-26,44,-22,27,-19);oval(23,-28,2,2,'#122526');c.restore()
-  }c.restore()
+   poly('#ffae32',27,-26,44,-22,27,-19);oval(23,-28,2,2,'#122526')
+  }
+  c.restore()
+ }
+ c.restore()
+}
+function targetRings(x,y){
+ for(let r of [36,23,9]){c.beginPath();c.ellipse(x,y,r,r*.43,0,0,2*pi);c.strokeStyle=r===23?'#103f34':'#fff491';c.lineWidth=4;c.stroke()}
+}
+function wildlife(ms){
+ const still=motionReduced(),t=still?0:ms/1000,y=waterY()
+ if(['lineup','aim','swing'].includes(phase))targetRings(baseX(),y)
+ if(birdRoute&&['wild','aim','lineup','swing','wait'].includes(phase)){
+  const {dir,swans,leaving}=birdRoute, moving=leaving!==null
+  const away=!moving?0:still?1:smooth((ms-leaving)/birdDrift)
+  if(away<1||phase==='wild'){
+   drawBirds(waters[spot]+dir*(28+220*away),y,dir,swans,t,moving&&!still)
+  }
+  if(phase==='wild'&&!moving)targetRings(patchX(),y)
+ }else if(opening||phase==='setup'){
+  drawBirds(90+(t*24)%770,179,1,false,t,!still)
+  drawBirds(820-(t*16)%660,152,-1,true,t,!still)
  }
  if(!['setup','end'].includes(phase)&&!opening)return
  let a=(t*109)%1220-110,b=94+28*Math.sin(t*1.7)
@@ -1770,25 +1829,48 @@ function wildlife(ms){
   }
  }
 }
+function useClearPatch(){
+ if(phase!=='wild'||!birdRoute||birdRoute.leaving!==null)return
+ lane=patchX()-waters[spot]
+ // Fish the same habitat without casting through the family.
+ chooseCast('New cast spot · safely away from the birds')
+}
 function aimCast(){
+ lane=0;lockedWaterY=null;birdRoute=null
  if(casts%3===0){
-  screen('wild','<small>Wildlife watch</small><h2>Ducklings in your swim!</h2><p id=safe>How can you keep the family safe?</p>')
-  button('Wait for them to swim clear',()=>{duckAt=performance.now();chooseCast()},'wide gold')
-  button('Cast just past them',()=>{$('safe').textContent='A bird could swim into your line. Give the whole family space before you cast.'},'wide')
+  const swans=Math.floor(casts/3)%2===1
+  birdRoute={swans,dir:birdDirection(),leaving:null}
+  screen('wild','<small>Wildlife watch</small><h2>'+(swans?'Swans and cygnets ahead':'Ducks and ducklings ahead')+'</h2><p id=safe>Keep your line out of their path. See the gold rings in the clear water?</p><div id=wildChoices></div><p id=wildHint hidden></p>')
+  const use=button('Use the clear patch',useClearPatch,'wide gold',$('wildChoices'))
+  const watch=button('Watch them swim past',()=>{
+   if(!birdRoute||birdRoute.leaving!==null)return
+   birdRoute.leaving=performance.now()
+   use.disabled=watch.disabled=true
+   $('safe').textContent=swans?'The little grey swans are called cygnets. Keep well back and let the family pass.':'Watch the ducklings follow the adult. Keep your line out until the last one passes.'
+   timer=setTimeout(()=>{if(phase==='wild')chooseCast('The whole family is clear')},motionReduced()?0:birdDrift)
+  },'wide',$('wildChoices'))
+  const foodHelp=button('Would food help?',()=>{
+   const hint=$('wildHint');hint.hidden=!hint.hidden
+   hint.textContent='Food may bring more birds into your fishing spot. Keep your bait for fishing and give the birds room.'
+   foodHelp.setAttribute('aria-expanded',String(!hint.hidden))
+  },'quiet-choice')
+  foodHelp.id='wildDetail';foodHelp.setAttribute('aria-expanded','false');foodHelp.setAttribute('aria-controls','wildHint')
+  panel.focus({preventScroll:true})
  }else chooseCast()
  $('surface').scrollIntoView?.({block:'nearest'})
 }
-function chooseCast(){
- screen('aim','<small>Look behind you and overhead first</small><h2>'+ (spot===1?'Reach the deep water':'Land softly near the bank')+'</h2><p>Check for people, branches and power lines. Look for the gold rings.</p><p id=advice>Short swings give close control. Overhead casts give more reach in open space.</p>')
- for(let i=0;i<2;i++)button(i?'Overhead cast · longer reach':'Gentle swing · close control',()=>{
-  if(Boolean(i)!==(spot===1)){$('advice').textContent=i?'Save the big cast for open water. Try a gentle swing to avoid overshooting.':'That suits a nearby spot. Try an overhead cast for the distant rings.';return}
-  overhead=!!i;goal=overhead?.74:.32;power=0;startTime=performance.now()
-  direction()
- },'wide')
- button('Change setup',setup,'wide')
+function chooseCast(clear=''){
+ const long=spot===1
+ screen('aim','<small>'+(clear||'Ready to cast')+'</small><h2>'+(long?'Reach the deep water':'Land softly near the bank')+'</h2><p>'+(long?'An overhead cast reaches the gold rings in deeper water.':'A gentle swing lands the bait quietly in the gold rings.')+' Check behind and above you first.</p>')
+ button(long?'Use an overhead cast':'Use a gentle swing',()=>{
+  overhead=long;goal=overhead?.74:.32;power=0;startTime=performance.now()
+  direction();panel.focus({preventScroll:true})
+ },'wide gold')
+ button('Change setup',setup,'quiet-choice')
+ panel.focus({preventScroll:true})
 }
 let bearing=0,wind=0,offset=0
-function baseX(){return [244,549,854][spot]}
+function baseX(){return waters[spot]+lane}
 function adjust(n){
  bearing=Math.max(-5,Math.min(5,Math.round(n)))
  offset=(bearing+wind)*14
@@ -1801,18 +1883,19 @@ function adjust(n){
 function direction(){
  wind=nextWind()
  bearing=0;offset=wind*14
- screen('lineup','<small>'+weatherCopy(wind)+'</small><h2>Aim at the gold rings</h2><p>'+(wind?'The wind pushes your bait '+(wind>0?'right. Aim a little left':'left. Aim a little right')+' to get the white dot back into the rings.':'There’s no wind to push the bait sideways. Line the white dot up with the rings.')+' Tap the lake or use the arrows.</p><div class=row><button id=west aria-label="Aim left">◀ Left</button><b id=readout aria-live=polite></b><button id=east aria-label="Aim right">Right ▶</button></div><button id=lock class="wide gold"></button>')
+ screen('lineup','<small>'+weatherCopy(wind)+'</small><h2>Aim at the gold rings</h2><p>'+(wind?'The wind pushes your bait '+(wind>0?'right. Aim a little left':'left. Aim a little right')+' to get the white dot back into the rings.':'There’s no wind to push the bait sideways. Line the white dot up with the rings.')+' Tap the gold rings or use the arrows.</p><div class=row><button id=west aria-label="Aim left">◀ Left</button><b id=readout aria-live=polite></b><button id=east aria-label="Aim right">Right ▶</button></div><button id=lock class="wide gold"></button>')
  $('west').onclick=()=>adjust(bearing-1)
  $('east').onclick=()=>adjust(bearing+1)
- $('lock').onclick=()=>{if(Math.abs(offset)<=14)swingNow()}
- button('Change setup',setup,'wide')
+ $('lock').onclick=()=>{if(Math.abs(offset)<=14){lockedWaterY=waterY();swingNow()}}
+ button('Change setup',setup,'quiet-choice')
  adjust(0)
  $('surface').scrollIntoView?.({block:'nearest'})
 }
 lake.onclick=e=>{
- if(phase!=='lineup')return
- let box=lake.getBoundingClientRect()
- adjust(((e.clientX-box.left)*960/box.width-baseX())/14)
+ if(!['lineup','wild'].includes(phase))return
+ const box=lake.getBoundingClientRect(),x=(e.clientX-box.left)*960/box.width,y=(e.clientY-box.top)*380/box.height
+ if(phase==='wild'){if(Math.abs(x-patchX())<41&&Math.abs(y-waterY())<26)useClearPatch();return}
+ adjust((x-baseX())/14)
 }
 document.addEventListener('keydown',e=>{
  if(gameMenu.open||phase!=='lineup'||!['ArrowLeft','ArrowRight'].includes(e.key))return
@@ -1820,7 +1903,7 @@ document.addEventListener('keydown',e=>{
 })
 function guideCast(){
  if(!['lineup','swing','wait','nibble','bite'].includes(phase))return
- let x=baseX(),y=spot===1?193:264
+ let x=baseX(),y=waterY()
  // Open water stays clear; reed clumps mark the margins at the bank.
  if(spot!==1)for(let side of [-1,1]){
   const at=x+side*67
