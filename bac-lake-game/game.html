@@ -828,6 +828,21 @@ html.panorama-play #game[data-phase=swing] #swingTrim{grid-column:1/-1}
 #conditionOptions button:hover{background:#e4efdd;color:#173f34}
 #conditionOptions small{display:block;font-size:11px;letter-spacing:0;text-transform:none;font-weight:600}
 html.short-play.immersive-play #game[data-conditions] #lakeWeather{display:inline}
+#personalBox{margin-top:9px;border:1px solid #bbcebf;border-radius:12px;background:#f2f6eb}
+#personalBox summary{min-height:44px;padding:8px 10px;font-weight:800;font-size:14px}
+#personalBody{padding:0 9px 8px}
+#personalBody p{margin:4px 0 7px;font-size:13px;text-wrap:pretty}
+#personalTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:5px 0}
+#personalBody button{min-height:44px;font-size:13px}
+#personalTabs button[aria-pressed=true]{background:#21574a;color:#fff9e4}
+#personalRows{display:grid;gap:6px}
+.personalCard{padding:7px 9px;border:1px solid #c9d7c6;border-radius:9px;background:#fffdf4}
+.personalCard b{display:block;font-size:14px;overflow-wrap:anywhere}
+.personalCard .kitActions{display:flex;flex-wrap:wrap;gap:6px}
+.personalCard button{flex:1 1 auto;padding:5px 8px}
+.personalCard button.gold{background:#ffd66b;color:#234136;border-color:#bf9747}
+#personalName{display:block;width:100%;max-width:360px;height:44px;margin:4px 0;padding:5px 8px;border:1px solid #9db6a9;border-radius:9px;background:white;color:#163d32;font:inherit}
+#personalStatus:not(:empty){padding:6px 8px;background:#fff0bd;border-radius:7px}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
@@ -840,7 +855,7 @@ html.short-play.immersive-play #game[data-conditions] #lakeWeather{display:inlin
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
 <div class=panel id=passportBook>
 <button id=academyBook class="wide">View Academy progress</button><button id=shopBook class="wide gold">Visit the tackle shop</button><div id=totals></div>
-<p id=storage></p><p id=exploreBook></p>
+<p id=storage></p><p id=exploreBook></p><p id=kitBook></p>
 <div id=awardBox tabindex=-1>
 <h2>Junior Angler certificate</h2>
 <p id=awardInfo>Complete all six Adventure missions to unlock your certificate.</p>
@@ -1959,6 +1974,86 @@ function boxView(){
 }
 
 const optionNotes={place:['Shelter by the lily pads','Open water, farther out','Shade by the bank'],rig:['Spot tiny bites','For bigger fish','Puts food near the lake bed'],food:['Wriggly bait','Small wriggly bait','Bright yellow kernels','Floats near the surface']}
+function validSavedKit(x){
+ if(!x||typeof x.name!=='string'||!Array.isArray(x.parts)||x.parts.length!==5)return null
+ const limits=[2,3,2,1,2]
+ if(!x.parts.every((v,i)=>Number.isSafeInteger(v)&&v>=0&&v<=limits[i]))return null
+ const name=x.name.trim().slice(0,28)
+ return name?{name,parts:x.parts.slice()}:null
+}
+const tackleRecipes=[
+ {name:'Shallow light float',parts:[0,3,1,0,0],why:'Try it by the lily pads for rudd feeding near the surface. The slim float helps show a delicate bite.',goal:'Safely return your first fish.',test:d=>d.counts.some(Boolean)},
+ {name:'Lake-bed feeder',parts:[2,1,0,0,2],why:'Try it in open water for bream. The feeder takes the bait down; watch the rod tip instead of a float.',goal:'Safely return a bream.',test:d=>d.counts[1]>0},
+ {name:'Willow strong float',parts:[1,2,2,1,2],why:'Try it for carp near the willow, with room to keep the line clear of branches.',goal:'Safely return a common carp.',test:d=>d.counts[5]>0}
+]
+function kitDescription(parts){
+ const [r,b,h,f,z]=parts
+ return rigs[r]+' · '+bait[b]+' · Hook '+hooks[h].split(' · ')[0]+' · '+(r===2?'Lake bed':floats[f]+' float · '+layers[z])
+}
+function addPersonalBox(refresh){
+ if(!canPickConditions())return null
+ const details=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('div')
+ const intro=document.createElement('p'),tabs=document.createElement('div'),rows=document.createElement('div'),status=document.createElement('p')
+ details.id='personalBox';body.id='personalBody';tabs.id='personalTabs';rows.id='personalRows';status.id='personalStatus';status.tabIndex=-1;status.setAttribute('role','status')
+ summary.textContent='Personal Tackle Box';intro.textContent='Load only tackle and bait. Your fish, spot and lake conditions stay the same.'
+ const label=document.createElement('label'),input=document.createElement('input'),saveFields=document.createElement('div')
+ label.htmlFor=input.id='personalName';label.textContent='Setup name (optional)';input.maxLength=28;input.placeholder='e.g. Light float and bread';input.autocomplete='off'
+ saveFields.append(label,input)
+ let currentTab='saved'
+ function announce(msg){status.textContent=msg;if(msg)status.scrollIntoView({block:'nearest',behavior:'instant'})}
+ function currentRecord(){return persistent?loadPass():recordBook}
+ function useKit(kit){
+  if(phase!=='setup'||!canPickConditions())return
+  ;[rig,food,hookSize,shape,layer]=kit.parts
+  manual=true;miss='';showStep(2);refresh()
+  const correction=rigDepth()!==feedingBand(target)?' For this fish, look for feeding '+['near the surface','in midwater','near the lake bed'][feedingBand(target)]+'.':''
+  announce('Loaded '+kit.name+'. Review before casting.'+correction);status.focus({preventScroll:true})
+ }
+ function card(name,description){
+  const node=document.createElement('div'),title=document.createElement('b'),desc=document.createElement('p'),actions=document.createElement('div')
+  node.className='personalCard';actions.className='kitActions';title.textContent=name;desc.textContent=description
+  node.append(title,desc,actions);rows.append(node)
+  return actions
+ }
+ const saved=button('My setups',()=>{currentTab='saved';announce('');render()},'',tabs)
+ const recipes=button('Rod’s recipes',()=>{currentTab='recipes';announce('');render()},'',tabs)
+ function render(){
+  const d=currentRecord(),ready=rig>=0&&food>=0,showSaved=currentTab==='saved'
+  saved.setAttribute('aria-pressed',showSaved);recipes.setAttribute('aria-pressed',!showSaved)
+  saveFields.hidden=!showSaved;input.disabled=!ready;rows.replaceChildren()
+  if(showSaved){
+   d.kits.forEach((entry,i)=>{
+    const actions=card(entry?entry.name:'Slot '+(i+1)+' · Empty',entry?kitDescription(entry.parts):'Choose tackle and bait to save a setup here.')
+    if(entry)button('Load setup',()=>useKit(entry),'gold',actions).setAttribute('aria-label','Load '+entry.name)
+    const save=button(entry?'Replace setup':'Save here',()=>{
+     if(phase!=='setup'||!canPickConditions()||rig<0||food<0)return
+     const latest=currentRecord(),prior=latest.kits[i]
+     if(prior&&!confirm('Replace '+prior.name+' with your current tackle and bait?'))return
+     if(!manual)guideRig()
+     const name=input.value.trim().slice(0,28)||rigs[rig]+' · '+bait[food]
+     latest.kits[i]={name,parts:[rig,food,hookSize,shape,rigDepth()]}
+     recordBook=latest;savePass();input.value=''
+     render();rows.children[i].querySelector('button').focus({preventScroll:true})
+     announce(persistent?'Saved '+name+' in slot '+(i+1)+'.':'Saved for this visit only. The browser couldn’t store your setup.')
+    },'',actions)
+    save.disabled=!ready
+    save.setAttribute('aria-label',entry?'Replace '+entry.name:'Save in slot '+(i+1))
+   })
+  }else{
+   tackleRecipes.forEach(recipe=>{
+    const unlocked=recipe.test(d),actions=card(recipe.name,recipe.why+' '+(unlocked?kitDescription(recipe.parts):'To unlock: '+recipe.goal))
+    const b=button(unlocked?'Use this recipe':'Not unlocked',()=>{if(recipe.test(currentRecord()))useKit(recipe)},unlocked?'gold':'',actions)
+    b.disabled=!unlocked
+    b.setAttribute('aria-label',(unlocked?'Use ':'Locked: ')+recipe.name)
+   })
+  }
+ }
+ body.append(intro,tabs,saveFields,rows,status);details.append(summary,body);panel.append(details)
+ details.addEventListener('toggle',()=>{if(details.open){render();tabs.scrollIntoView({block:'center',behavior:'instant'})}})
+ render()
+ return ()=>{if(details.open)render()}
+}
+
 function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=null;stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
  if(adventure)target=trail[level][0]
  else if(legendHuntActive())target=legends[legendHunt].fish
@@ -1979,6 +2074,7 @@ function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=nul
   const current=profile?('Try '+f[0].toLowerCase()+' at the '+['lily pads','deep water','willow'][f[1]]+' with '+rigs[f[2]].toLowerCase()+' and '+bait[f[3]].toLowerCase()+'. Today they’re feeding '+['near the surface','in midwater','near the lake bed'][feedingBand(target)]+'.'):f[4]
   hint.textContent=miss||(tipShown()?current:'Find a '+f[0].toLowerCase()+'. Choose your fishing spot, tackle and bait.')
  }
+ let refreshPersonal=null
  function refresh(){
  updateClue()
  const map=$('spotMap');map.replaceChildren()
@@ -2007,14 +2103,14 @@ function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=nul
   })
  }
  if($('conditionNote'))$('conditionNote').textContent=practiceForecast()
- kit();boxView();showStep(stepIndex);cast.textContent='Get ready to cast →'
+ kit();boxView();showStep(stepIndex);cast.textContent='Get ready to cast →';refreshPersonal?.()
  }
  const cast=button('Get ready to cast →',aimCast,'wide gold');cast.id='setupCast';let row=document.createElement('div');row.className='row';row.id='setupTools';panel.append(row)
  const clue=button(tipShown()?'Hide fish clue':'Show fish clue',()=>{if(adventure)missionHint=!missionHint;else tip=!tip;miss='';clue.textContent=tipShown()?'Hide fish clue':'Show fish clue';clue.setAttribute('aria-expanded',tipShown());refresh()},'',row)
  clue.setAttribute('aria-controls','hint');clue.setAttribute('aria-expanded',tipShown());
  const pace=button(relaxed?'Bite timer: off':'Bite timer: on',()=>{relaxed=!relaxed;pace.textContent=relaxed?'Bite timer: off':'Bite timer: on';pace.setAttribute('aria-pressed',!relaxed);paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.'},'',row)
  pace.setAttribute('aria-pressed',!relaxed);pace.setAttribute('aria-describedby','paceHelp');
- const paceHelp=document.createElement('small');paceHelp.id='paceHelp';paceHelp.style.cssText='display:block;text-transform:none;letter-spacing:0;margin-top:4px';paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.';panel.append(paceHelp);addConditionsPicker(updateClue);refresh()
+ const paceHelp=document.createElement('small');paceHelp.id='paceHelp';paceHelp.style.cssText='display:block;text-transform:none;letter-spacing:0;margin-top:4px';paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.';panel.append(paceHelp);addConditionsPicker(updateClue);refreshPersonal=addPersonalBox(refresh);refresh()
 }
 const biteIcons={
  wait:'M4 16q4-4 8 0t8 0M4 20q4-4 8 0t8 0M12 3v10M9 10h6',
@@ -2290,7 +2386,7 @@ $('boutique').addEventListener('close',()=>{
 })
 
 function blankPass(){
- return {owned:0,academy:0,explore:0,wildNotes:0,look:Array(6).fill(0),legends:Array(3).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
+ return {owned:0,academy:0,explore:0,wildNotes:0,kits:[null,null,null],look:Array(6).fill(0),legends:Array(3).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
 }
 function loadPass(){
  const data=blankPass()
@@ -2299,6 +2395,10 @@ function loadPass(){
   const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e13
   for(const key of Object.keys(data)){
    let x=value[key]
+   if(key==='kits'){
+    if(Array.isArray(x))data.kits=data.kits.map((_,i)=>validSavedKit(x[i]))
+    continue
+   }
    if(Array.isArray(data[key])?Array.isArray(x)&&x.length===data[key].length&&x.every(valid):valid(x))data[key]=x
   }
  }catch{}
@@ -2489,6 +2589,7 @@ function showPass(){
  if($('openPass').disabled)return
  closeGameMenu(false)
  let d=recordBook,unlocked=d.counts.filter(Boolean).length,awards=earned()
+ $('kitBook').textContent='Personal setups: '+d.kits.filter(Boolean).length+' / 3 saved. Open the Personal Tackle Box while setting up in Practice.'
  $('exploreBook').textContent='Lake field notes: '+exploreCount(d.explore)+' / 6 fish signs · '+exploreCount(d.wildNotes)+' / 6 wildlife sightings. Find Explore the Lake on the start screen.'
  resetSpot();passportTrail();$('game').hidden=true;$('passport').hidden=false;syncFullscreen()
  $('startSpot').hidden=unlocked<2
