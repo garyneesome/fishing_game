@@ -204,13 +204,20 @@ main{overflow:clip}
 #netCard,#careCard{background:#edf4e8;border:1px solid #bdd4c5;border-radius:16px;padding:clamp(10px,2vw,17px)}
 #netCard h2,#careCard h2{margin:3px 0 6px}
 #netCard p,#careCard p{margin:5px 0;text-wrap:pretty}
-#netMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:#154e46;border-radius:13px;padding:6px;margin:10px 0;color:#fff7db}
-.netCell{display:grid;grid-template-rows:34px auto;justify-items:center;align-items:center;background:#ffffff12;border:1px solid #ffffff32;border-radius:9px;min-width:0;padding:4px}
-.netCell.netCentre{border:2px dashed #f8ce72}
-.netCell.hasFish{background:#fff0bd;color:#123f35;border-color:#fff0bd}
-.netCell b{font-size:12px}
-#netFishIcon{width:36px;display:block;height:28px}
-#netCard #scoop{min-height:50px}
+#netHeader{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#netCard #netProgress{font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;background:#dbeade;color:#205346;padding:4px 8px;border-radius:12px;white-space:nowrap}
+#netMap{height:58px;position:relative;isolation:isolate;overflow:hidden;border:1px solid #216154;border-radius:12px;margin:8px 0;background:linear-gradient(165deg,#316d69,#173f4c);color:#fff5d9}
+#netMap::after{content:'';position:absolute;inset:8px 0;background:repeating-linear-gradient(0deg,transparent 0 9px,#b1e5d51f 9px 10px);z-index:-1;pointer-events:none}
+#netHoop{position:absolute;width:24%;height:40px;left:50%;top:50%;translate:-50% -50%;border:2px solid #f6d489;border-radius:48%;background:repeating-linear-gradient(45deg,#e0f2db35 0 1px,transparent 1px 8px),repeating-linear-gradient(-45deg,#e0f2db35 0 1px,transparent 1px 8px),#0b3a3b80}
+#netCard[data-step=ready] #netHoop{border-color:#c3ffc9;background-color:#407d5c;box-shadow:0 0 10px #8bffaa60}
+#netFishIcon{position:absolute;top:48%;left:50%;width:46px;height:27px;translate:-50% -50%;filter:drop-shadow(0 2px 1px #143c44);pointer-events:none}
+#netControls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+#netControls[hidden],#netCard #scoop[hidden]{display:none}
+#netCard #netControls button,#netCard #scoop{min-height:44px;margin:0;font-size:14px}
+#netCard #netMsg{font-weight:750;min-height:1.35em;margin:6px 0}
+#netCard #netAssist{margin:2px 0 0;padding:3px 4px;min-height:44px}
+html.panorama-play.short-play #game #playRail #panel #netMap{height:44px}
+html.panorama-play.short-play #game #playRail #panel #netHoop{height:32px}
 #careHeading{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,27%);align-items:center;gap:8px}
 #careSteps{display:grid;gap:5px;list-style:none;padding:0;margin:10px 0}
 #careSteps li{padding:7px 9px;background:#fffdf4;border:1px solid #cfddd0;border-radius:9px}
@@ -1738,8 +1745,7 @@ function playScene(ms){
   let lip=jump>.03?53*sz:0;line(tx,ty,X-Math.cos(turn)*lip,Y-Math.sin(turn)*lip,2,'#fffce1')
   spray(X,fy,u/.5);spray(X,fy,(u-.77)/.55)
  }else if(phase==='land'){
-  line(px+64,331,fx,fy,7,'#172d32');oval(fx,fy,70,38,'#193735');oval(fx,fy,64,33,'#80b7ae')
-  c.save();c.translate(fx+3,fy);paintFish(caught,0,special);c.restore()
+  netScene(px,tx,ty,ms,true)
  }else if(['lineup','swing','aim','setup'].includes(phase))idleFloat(tx,ty,tx+3,ty+55,t);else if(phase!=='wild')idleFloat(tx,ty,fx+12,fy,t)
 }
 function idleFloat(tx,ty,x,y,t){
@@ -1760,7 +1766,7 @@ function draw(t){
  for(let i=0;i<3;i++){let a=(move*7+i*12)%36;c.strokeStyle='#f8ffdc99';c.lineWidth=1.5;c.beginPath();c.ellipse(x+52,y,a+3,a*.29,0,0,2*pi);c.stroke()}
  playScene(t);guideCast()
 }
-function animate(t){tick(t);if(phase==='swing'&&swingTimed&&!document.hidden){power=swingPower(t);showPower()}if($('passport').hidden&&t-prev>30){draw(t);prev=t}requestAnimationFrame(animate)}requestAnimationFrame(animate)
+function animate(t){tick(t);if(phase==='net')updateNet(t);if(phase==='swing'&&swingTimed&&!document.hidden){power=swingPower(t);showPower()}if($('passport').hidden&&t-prev>30){draw(t);prev=t}requestAnimationFrame(animate)}requestAnimationFrame(animate)
 const quiz=[
 ['Which fish has olive-green sides and rounded fins?','Tench','Perch','Bream','Tench often have a small red eye too.'],
 ['Which fish often feeds in a shoal on the lake bed?','Bream','A kingfisher','A frog','Bream often feed together near the bottom.'],
@@ -3295,48 +3301,143 @@ function showPower(){
  const label=swingTimed?(ready?'✓ In the green':'Watch for green'):Math.round(power*100)+'% · '+(ready?'Release now!':power<goal?'More power':'Less power')
  if($('swingRead').textContent!==label)$('swingRead').textContent=label
 }
-let dragLevel=1,loadNow=50,side=0,driftFrom=0,driftTime=0,netLane=0
+let dragLevel=1,loadNow=50,side=0,driftFrom=0,driftTime=0,netState=null
 function positionAt(t){
  return motionReduced()?side:driftFrom+(side-driftFrom)*smooth((t-driftTime)/450)
 }
 function steer(n){
  let t=performance.now();driftFrom=positionAt(t);driftTime=t;side=n
 }
-function netScene(px,tx,ty,t){
- let x=px+130,y=269,X=x+positionAt(t)*50
- line(px+50,310,x,y,7,'#153530')
- oval(x,y,46,32,'#ffdb76');oval(x,y,42,28,'#18494c')
- for(let i=-2;i<=2;i++){line(x-30,y+i*9,x+30,y+i*9,1,'#b3eacb');line(x+i*13,y-23,x+i*13,y+23,1,'#b3eacb')}
- line(tx,ty,X-28,y,2,'#ffffed')
- c.save();c.translate(X,y);c.scale(driftFrom<0?.65:-.65,.65);paintFish(caught,0,special);c.restore()
+// Lead the fish head-first while the hoop stays still. Misses only retry the approach.
+const netGlide=520,netWindow=1550
+function netPosition(t){
+ const n=netState
+ if(!n)return 0
+ const p=motionReduced()?1:smooth((t-n.moveAt)/netGlide)
+ return n.from+(n.to-n.from)*p
 }
-function netGame(){
- const focused=panel.contains(document.activeElement)
- netLane=side<0?-1:1;side=driftFrom=netLane
- screen('net','<section id=netCard><small>Landing net</small><h2>Guide the fish over the net</h2><p>Hold the net still. Guide the fish in head first.</p><div id=netMap aria-hidden="true"><div class=netCell><span></span><b>Left</b></div><div class="netCell netCentre"><span></span><b>Net</b></div><div class=netCell><span></span><b>Right</b></div></div><p id=netMsg></p><button id=scoop class="wide gold"></button></section>')
- const control=$('scoop'),cells=[...$('netMap').children]
- const icon=document.createElement('span')
- icon.innerHTML='<svg id="netFishIcon" viewBox="0 0 44 26" fill="none"><path d="M12 13c7-10 20-9 29 0-9 9-22 10-29 0Zm0 0L3 6v14l9-7Z" fill="#397c69" stroke="#153f35" stroke-width="2" stroke-linejoin="round"/><circle cx="33" cy="12" r="2" fill="#fff0bd"/></svg>'
- function drawGuide(){
-  cells.forEach((cell,i)=>cell.classList.toggle('hasFish',i===netLane+1))
-  cells[netLane+1].firstElementChild.append(icon)
-  if(netLane===0){
-   $('netMsg').textContent='The fish is over the net. Lift gently.'
-   control.textContent='Lift the net'
-  }else{
-   const direction=netLane<0?'right':'left'
-   $('netMsg').textContent='The fish is on the '+(netLane<0?'left':'right')+'. Guide it towards the net.'
-   control.textContent=netLane<0?'Guide right →':'← Guide left'
-   icon.style.transform=direction==='left'?'scaleX(-1)':''
+function drawNet(x,y,hx,hy,ready,lifted){
+ bend(hx,hy,hx+28,hy-6,x-30,y+9,11,'#193b3b')
+ bend(hx,hy-2,hx+28,hy-9,x-30,y+7,5,'#809686')
+ line(x-40,y+14,x-29,y+8,5,'#cd9f58')
+ oval(x+5,y+25,45,12,'#102d4364')
+ c.save();c.translate(x,y);c.rotate(-.19)
+ c.beginPath();c.moveTo(-46,0);c.bezierCurveTo(-41,14,-34,34,0,36);c.bezierCurveTo(33,35,42,15,46,0);c.closePath()
+ c.fillStyle=grad(0,37,'#39797888','#102c42bc');c.fill()
+ c.save();c.clip()
+ for(let k=-8;k<9;k++){
+  const a=k*12
+  bend(a,-3,a+3,14,a+24,39,1,'#acd3be80')
+  bend(a,-3,a-3,14,a-24,39,1,'#acd3be80')
+ }
+ c.restore()
+ oval(0,0,46,23,lifted?'#2b6a6e9c':'#2f8e8e60')
+ c.save();c.beginPath();c.ellipse(0,0,44,22,0,0,2*pi);c.clip()
+ for(let k=-6;k<7;k++){
+  const a=k*14
+  line(a-28,-27,a+29,27,1.15,'#bfe1d37d')
+  line(a+28,-27,a-29,27,1.15,'#bfe1d37d')
+ }
+ c.restore()
+ c.beginPath();c.ellipse(0,0,46,23,0,0,2*pi);c.strokeStyle='#193a43';c.lineWidth=6;c.stroke()
+ c.beginPath();c.ellipse(0,0,46,23,0,0,2*pi);c.strokeStyle=ready?'#cff9b4':'#f2d99a';c.lineWidth=3.2;c.stroke()
+ c.beginPath();c.ellipse(0,-1,44,22,0,pi*1.06,pi*1.78);c.strokeStyle='#fff6da';c.lineWidth=1.4;c.stroke()
+ c.restore()
+}
+function netScene(px,tx,ty,t,lifted=false){
+ const n=netState;if(!n)return
+ const h=$('surface').clientHeight
+ const openWater=root.classList.contains('panorama-play')&&h?(h-rail.offsetHeight-12)*380/h-28:245
+ const water=lifted&&n.water!==undefined?n.water:(n.water=Math.min(245,Math.max(168,openWater))),x=Math.max(105,Math.min(838,px+138)),still=motionReduced(),age=t-n.moveAt
+ const y=lifted?water-16:water,offset=lifted?0:netPosition(t)
+ const active=!lifted&&n.stage==='ready',fin=still||lifted?0:Math.sin(t/88)
+ if(!lifted){
+  for(let i=0;i<3;i++){
+   const u=still?.43:(t/1600+i/3)%1
+   c.beginPath();c.ellipse(x+5,y+3,46+u*47,19+u*14,-.13,0,2*pi)
+   c.strokeStyle='rgba(217,249,241,'+(.21*(1-u))+')';c.lineWidth=1.5;c.stroke()
   }
  }
- control.onclick=()=>{
-  if(phase!=='net')return
-  if(netLane!==0){netLane=0;steer(0);drawGuide();return}
-  bonus+=cleanReel?10:0;land()
+ drawNet(x,y,px+53,311,active,lifted)
+ const ownScale=(caught===5?.65:.55),faceDir=n.heading
+ const fx=x+offset*59+(lifted?0:-faceDir*7),fy=y+(lifted?-1:9-6*(1-Math.min(1,Math.abs(offset))))+fin*1.7
+ if(!lifted)line(tx,ty,fx+faceDir*28,fy,1.4,'#fffce2c5')
+ c.save();c.translate(fx,fy);c.rotate(lifted?-.12:faceDir*(.08+fin*.05));c.scale(faceDir*ownScale,ownScale);paintFish(caught,fin,special);c.restore()
+ if(!still&&age>0&&age<910){
+  const liftAge=lifted?t-n.liftedAt:age
+  if(liftAge>=0&&liftAge<740)spray(lifted?x:fx,water,liftAge/740,.63)
  }
- drawGuide()
- if(focused)control.focus({preventScroll:true})
+}
+function refreshNet(message){
+ const n=netState,ready=n.stage==='ready',lining=n.stage==='line'||ready
+ $('netCard').dataset.step=n.stage
+ const progress=$('netProgress'),count=ready?'Ready to lift':lining?'Lining up':'Guide '+(n.steps+1)+' of '+n.needed
+ if(progress.textContent!==count)progress.textContent=count
+ const directions=$('netControls'),lift=$('scoop')
+ const moveFocus=lining?directions.contains(document.activeElement):document.activeElement===lift
+ directions.hidden=lining;lift.hidden=!lining
+ const msg=$('netMsg')
+ const next=message||(ready?'Head inside the hoop. Lift gently now!':lining?'Wait for the fish’s head to reach the hoop.':(n.to<0?'The fish is left of the hoop. Guide right.':'The fish is right of the hoop. Guide left.'))
+ if(msg.textContent!==next)msg.textContent=next
+ if(moveFocus)(lining?lift:$('netLeft')).focus({preventScroll:true})
+}
+function updateNet(t){
+ const n=netState;if(!n||!$('netCard'))return
+ const icon=$('netFishIcon')
+ icon.style.left=(50+netPosition(t)*29)+'%'
+ icon.style.transform=n.heading<0?'scaleX(-1)':'none'
+ if(n.turning&&t>=n.moveAt+netGlide){n.turning=false;refreshNet()}
+ if(n.stage==='line'&&t>=n.openAt){n.stage='ready';refreshNet()}
+ if(n.stage==='ready'&&!n.untimed&&t>n.closeAt){
+  n.steps=n.needed-1;n.from=0;n.to=n.heading;n.moveAt=t;n.stage='guide'
+  refreshNet('It slipped past the hoop. Guide it back for another go.')
+ }
+}
+function netGame(){
+ const focused=panel.contains(document.activeElement),edge=side<0?-1:1,now=performance.now()
+ const lockedManual=Boolean(familyMatch)||motionReduced()
+ netState={from:edge,to:edge,heading:-edge,steps:0,needed:(caught===5||special===5||boss())?3:2,moveAt:now-netGlide,stage:'guide',untimed:lockedManual}
+ screen('net','<section id=netCard><div id=netHeader><small>Landing net</small><span id=netProgress></span></div><h2>Guide it in head first</h2><div id=netMap aria-hidden=true><div id=netHoop></div><svg id=netFishIcon viewBox="0 0 48 28" fill="none"><path d="M44 14C34 2 19 3 13 11L3 5 5 14 3 23 13 17C20 25 36 25 44 14Z" fill="#f6d78e" stroke="#193e40" stroke-width="2"/><path d="M31 7c-2 5-2 9 0 14M11 14h7" stroke="#bf8453" stroke-width="1.3"/><circle cx="36" cy="12" r="1.7" fill="#193e40"/></svg></div><p id=netMsg role=status></p><div id=netControls></div></section>')
+ const n=netState,card=$('netCard')
+ function guide(dir){
+  const t=performance.now()
+  if(n.stage!=='guide'||(!motionReduced()&&t<n.moveAt+netGlide))return
+  const edge=Math.sign(n.to)
+  n.from=netPosition(t);n.heading=dir;n.moveAt=t
+  if(dir===edge){
+   n.to=edge*1.12;refreshNet(edge<0?'That led it away. Try guiding right.':'That led it away. Try guiding left.');return
+  }
+  n.steps++
+  if(n.steps<n.needed){n.to=-edge;n.turning=!motionReduced();refreshNet(n.turning?'It turns and darts across the hoop…':undefined);return}
+  n.to=0;n.stage=n.untimed?'ready':'line'
+  n.openAt=t+netGlide;n.closeAt=n.openAt+netWindow
+  refreshNet()
+ }
+ const left=button('← Guide left',()=>guide(-1),'',$('netControls'));left.id='netLeft'
+ const right=button('Guide right →',()=>guide(1),'',$('netControls'));right.id='netRight'
+ const lift=button('Lift net',()=>{
+  const now=performance.now();updateNet(now)
+  if(n.stage==='line'){refreshNet('Not yet. Lift once the head is inside the hoop.');return}
+  if(n.stage!=='ready')return
+  n.liftedAt=n.moveAt=now
+  bonus+=cleanReel?10:0;land()
+ },'wide gold',card);lift.id='scoop'
+ if(!lockedManual){
+  const help=button('Turn off lift timing',()=>{
+   n.untimed=!n.untimed
+   if(n.untimed&&n.stage==='line')n.stage='ready'
+   if(!n.untimed&&n.stage==='ready')n.closeAt=performance.now()+netWindow
+   help.textContent=n.untimed?'Turn lift timing back on':'Turn off lift timing'
+   refreshNet()
+  },'quiet-choice',card);help.id='netAssist'
+ }
+ card.addEventListener('keydown',e=>{
+  if(n.stage==='guide'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+   e.preventDefault();guide(e.key==='ArrowLeft'?-1:1)
+  }
+ })
+ refreshNet()
+ if(focused)(edge<0?right:left).focus({preventScroll:true})
 }
 function fight(){
  runAt=performance.now();windAt=-5000;pulling=false;dragLevel=1;side=driftFrom=0
