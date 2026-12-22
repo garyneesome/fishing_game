@@ -693,6 +693,25 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
 #biteLab svg{display:block;width:100%;max-height:31dvh;background:#0a5056;border-radius:16px;margin:10px 0}
 #biteScore{display:block;font-weight:800;letter-spacing:1px;font-size:13px;margin-top:6px}
 #biteText{margin:10px 0;line-height:1.4;font-size:16px}
+
+#biteLab header{border-radius:14px;padding:8px 10px}
+#biteLab h2{font-size:clamp(19px,5vw,25px)}
+#biteLab svg{height:auto;max-height:none}
+#biteLab #biteHint{width:100%;margin-top:8px;background:#e6efe4;color:#103d35}
+#biteLab #biteHint:hover{background:#d5e7d2}
+#biteTrack{display:flex;gap:5px;margin:8px 0}
+#biteTrack span{flex:1;text-align:center;border-radius:8px;background:#e3ebe3;font-weight:800;font-size:14px}
+#biteTrack .right{background:#14634b;color:white}
+#biteTrack .miss{background:#ffe0bb;color:#743409}
+#biteTrack .now{background:#ffce54;color:#173f39}
+#biteKeys{flex-wrap:wrap}
+#biteKeys button{flex:1 1 106px;padding:8px}
+@media(max-width:380px){#biteLab{padding:10px}#biteLab button{font-size:15px}}
+@media(max-height:510px) and (min-width:600px){
+ #biteLab{width:min(96vw,790px);max-height:96dvh}
+ #biteLab svg{float:left;width:44%;margin:0 14px 6px 0}
+ #biteLab #biteHint{width:50%}
+}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
@@ -740,17 +759,18 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
 
 <dialog id=biteLab aria-labelledby=biteHeading>
 <header><h2 id=biteHeading>Beat the Bite</h2><button id=biteClose>Close</button></header>
-<span id=biteScore></span>
-<svg viewBox="0 0 360 170" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<span id=biteScore></span><div id=biteTrack aria-hidden=true></div>
+<svg viewBox="0 0 360 170" aria-hidden="true" width="360" height="170">
 <defs><linearGradient id=poolB x2="0" y2="1"><stop stop-color="#83e2cd"/><stop offset="1" stop-color="#064759"/></linearGradient></defs>
 <image href="lake.png" width="360" height="170" preserveAspectRatio="xMidYMid slice"/>
 <path fill="url(#poolB)" d="M0 78 Q90 73 180 78 T360 78V170H0Z"/>
 <g stroke="#ebfff5" fill="none" opacity=".75"><ellipse cx="180" cy="78" rx="48" ry="5"/><ellipse cx="180" cy="78" rx="32" ry="3"/><path d="M15 93h55m18-5h24m156 2h65"/></g>
+<g id=biteCurrent visibility="hidden" fill="#fffad2"><path d="M118 105h-34l9-6v4h25z"/><text x="124" y="109" font-size="12" font-weight="bold">Drift</text></g>
 <g id=biteBob><path stroke="#153237" stroke-width="3" d="M180 52v58"/><rect x="174" y="36" width="12" height="55" rx="6" fill="#ff5332" stroke="#122d36" stroke-width="2"/><path stroke="#fffbd8" stroke-width="10" d="M180 51v12"/><path stroke="#182d36" stroke-width="10" d="M180 66v19"/></g>
 <path fill="#156075" opacity=".47" d="M0 78H360V170H0Z"/>
 <g id=bitePerch transform="translate(32 121)"><path fill="#ffac40" d="M18 0L0-14V14ZM25-10L38-28L56-10M33 12L43 24L48 12"/><ellipse cx="43" rx="32" ry="18" fill="#d6df65"/><path stroke="#447547" stroke-width="6" d="M26-14l3 15m9-18 2 17m9-17 1 12"/><circle cx="61" cy="-5" r="9" fill="white"/><circle cx="65" cy="-6" r="5" fill="#092e39"/><path d="M59 6q6 7 14 0" fill="none" stroke="#092e39" stroke-width="2"/></g>
 </svg>
-<div id=biteText role=status></div><div id=biteKeys></div></dialog>
+<div id=biteText role=status></div><div id=biteKeys></div><button id=biteHint hidden>Describe the movement</button></dialog>
 <dialog id=boutique aria-labelledby=shopTitle><div class=row><h2 id=shopTitle>Tackle shop</h2><button id=shopClose>Done</button></div><p><b id=purse></b> · Preview any item free</p><div id=shelves></div><canvas id=model width=720 height=420 aria-label="Your angler wearing the selected kit"></canvas><div id=rack></div><button id=buy class="wide gold"></button><p id=shopNotice role=status></p><details><summary>How to earn coins</summary>5 for releasing a fish, 2 more for a clean retrieve and 3 for a correct quiz answer. Past catches count too. These items change your look only. No real money.</details></dialog><script>
 const $=id=>document.getElementById(id),panel=$('panel'),lake=$('lake');let c=lake.getContext('2d'),pi=Math.PI;
 const systemMotion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -2991,39 +3011,76 @@ setup();titleScreen()
  ['The float slides sideways against the drift.',true,'Who turned the current round?', 'A fish can carry the bait away across the current.'],
  ['The float rises and lies flat.',true,'Oops! I lifted the weight!', 'On a lift rig a fish can lift the weight and make the float lie flat.']
  ]
- let deck,n,hits,anim
+ let deck,n,hits,anim,expert,results
+ const hint=$('biteHint'),track=$('biteTrack'),current=$('biteCurrent')
  function stop(){anim?.cancel();anim=null}
  function action(label,fn){button(label,fn,'',keys)}
+ function progress(){
+  track.replaceChildren()
+  deck.forEach((_,i)=>{
+   const dot=document.createElement('span')
+   dot.textContent=i<n?(results[i]?'✓':'↻'):i+1
+   dot.className=i<n?(results[i]?'right':'miss'):i===n?'now':''
+   track.append(dot)
+  })
+ }
  function round(){
+  stop()
   const id=deck[n], [cue,lift,joke,why]=moves[id]
-  score.textContent='ROUND '+(n+1)+' / 5   ·   '+hits+' correct'
-  keys.replaceChildren();msg.textContent=cue+' What would you do?'
-  const end=['translateY(7px)','translateY(51px)','rotate(-12deg)','translateX(65px)','translateY(-8px) rotate(90deg)'][id]
+  const visual=expert&&!motionReduced()&&typeof bob.animate==='function'
+  score.textContent=(expert?'SOLO':'GUIDED')+' · '+(n+1)+' / '+deck.length+' · '+hits+' correct'
+  progress()
+  current.setAttribute('visibility',id===3?'visible':'hidden')
+  keys.replaceChildren()
+  msg.textContent=visual?'Watch the float. Wait or lift gently?':cue+' What would you do?'
+  hint.hidden=!visual
+  hint.onclick=()=>{msg.textContent=cue+' What would you do?';hint.hidden=true;keys.firstChild.focus()}
+  const end=['translateY(9px)','translateY(51px)','rotate(-14deg)','translateX(65px)','translateY(-8px) rotate(90deg)'][id]
   bob.style.transformOrigin='180px 78px'
   bob.style.transform=end
-  if(!motionReduced())anim=bob.animate([{transform:'none'},{transform:end,offset:.36},{transform:id===0?'none':id===2?'rotate(12deg)':end,offset:.65},{transform:'none'}],{duration:2600,iterations:Infinity,easing:'ease-in-out'})
+  if(!motionReduced()&&bob.animate){
+   const poses=id===0?['none','none',end,'none','none','none']:
+    id===2?['none',end,'none','rotate(14deg)','none',end]:
+    ['none','none',end,end,end,end]
+   anim=bob.animate(poses.map(transform=>({transform})),{duration:3100,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})
+  }
   function answer(choice){
-   stop();keys.replaceChildren()
+   if(results.length!==n||keys.childElementCount!==2)return
+   stop();keys.replaceChildren();hint.hidden=true
    const ok=choice===lift
+   results.push(ok);n++
    if(ok){hits++;ding(780)}
-   score.textContent=(ok?'★ WELL SPOTTED':'KEEP PRACTISING')+' · '+hits+' / '+(++n)
-   msg.textContent='“'+joke+'” '+(lift?'Lift gently. ':'Wait. ')+why
-   action(n===5?'See score':'Next ripple →',n===5?finish:round)
+   progress()
+   score.textContent=(ok?'★ WELL SPOTTED':'↻ TRY THIS TIP')+' · '+hits+' / '+n
+   msg.textContent='“'+joke+'” '+cue+' '+(lift?'Lift gently. ':'Wait. ')+why
+   action(n===deck.length?'See score':'Next ripple →',n===deck.length?finish:round)
    keys.firstChild.focus()
   }
   action('Wait',()=>answer(false));action('Lift gently',()=>answer(true));keys.firstChild.focus()
  }
  function finish(){
-  score.textContent=hits+' / 5  ·  '+(hits===5?'FLOAT MASTER':'PRACTICE COMPLETE')
-  msg.textContent=hits===5?'“You read me like a book! Best of three?”':'“Rematch?” Watch how your float normally moves before looking for a change.'
-  keys.replaceChildren();action('Finish',()=>lab.close());action('Play again',start);keys.lastChild.focus()
+  const missed=deck.filter((_,i)=>!results[i])
+  const perfect=!missed.length
+  score.textContent=hits+' / '+deck.length+' · '+(perfect?(deck.length<5?'NICE RECOVERY':expert?'FLOAT MASTER':'READY FOR SOLO'):'PRACTICE COMPLETE')
+  msg.textContent=perfect?(expert?'“You caught every trick! Who tipped you off?”':'“Now try without the clues!” In Solo you can ask for a description any time.'):'“Fancy another go?” Practise just the movements you missed.'
+  keys.replaceChildren()
+  action('Finish',()=>lab.close())
+  if(!perfect)action('Retry missed ('+missed.length+')',()=>start(expert,missed))
+  action(expert?'Solo again':'Try solo',()=>start(true))
+  keys.lastChild.focus()
  }
- function start(){
-  n=hits=0;deck=moves.map((_,i)=>i)
-  for(let i=4;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ function start(solo,list=moves.map((_,i)=>i)){
+  expert=solo;n=hits=0;results=[];deck=list.slice()
+  for(let i=deck.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
   round()
  }
- $('biteStart').onclick=()=>{lab.showModal();start()}
+ $('biteStart').onclick=()=>{
+  lab.showModal();keys.replaceChildren();track.replaceChildren();hint.hidden=true
+  bob.style.transform='none';current.setAttribute('visibility','hidden')
+  score.textContent='5 ROUNDS · NO TIMER'
+  msg.textContent='“Can you spot my tricks?” In Guided, read a clue with each movement. In Solo, watch first and ask for clues when you want.'
+  action('Guided',()=>start(false));action('Solo',()=>start(true));keys.firstChild.focus()
+ }
  $('biteClose').onclick=()=>lab.close()
  lab.addEventListener('close',stop)
 })()
