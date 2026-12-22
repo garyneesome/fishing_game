@@ -1273,6 +1273,10 @@ function waterStory(){
 function describeWater(){
  let f=fish[target],i=caught<0?target:caught,voice=personality(i)[0],line
  const story=legendFor(special)
+ if(baitStolenAt!==null&&special===3&&phase==='nibble'){
+  $('comment').textContent=chat?'Sir Nibbles • Thanks for the snack! Your hook’s empty.':'The roach swims off with the bait, leaving an empty hook.'
+  return
+ }
  if(story&&phase==='nibble'){
   $('comment').textContent=chat?story.name+' • '+(recordBook.legends[special-3]?story.back:story.voice):'A distinctive silhouette moves closer. Wait for the take.'
   return
@@ -1330,11 +1334,12 @@ function swim(i,x,y,size,dir,time,angle,near){
  }
  c.restore()
 }
-function hookBait(x,y,t){
+function hookBait(x,y,t,bare=false){
  c.save();c.translate(x,y)
  line(-12,-305,0,-5,2,'#f3ffeba6')
  let radius=10+hookSize*4
  bend(0,-10,0,radius*1.6,radius,9,3,'#163336');line(radius,9,radius,1,3,'#163336')
+ if(bare){c.restore();return}
  if(rig===2){
   c.save();c.translate(-72,4);c.rotate(-.13);line(0,-6,72,4,2,'#fff9ce99')
   rect(-23,-12,46,26,'#c99a54');for(let k=0;k<7;k++)rect(-23+k*7,-12,3,26,'#3c574c')
@@ -1449,6 +1454,14 @@ function underwater(t){
  for(let j=0;j<12;j++){
   let u=(j*21+time*39)%225,x=738+j%3*12+Math.sin(u/21)*8
   oval(x,244-u,4+j%5,4+j%5,'#b3ffed41');oval(x-2,242-u,2,2,'#d9fff9ac')
+ }
+ if(baitStolenAt!==null&&special===3&&phase==='nibble'){
+  const flee=still?.68:smooth((t-baitStolenAt)/880),x=409+flee*375,y=depth-flee*32
+  hookBait(532,depth-flee*29,time,true)
+  swim(4,x,y,1.35,1,time,.06,true)
+  oval(x+71,y+4,5,8,'#fff0bf',.48)
+  for(let j=0;j<4;j++)oval(x-60-j*14,y-9-j*5,3,3,'#d6fff292')
+  c.restore();c=old;return
  }
  if(story!=='spot'&&story!=='depth')feedingScene(p,time)
  if(story==='depth')depthGuide(rigDepth(),feedingBand(target))
@@ -2137,7 +2150,7 @@ function addPersonalBox(refresh){
  return ()=>{if(details.open)render()}
 }
 
-function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=null;stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
+function setup(){baitStolenAt=null;castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=null;stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
  if(adventure)target=trail[level][0]
  else if(legendHuntActive())target=legends[legendHunt].fish
  else if(dailyRun)target=dailyRun.goal.fish
@@ -2211,20 +2224,24 @@ function castSignal(state,title,line){
  $('castTitle').textContent=title
  $('cue').textContent=line
 }
-let special=0,legendHunt=-1,legendTip=''
+let special=0,legendHunt=-1,legendTip='',baitStolenAt=null
 const legends=[
- {name:'Sir Nibbles',fish:4,rule:'Use only your hook bait. Land it on the shoal with a smooth release.',voice:'No freebies? I’ll have to inspect that maggot myself!',back:'Back again? I’m watching that float.',tone:'#9bacd5',ink:'#5e587e',fact:'A roach’s silver sides and reddish eyes help distinguish it from other fish.'},
+ {name:'Sir Nibbles',fish:4,rule:'Use only hook bait and land a smooth bullseye. Wait for the float to go fully under or he’ll steal your maggot.',voice:'No freebies? I’ll have to inspect that maggot myself!',back:'Back again? I’m watching that float.',tone:'#9bacd5',ink:'#5e587e',fact:'A roach’s silver sides and reddish eyes help distinguish it from other fish.'},
  {name:'The Phantom',fish:1,rule:'Send a small helping of groundbait down to the bed, then land a smooth cast.',voice:'Bubbles first, then me. Look down low!',back:'You spotted my bubbles last time. Can you do it again?',tone:'#82c7cb',ink:'#305467',fact:'Bream have deep, flattened sides and often feed near the lake bed.'},
- {name:'Big Bertha',fish:5,rule:'Land a smooth bullseye at the willow, then reel without pulling against her runs.',voice:'Let me run when I pull. I’m in no hurry!',back:'I remember your gentle hands. Ready for another long run?',tone:'#a57a56',ink:'#65463b',fact:'Mirror carp have patches of large scales rather than even rows. Big Bertha is a fictional fish.',clean:true}
+ {name:'Big Bertha',fish:5,rule:'Land a smooth bullseye at the willow, then reel without pulling against her runs.',voice:'Let me run when I pull. I’m in no hurry!',back:'I remember your gentle hands. Ready for another long run?',tone:'#a57a56',ink:'#65463b',fact:'Mirror carp have patches of large scales rather than even rows. Big Bertha is a fictional fish.',clean:true},
+ {name:'Percy the Pirate',fish:2,rule:'Fish a worm near the willow. Set the bait to Midwater yourself and land a smooth cast.',voice:'My patch, my rules! That little twitch doesn’t mean I’ve taken it.',back:'Back on my patch? I’ve got another fake bite for you!',tone:'#7b9661',ink:'#31462e',fact:'The dark bars and spiny back fin help identify perch. Ask an adult to help handle one.'},
+ {name:'Golden Gilbert',fish:0,rule:'Try sweetcorn by the lilies with a small helping of groundbait. Land a smooth cast and return him gently.',voice:'A golden snack for a golden fish. How thoughtful!',back:'Back by my lilies? You remembered the little helping.',tone:'#ffc431',ink:'#99601e',fact:'Golden Gilbert is a game character based on a golden tench. Look for his golden body and rounded fins.'}
 ]
 function legendFor(kind){return kind>=3?legends[kind-3]:null}
 function specialName(kind){return legendFor(kind)?.name||secrets[kind-1]?.[0]||''}
 function legendHuntActive(){return !adventure&&!derby&&legendHunt>=0}
-function legendMatches(result,feed,extra,index){
+function legendMatches(result,feed,extra,index,custom=false,depth=-1){
  if(!result?.green)return false
  if(index===0)return result.centre>0&&!feed
  if(index===1)return feed===2&&!extra
- return index===2&&result.centre>0
+ if(index===2)return result.centre>0
+ if(index===3)return custom&&depth===1
+ return index===4&&feed===2&&!extra
 }
 function renderLegends(d){
  const shelf=$('legendShelf');shelf.replaceChildren()
@@ -2254,7 +2271,7 @@ function discovery(){
  if(dailyRun||adventure||derby||caught!==target||fish[target][1]!==spot||fish[target][2]!==rig||fish[target][3]!==food)return 0
  if(legendHuntActive()){
   const story=legends[legendHunt]
-  return caught===story.fish&&legendMatches(castResult,loosePlan,largePortion,legendHunt)?legendHunt+3:0
+  return caught===story.fish&&legendMatches(castResult,loosePlan,largePortion,legendHunt,manual,rigDepth())?legendHunt+3:0
  }
  if(caught===0&&loosePlan===2&&!largePortion)return 1
  if(caught===5&&precision>0&&accuracy===precision+10)return 2
@@ -2264,7 +2281,10 @@ function stampSecrets(d){
  if(!special||adventure||derby)return
  const story=legendFor(special)
  if(story){
-  if(legendHuntActive()&&special===legendHunt+3&&caught===story.fish&&(!story.clean||cleanReel))d.legends[legendHunt]++
+  if(legendHuntActive()&&special===legendHunt+3&&caught===story.fish&&(!story.clean||cleanReel)){
+   d.legends[legendHunt]++
+   if(special===7)d.secrets[0]++
+  }
   return
  }
  d.secrets[special-1]++
@@ -2282,7 +2302,18 @@ function secretShelf(d){
  })
 }
 
+function nibblesSteals(button){
+ if(special!==3||baitStolenAt!==null||!['wait','nibble'].includes(phase))return
+ clearTimeout(timer);closeGameMenu(false)
+ baitStolenAt=performance.now();phase='nibble';$('game').dataset.phase='nibble'
+ castSignal('nibble','Bait stolen!', 'Sir Nibbles took the maggot. The hook is empty.')
+ button.disabled=true;button.textContent='Bait is gone';showWater();draw(performance.now())
+ timer=setTimeout(()=>{
+  if(phase==='nibble')lost('Sir Nibbles stole the maggot when the float bobbed. Next time, wait until it goes fully under.')
+ },1100)
+}
 function start(){
+ baitStolenAt=null
  const match=f=>Number(f[1]===spot)+Number(f[2]===rig)+Number(f[3]===food)
  let f=fish[target],n=match(f);caught=target;bonus=n*10
  if(adventure){tries++;if(n<3)caught=-1}else if(n<3){let alt=fish.findIndex(g=>match(g)===3);if(alt<0&&n<2)alt=fish.findIndex(g=>match(g)===2);if(alt>=0)caught=alt;else if(n<2||Math.random()<.43)caught=-1}
@@ -2297,18 +2328,20 @@ function start(){
  special=discovery()
  const profile=activeConditions()
  const story=legendFor(special)
- legendTip=legendHuntActive()&&!story&&caught===target?legends[legendHunt].rule:
+ legendTip=legendHuntActive()&&!story&&caught===target?legends[legendHunt].rule:''
  bonus+=kitPoints
  castAt=performance.now()
  waitMs=(camera&&relaxed?3000:1100)+(profile?.start??0)
  nibbleMs=(camera&&relaxed?2600:1250+Math.random()*1300)+(profile?.nibble??0)
  const effect=feedEffect(loosePlan,largePortion,target)
  feedReward=caught===target?effect.reward:0;bonus+=feedReward
+ if(special===6)nibbleMs+=550
+ if(special===3&&relaxed)nibbleMs=Math.max(nibbleMs,3000)
  nibbleMs+=effect.delay+(camera&&relaxed&&caught===5?(boss()?1300:650):0)
  const focusCast=panel.contains(document.activeElement)
  casts++;awardAcademy(1|(castResult?.green&&castResult.centre?4:0));rivals();screen('wait','<div id=castSignal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id=castIcon></path></svg><div><b id=castTitle></b><p id=cue></p></div></div>')
  castSignal('wait','Line in the water',rig===2?'Watch the rod tip for a steady pull.':'Watch the float. Wait for it to go under.')
- let b=button('Wait for a bite…',()=>{if(phase==='bite')fight();else if(!relaxed)lost('A little early! Wait for the gold Lift button.')},'wide dark')
+ let b=button('Wait for a bite…',()=>{if(phase==='bite')fight();else if(special===3)nibblesSteals(b);else if(!relaxed)lost('A little early! Wait for the gold Lift button.')},'wide dark')
  b.id='liftRod';b.disabled=relaxed
  if(!relaxed)b.focus({preventScroll:true})
  else if(focusCast)panel.focus({preventScroll:true})
@@ -2322,7 +2355,11 @@ function start(){
  timer=setTimeout(()=>{
   closeGameMenu(false);phase='nibble';$('game').dataset.phase='nibble'
   if(!dive.hidden)describeWater()
-  if(caught<0)castSignal('nibble','Keep watching',depthMiss|| (waterStory()==='spot'?'No sign of your target here.':'The fish turns away. Leave the rod still.'))
+  if(special===3){
+   castSignal('nibble','Just a nibble','The float bobbed. Leave the rod still until it goes completely under.')
+   b.disabled=false;b.textContent='Lift now';b.setAttribute('aria-describedby','cue')
+  }else if(special===6)castSignal('nibble','Percy is teasing','That twitch is only a test. Wait for the float to go under.')
+  else if(caught<0)castSignal('nibble','Keep watching',depthMiss|| (waterStory()==='spot'?'No sign of your target here.':'The fish turns away. Leave the rod still.'))
   else castSignal('nibble','Not yet',rig===2?'The tip twitched. Wait for a steady pull.':'The float bobbed. Wait for it to go under.')
   timer=setTimeout(()=>{
    if(depthMiss)return lost(depthMiss,'depth')
@@ -2476,7 +2513,7 @@ $('boutique').addEventListener('close',()=>{
 })
 
 function blankPass(){
- return {owned:0,avatar:null,academy:0,explore:0,wildNotes:0,daily:[],kits:[null,null,null],look:Array(6).fill(0),legends:Array(3).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
+ return {owned:0,avatar:null,academy:0,explore:0,wildNotes:0,daily:[],kits:[null,null,null],look:Array(6).fill(0),legends:Array(5).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
 }
 function loadPass(){
  const data=blankPass()
@@ -2488,6 +2525,10 @@ function loadPass(){
    if(key==='avatar'){data.avatar=validAvatar(x);continue}
    if(key==='daily'){
     if(Array.isArray(x))data.daily=[...new Set(x.filter(v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)))].sort().slice(-366)
+    continue
+   }
+   if(key==='legends'){
+    if(Array.isArray(x)&&(x.length===3||x.length===5)&&x.every(valid))data.legends=data.legends.map((_,i)=>x[i]??0)
     continue
    }
    if(key==='kits'){
@@ -2761,7 +2802,7 @@ if(i===2)for(let k=-2;k<3;k++)poly('#183128e0',k*10-4,-15,k*10+3,-16,k*10+1,10,k
 if(kind===2||kind===5)for(let [x,y] of [[-26,-7],[-14,-11],[-1,-12],[12,-11],[23,-8],[-17,5],[9,8]]){
  oval(x,y,6,5,'#7b5936');oval(x,y-1,5,4,'#ffe0a0');oval(x-1,y-2,3,1,'#fffbe7')
 }
-if(kind===1)for(let x of [-24,-8,8,24]){line(x,-10,x,-2,1.5,'#fff6ac');line(x-4,-6,x+4,-6,1.5,'#fff6ac')}
+if(kind===1||kind===7)for(let x of [-24,-8,8,24]){line(x,-10,x,-2,1.5,'#fff6ac');line(x-4,-6,x+4,-6,1.5,'#fff6ac')}
 if(story&&kind!==5){
  for(let k=0;k<7;k++){
   const x=-30+k*9
@@ -3446,7 +3487,7 @@ function question(){
 }
 function next(){if(dailyRun){setup();return}if(derby&&(casts>=6||!remaining))return podium();if(adventure)return adventureNext();if(casts<6){if(phase==='answer'&&!legendHuntActive()){let n=bag.indexOf(0);target=n<0?(target+1)%6:n;rig=food=-1}setup();return}
  let total=bag.reduce((a,b)=>a+b,0),species=bag.filter(Boolean).length;recordBook.free=Math.max(recordBook.free,points);savePass();screen('end','<small>St James’ Lake · '+points+' points</small><h2>'+(species===6?'Gold · Lake Explorer':species>=4?'Silver · Fish Finder':species?'Bronze · Junior Angler':'Keep practising!')+'</h2><p>'+total+' released · '+species+' species · '+rounds+' correct quiz answers</p><details><summary>Review Rod’s six fishing plans</summary>'+fish.map((f,i)=>'<p><b>'+f[0]+'</b> · '+spots[f[1]]+', '+rigs[f[2]].toLowerCase()+', '+bait[f[3]].toLowerCase()+'</p>').join('')+'</details>');button('Fish again',reset,'wide gold');button('My passport',showPass,'wide')}
-function reset(draw=true){dailyRun=null;practicePreset=0;special=0;legendHunt=-1;legendTip='';clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
+function reset(draw=true){baitStolenAt=null;dailyRun=null;practicePreset=0;special=0;legendHunt=-1;legendTip='';clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
 $('reset').onclick=()=>{if(adventure){startOrResume(true);return}if(!casts||phase==='end'||confirm('Start again and clear this trip’s points?'))reset()}
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';ding(540)};
 $('help').onclick=()=>{let g=$('guide');g.open=!g.open;if(g.open){g.querySelector('summary').focus({preventScroll:true});g.scrollIntoView({block:'nearest'})}}
