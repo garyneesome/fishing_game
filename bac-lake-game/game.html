@@ -814,6 +814,11 @@ html.panorama-play #game[data-phase=swing] #swingTrim{grid-column:1/-1}
 #exploreLaunch:hover{background:#ffe091}
 @media(max-width:390px){#exploreStops button{padding:6px 4px;font-size:12px}#exploreContent{padding:9px 8px}}
 @media(max-height:460px) and (orientation:landscape){#exploreMap{height:79px}}
+#exploreTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 7px}
+#exploreTabs button{padding:5px 10px;font-size:13px;min-height:44px;border-radius:9px;background:#e8f1e5;color:#153f36}
+#exploreTabs button[aria-pressed=true]{background:#1e5749;color:#fff9e3;border-color:#174a3f}
+#wildPortrait{width:min(94%,260px);height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #143437b8)}
+#exploreLab[data-view=wildlife] #exploreResult{border-color:#b5ccae;background:#f0f5e7}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
@@ -862,12 +867,13 @@ html.panorama-play #game[data-phase=swing] #swingTrim{grid-column:1/-1}
 <dialog id=exploreLab aria-labelledby=exploreHeading>
 <div id=exploreHead><h2 id=exploreHeading>Explore St James’ Lake</h2><button type=button id=exploreClose>Close</button></div>
 <div id=exploreContent>
+<div id=exploreTabs role=group aria-label="What to look for"><button id=lookForFish type=button aria-pressed=true>Fish signs</button><button id=lookForWildlife type=button aria-pressed=false>Wildlife watch</button></div>
 <p id=exploreCount role=status></p><div id=exploreMap aria-hidden=true></div>
 <div id=exploreStops role=group aria-label="Lake habitats"></div>
 <section id=exploreStop aria-labelledby=exploreStopTitle>
 <h3 id=exploreStopTitle></h3><p id=exploreHabitat></p>
 <div id=exploreView aria-hidden=true></div>
-<p>What can you see in the water?</p>
+<p id=exploreQuestion>What can you see in the water?</p>
 <div id=exploreChoices role=group aria-label="Signs to look at"></div>
 <div id=exploreResult aria-live=polite></div>
 </section>
@@ -2225,7 +2231,7 @@ $('boutique').addEventListener('close',()=>{
 })
 
 function blankPass(){
- return {owned:0,academy:0,explore:0,look:Array(6).fill(0),legends:Array(3).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
+ return {owned:0,academy:0,explore:0,wildNotes:0,look:Array(6).fill(0),legends:Array(3).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
 }
 function loadPass(){
  const data=blankPass()
@@ -2237,7 +2243,7 @@ function loadPass(){
    if(Array.isArray(data[key])?Array.isArray(x)&&x.length===data[key].length&&x.every(valid):valid(x))data[key]=x
   }
  }catch{}
- data.academy&=127;data.explore&=63
+ data.academy&=127;data.explore&=63;data.wildNotes&=63
  for(let k=0;k<5;k++){let i=data.look[k]-1;if(stock[i]?.[1]!==k||!(data.owned&(1<<i)))data.look[k]=0}
  return data
 }
@@ -2424,7 +2430,7 @@ function showPass(){
  if($('openPass').disabled)return
  closeGameMenu(false)
  let d=recordBook,unlocked=d.counts.filter(Boolean).length,awards=earned()
- $('exploreBook').textContent='Lake field notes: '+exploreCount(d.explore)+' / 6 observations. Find Explore the Lake on the start screen.'
+ $('exploreBook').textContent='Lake field notes: '+exploreCount(d.explore)+' / 6 fish signs · '+exploreCount(d.wildNotes)+' / 6 wildlife sightings. Find Explore the Lake on the start screen.'
  resetSpot();passportTrail();$('game').hidden=true;$('passport').hidden=false;syncFullscreen()
  $('startSpot').hidden=unlocked<2
  $('spotIntroText').textContent=unlocked<2?'Collect two different fish cards to unlock a three-round challenge.':'Match three clues to fish you’ve caught. No timer and no effect on your Adventure.'
@@ -2556,6 +2562,56 @@ function drawBirds(x,y,dir,swans,t,moving){
  }
  c.restore()
 }
+function frogPicture(x,y,h=0){
+ c.save();c.translate(x,y)
+ oval(0,4,21,4,'#1c46398c')
+ c.translate(0,-h)
+ bend(-7,-1,-20,-11,-24,3,5.4,'#3d6638');bend(9,-1,18,-9,25,2,5.4,'#3d6638')
+ oval(0,-5,15,7,'#325c39');oval(0,-8,14,7,'#85a44b')
+ for(let side of [-1,1]){
+  oval(side*8,-13,5,5,'#80a04a');oval(side*8,-14,3,3,'#f0d991');oval(side*8,-14,1.4,2.1,'#202c29')
+ }
+ bend(-6,-8,0,-5,6,-8,1.2,'#2a4934')
+ c.restore()
+}
+function heronPicture(x,y,lean=0){
+ c.save();c.translate(x,y)
+ oval(0,2,30,4,'#163f3a64')
+ for(let n of [-1,1]){
+  const X=n*6;line(X,-24,X+4,-9,2.1,'#a39162');line(X+4,-9,X-1,2,1.8,'#3e4739')
+  line(X-1,2,X-9,2,1.5,'#3e4739')
+ }
+ oval(0,-30,23,11,'#798b96',-.18);oval(5,-31,16,7,'#516c79',-.27)
+ poly('#435963',15,-29,32,-21,21,-33)
+ bend(-9,-34,-31,-49,-21-lean,-61+lean,7.8,'#c4cdd0')
+ bend(-12,-35,-32,-49,-22-lean,-62+lean,3.2,'#71838d')
+ oval(-24-lean,-62+lean,8,4.6,'#d6d8cf')
+ line(-24-lean,-66+lean,-13-lean,-65+lean,2.8,'#31444c')
+ poly('#c9a352',-30-lean,-65+lean,-53-lean,-61+lean,-30-lean,-59+lean)
+ oval(-27-lean,-63+lean,1.5,1.3,'#242e28')
+ c.restore()
+}
+function kingfisherPicture(x,y,t){
+ c.save();c.translate(x,y);poly('#0e5573',-43,-8,-9,6,0,0);oval(0,0,24,11,'#f69735');oval(16,-8,12,11,'#055f90')
+ poly('#172c35',24,-10,52,-6,23,-5);oval(20,-10,2,2,'#fffbca')
+ oval(-5,-5,27,9,'#079ece',Math.sin(t*16)*.96);c.restore()
+}
+function dragonflyPicture(x,y,t){
+ for(let s of [-1,1])for(let q of [-1,1])oval(x+10*s,y+5*q,14,3,'#eafffee6',s*q*(.4+Math.sin(t*31)*.24))
+ oval(x,y,3,14,'#063933');oval(x,y-10,5,5,'#00c9c1')
+}
+function wildlifePortrait(which){
+ const art=document.createElement('canvas');art.width=260;art.height=104;art.id='wildPortrait'
+ const original=c;c=art.getContext('2d')
+ try{
+  if(which==='frog'){c.scale(1.5,1.5);frogPicture(85,57)}
+  else if(which==='heron')heronPicture(144,93)
+  else if(which==='kingfisher'){c.scale(1.45,1.45);kingfisherPicture(85,38,.12)}
+  else if(which==='dragonfly'){c.scale(2.1,2.1);dragonflyPicture(62,24,.3)}
+  else drawBirds(161,70,1,which==='swan',0,false)
+ }finally{c=original}
+ return art
+}
 function targetRings(x,y){
  for(let r of [36,23,9]){c.beginPath();c.ellipse(x,y,r,r*.43,0,0,2*pi);c.strokeStyle=r===23?'#103f34':'#fff491';c.lineWidth=4;c.stroke()}
 }
@@ -2578,14 +2634,12 @@ function wildlife(ms){
   drawBirds(90+(t*24)%770,179,1,false,t,!still)
   drawBirds(820-(t*16)%660,152,-1,true,t,!still)
  }
+ const hop=still?0:Math.max(0,Math.sin(pi*Math.min(1,(t%9)/.65)))
+ frogPicture(43+hop*14,307,hop*17)
+ heronPicture(918,233,still?0:4*(.5+.5*Math.sin(t*1.2)))
  if(!['setup','end'].includes(phase)&&!opening)return
- let a=(t*109)%1220-110,b=94+28*Math.sin(t*1.7)
- c.save();c.translate(a,b);poly('#0e5573',-43,-8,-9,6,0,0);oval(0,0,24,11,'#f69735');oval(16,-8,12,11,'#055f90')
- poly('#172c35',24,-10,52,-6,23,-5);oval(20,-10,2,2,'#fffbca')
- oval(-5,-5,27,9,'#079ece',Math.sin(t*16)*.96);c.restore()
- let d=430+Math.sin(t*1.4)*101,h=117+Math.cos(t*3)*22
- for(let s of [-1,1])for(let q of [-1,1])oval(d+10*s,h+5*q,14,3,'#eafffee6',s*q*(.4+Math.sin(t*31)*.24))
- oval(d,h,3,14,'#063933');oval(d,h-10,5,5,'#00c9c1')
+ kingfisherPicture(still?710:(t*109)%1220-110,94+28*Math.sin(t*1.7),t)
+ dragonflyPicture(430+Math.sin(t*1.4)*101,117+Math.cos(t*3)*22,t)
  let p=(t%8)/1.2
  if(p<1&&!still){oval(355,221-Math.sin(pi*p)*13,22,9,'#355947');spray(355,221,p)}
  if(sound&&audio&&ms-lastSong>7400&&!document.hidden){
@@ -3605,7 +3659,21 @@ setup();titleScreen()
   dart:'<path d="m74 40-44-14m57 8-9-25m16 26 35-23m-19 33 43 3" stroke-dasharray="9 5"/>',
   roll:'<path d="M46 43q26-31 55-17l21 14" stroke="#f5cc84" stroke-width="5"/><ellipse cx="86" cy="44" rx="56" ry="10"/><ellipse cx="86" cy="44" rx="73" ry="15"/>'
  }
- let where=0,selected=-1
+ const animals=[
+  [{art:'frog',name:'Frog',mark:'A jumper by the pads',note:'Watch for a short hop near the cover. Leave frogs where they are and watch quietly from the bank.'},
+   {art:'dragonfly',name:'Dragonfly',mark:'Four wings over the water',note:'Look for the long body and two pairs of wings. Notice how it hovers, then darts away.'}],
+  [{art:'duck',name:'Ducks and ducklings',mark:'Little swimmers in a line',note:'The ducklings follow the adult. Leave room for the whole family and keep bait and line out of their path.'},
+   {art:'kingfisher',name:'Kingfisher',mark:'A streak of blue and orange',note:'A quick flash of blue low over the water is easy to miss. Keep still and watch for it to pass again.'}],
+  [{art:'heron',name:'Heron',mark:'A grey bird standing still',note:'Look for long legs, a long neck and a pointed beak. It stands quietly by the water, watching for fish.'},
+   {art:'swan',name:'Swans and cygnets',mark:'A white bird with grey young',note:'Baby swans are called cygnets. Watch from a distance and let the family pass before casting.'}]
+ ]
+ let where=0,selected=-1,watchWildlife=false
+ const field=()=>watchWildlife?'wildNotes':'explore'
+ function exploreMode(wild){
+  watchWildlife=wild;selected=-1;draw();lab.scrollTop=0
+ }
+ $('lookForFish').onclick=()=>exploreMode(false)
+ $('lookForWildlife').onclick=()=>exploreMode(true)
  function frame(){
   if(!lab.open)return
   const frame=hostFrame?.getBoundingClientRect(),top=visual?.offsetTop||0
@@ -3613,26 +3681,33 @@ setup();titleScreen()
   lab.style.setProperty('--explore-top',((y+end)/2)+'px')
   lab.style.setProperty('--explore-height',Math.max(120,end-y-16)+'px')
  }
- function state(){return persistent?loadPass().explore:recordBook.explore}
+ function state(){return (persistent?loadPass():recordBook)[field()]}
  function remember(bit){
   const d=persistent?loadPass():recordBook
-  if(d.explore&bit)return
-  d.explore|=bit;recordBook=d;savePass()
+  const key=field()
+  if(d[key]&bit)return
+  d[key]|=bit;recordBook=d;savePass()
  }
  function draw(){
   const habitat=habitats[where],done=state(),result=$('exploreResult'),visualWater=$('exploreView')
   lab.toggleAttribute('data-winter',christmas);lab.toggleAttribute('data-still',motionReduced())
-  $('exploreCount').textContent=exploreCount(done)+' / 6 signs in your field notes · no timer'
+  const entries=watchWildlife?animals[where]:habitat.fish
+  lab.dataset.view=watchWildlife?'wildlife':'fish'
+  $('lookForFish').setAttribute('aria-pressed',!watchWildlife)
+  $('lookForWildlife').setAttribute('aria-pressed',watchWildlife)
+  $('exploreCount').textContent=exploreCount(done)+' / 6 '+(watchWildlife?'wildlife sightings':'fish signs')+' · no timer'
+  $('exploreQuestion').textContent=watchWildlife?'Which animal did you spot? Pick a clue to find out.':'What can you see in the water?'
   $('exploreStopTitle').textContent=habitat.name;$('exploreHabitat').textContent=habitat.desc
   visualWater.style.setProperty('--landscape',habitat.place)
   visualWater.replaceChildren()
-  if(selected>=0){
+  if(selected>=0&&watchWildlife)visualWater.append(wildlifePortrait(entries[selected].art))
+  else if(selected>=0){
    visualWater.innerHTML='<svg id="exploreWaterArt" viewBox="0 0 180 65" fill="none" stroke="#e2ffef" stroke-width="2.3" stroke-linecap="round"><g>'+art[habitat.fish[selected].art]+'</g></svg>'
   }
   Array.from($('exploreStops').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===where))
   Array.from($('exploreMap').children).forEach((b,i)=>b.classList.toggle('active',i===where))
   const choices=$('exploreChoices');choices.replaceChildren();result.replaceChildren()
-  habitat.fish.forEach((sign,i)=>{
+  entries.forEach((sign,i)=>{
    const seen=Boolean(done&(1<<(where*2+i)))
    const key=button(sign.mark,()=>{
     selected=i;remember(1<<(where*2+i));draw()
@@ -3643,8 +3718,9 @@ setup();titleScreen()
    const status=document.createElement('small');status.textContent=seen?'✓ In your field notes':'Look closer';key.append(status)
   })
   if(selected<0)return
-  const sign=habitat.fish[selected],name=fish[sign.id][0],title=document.createElement('b'),text=document.createElement('p')
+  const sign=entries[selected],name=watchWildlife?sign.name:fish[sign.id][0],title=document.createElement('b'),text=document.createElement('p')
   title.textContent=name;text.textContent=sign.note;result.append(title,text)
+  if(watchWildlife)return
   const go=button('Fish for '+name.toLowerCase()+' here →',()=>{
    if(!opening)return
    lab.close();beginTrip(false,null,false,sign.id,-1,true)
