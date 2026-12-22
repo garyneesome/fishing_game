@@ -761,18 +761,39 @@ html.panorama-play #game[data-phase=swing] #swingTrim{grid-column:1/-1}
 #legendShelf details{border:1px solid #bbccbf;background:#f3f6eb;border-radius:10px;padding:7px 9px}
 #legendShelf summary{padding:4px 0;min-height:32px;font-weight:800}
 #legendShelf p{font-size:13px;margin:4px 0}
+#academyLab{position:fixed;inset:var(--academy-top,50%) auto auto 50%;transform:translate(-50%,-50%);width:min(570px,calc(100% - 16px));max-width:none;max-height:var(--academy-height,calc(100dvh - 16px));margin:0;padding:0;border:1px solid #adc6b7;border-radius:17px;background:#fffdf4;color:#123f35;box-shadow:0 10px 30px #08272255;overflow:auto;overscroll-behavior:contain}
+#academyLab::backdrop{background:#08272288}
+#academyHead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#133f37;color:#fff8e0;padding:7px 12px}
+#academyHead h2{margin:0;font:700 clamp(18px,4.4vw,24px) Georgia,serif}
+#academyHead button{min-height:44px}
+#academyContent{padding:10px 14px}
+#academyProgress{width:100%;height:9px;accent-color:#31775f}
+#academyFocus{padding:10px 12px;margin:8px 0;background:#eef4e9;border:1px solid #c9dac9;border-radius:12px}
+#academyFocus h3{margin:1px 0 4px;font:700 22px Georgia,serif;text-wrap:balance}
+#academyFocus p{margin:4px 0 6px;text-wrap:pretty}
+#academyFocus button,#academyPrint,#academyBook{min-height:44px}
+#academyFocus .gold,#academyPrint{background:#ffd46b;color:#284230;border-color:#d6ab59}
+#academyFocus .gold:hover,#academyPrint:hover{background:#ffdf86}
+#academyCare{display:grid;gap:5px}
+#academyCare button{text-align:left}
+#academyList{margin:5px 0 2px;padding:0;list-style:none}
+#academyList li{display:grid;grid-template-columns:27px 1fr auto;align-items:start;gap:6px;border-top:1px solid #dce6d9;padding:6px 0}
+#academyList li small{grid-column:2/-1;color:#36594b}
+#academyList li>span:first-child{font-size:12px;font-weight:750}
+#academyList li>span:last-of-type{font-size:11px;color:#36594b}
+@media print{body.awarding #academyLab,body.awarding #detect,body.awarding #biteLab{display:none!important}}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
 <div class=offerActions><button id=offerAccept class=gold type=button>Go fullscreen</button><button id=offerDecline type=button>Stay on this page</button></div>
 </dialog><button id=menuToggle hidden aria-haspopup=dialog aria-expanded=false aria-controls=gameMenu>Menu ▾</button><dialog id=gameMenu aria-labelledby=menuTitle><div class=menuHead><strong id=menuTitle>First Cast menu</strong><button id=closeGameMenu>Close</button></div><div class=menuActions id=menuActions><button id=focusExit>Exit full screen</button><button id=menuExpand>Full screen</button></div><div id=menuContents></div></dialog><div id=game><div id=gameChrome><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section></div><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span><button id=full hidden>Full screen</button></div>
 <div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
-<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=detectStart class=wide>Lake Detectives<span class=modeDesc>Follow three clues, pack your kit and try it on the lake.</span></button><details id=legendMenu><summary>Lake Legends · optional challenges</summary><div id=legendChoices></div></details><button id=biteStart class=wide>Beat the Bite<span class=modeDesc>Can you outsmart a cheeky perch? Watch the float for five rounds.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=shopStart>Tackle shop</button><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
+<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=detectStart class=wide>Lake Detectives<span class=modeDesc>Follow three clues, pack your kit and try it on the lake.</span></button><button id=academyStart class=wide>Junior Fishing Academy<span class=modeDesc>Ten skills to learn, one suggested lesson at a time.</span></button><details id=legendMenu><summary>Lake Legends · optional challenges</summary><div id=legendChoices></div></details><button id=biteStart class=wide>Beat the Bite<span class=modeDesc>Can you outsmart a cheeky perch? Watch the float for five rounds.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=shopStart>Tackle shop</button><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
 <div id=gameExtras><footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
 <details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div></div><section id=passport hidden>
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
 <div class=panel id=passportBook>
-<button id=shopBook class="wide gold">Visit the tackle shop</button><div id=totals></div>
+<button id=academyBook class="wide">View Academy progress</button><button id=shopBook class="wide gold">Visit the tackle shop</button><div id=totals></div>
 <p id=storage></p>
 <div id=awardBox tabindex=-1>
 <h2>Junior Angler certificate</h2>
@@ -797,16 +818,23 @@ html.panorama-play #game[data-phase=swing] #swingTrim{grid-column:1/-1}
 </main><article id=certificate>
 <div class=ribbon>✦ &nbsp; BRACKLEY ANGLING CLUB &nbsp; ✦</div>
 <img id=awardLake alt="">
-<h1>Junior Angler</h1>
+<h1 id=certificateTitle>Junior Angler</h1>
 <div class=ribbon>FIRST CAST &nbsp; · &nbsp; CERTIFICATE OF ACHIEVEMENT</div>
 <p>Presented to</p><strong id=recipient></strong>
-<p>For completing all six First Cast missions, catching and releasing six species and outsmarting Big Barry at St James’ Lake.</p>
+<p id=certificateReason>For completing all six First Cast missions, catching and releasing six species and outsmarting Big Barry at St James’ Lake.</p>
 <div id=certFish></div>
 <b id=awardDate></b>
 <p class=ribbon>READ THE WATER &nbsp; · &nbsp; RESPECT THE FISH &nbsp; · &nbsp; KEEP LEARNING</p>
 </article>
 
-<dialog id=detect aria-labelledby=detectHeading>
+<dialog id=academyLab aria-labelledby=academyHeading>
+<div id=academyHead><h2 id=academyHeading>Junior Fishing Academy</h2><button type=button id=academyClose>Close</button></div>
+<div id=academyContent>
+<b id=academyStatus></b><progress id=academyProgress max=10 value=0 aria-label="Academy skills completed"></progress>
+<section id=academyFocus aria-labelledby=academyNext></section>
+<details id=academyAll><summary>See all ten ranks</summary><ol id=academyList></ol></details>
+</div>
+</dialog><dialog id=detect aria-labelledby=detectHeading>
 <header><h2 id=detectHeading>Lake Detectives</h2><button id=detectClose>Close</button></header>
 <div id=detectBody><div id=detectHero></div><div id=detectKit></div>
 <p id=detectClue tabindex=-1></p><div id=detectOptions></div><p id=detectTip role=status></p></div></dialog>
@@ -1984,7 +2012,7 @@ function start(){
  feedReward=caught===target?effect.reward:0;bonus+=feedReward
  nibbleMs+=effect.delay+(camera&&relaxed&&caught===5?(boss()?1300:650):0)
  const focusCast=panel.contains(document.activeElement)
- casts++;rivals();screen('wait','<div id=castSignal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id=castIcon></path></svg><div><b id=castTitle></b><p id=cue></p></div></div>')
+ casts++;awardAcademy(1|(castResult?.green&&castResult.centre?4:0));rivals();screen('wait','<div id=castSignal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id=castIcon></path></svg><div><b id=castTitle></b><p id=cue></p></div></div>')
  castSignal('wait','Line in the water',rig===2?'Watch the rod tip for a steady pull.':'Watch the float. Wait for it to go under.')
  let b=button('Wait for a bite…',()=>{if(phase==='bite')fight();else if(!relaxed)lost('A little early! Wait for the gold Lift button.')},'wide dark')
  b.id='liftRod';b.disabled=relaxed
@@ -2010,6 +2038,7 @@ function start(){
     return lost('Give the same spot another try.')
    }
    closeGameMenu(false);bitAt=performance.now();phase='bite';$('game').dataset.phase='bite'
+   if(caught===target&&food===f[3])awardAcademy(2|(kitPoints?16:0))
    castSignal('bite','Bite!',(rig===2?'The tip bent.':'The float went under.')+(relaxed?' Lift when you’re ready.':' Lift within 3 seconds.'))
    b.disabled=false;b.textContent='Lift the rod!';b.className='wide gold'
    describeWater();ding(730)
@@ -2151,7 +2180,7 @@ $('boutique').addEventListener('close',()=>{
 })
 
 function blankPass(){
- return {owned:0,look:Array(6).fill(0),legends:Array(3).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
+ return {owned:0,academy:0,look:Array(6).fill(0),legends:Array(3).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
 }
 function loadPass(){
  const data=blankPass()
@@ -2163,6 +2192,7 @@ function loadPass(){
    if(Array.isArray(data[key])?Array.isArray(x)&&x.length===data[key].length&&x.every(valid):valid(x))data[key]=x
   }
  }catch{}
+ data.academy&=127
  for(let k=0;k<5;k++){let i=data.look[k]-1;if(stock[i]?.[1]!==k||!(data.owned&(1<<i)))data.look[k]=0}
  return data
 }
@@ -2171,6 +2201,112 @@ function savePass(){
  try{localStorage.setItem(saveKey,JSON.stringify(recordBook));persistent=true}catch{persistent=false}
 }
 function countAll(){return recordBook.counts.reduce((n,a)=>n+a,0)}
+const academyRanks=[
+ ['Little Minnow','Make a first cast.','Try a cast','practice',d=>Boolean((d.academy&1)||d.counts.some(Boolean))],
+ ['Bait Beginner','Get a bite with the right bait for your target fish.','Practise with bait','practice',d=>Boolean(d.academy&2)],
+ ['Float Finder','Read at least four of five signals in a full Beat the Bite round.','Play Beat the Bite','biteStart',d=>Boolean(d.academy&8)],
+ ['Casting Champion','Land a bullseye with a smooth release.','Practise casting','practice',d=>Boolean(d.academy&4)],
+ ['Water Detective','Work out a spot, tackle and bait in Lake Detectives.','Open Lake Detectives','detectStart',d=>Boolean(d.academy&32)],
+ ['Tackle Expert','Get a bite with the right hook, float and depth chosen by you in the tackle box.','Try your own tackle','practice',d=>Boolean(d.academy&16)],
+ ['Fish Whisperer','Reel steadily and return a fish without a retrieve mistake.','Practise a gentle retrieve','practice',d=>d.clean>0],
+ ['Conservation Hero','Safely return three fish and answer the fish-care question.','Try the care question','care',d=>Boolean(d.academy&64)&&d.counts.reduce((n,x)=>n+x,0)>=3],
+ ['Junior Champion','Safely return all six species to fill your fish cards.','Look for another species','practice',d=>d.counts.every(Boolean)],
+ ['Master Angler','Complete all six Adventure missions and finish Big Barry’s challenge.','Play Adventure','begin',d=>d.completed>0]
+]
+function awardAcademy(mask){
+ const d=persistent?loadPass():recordBook
+ if((d.academy&mask)===mask)return
+ d.academy|=mask
+ recordBook=d;savePass()
+}
+function academySkills(d=recordBook){return academyRanks.map(r=>r[4](d))}
+const academyLab=$('academyLab')
+let academySource=null,academyReturn=null,academyPrintPending=false
+function sizeAcademy(){
+ if(!academyLab.open)return
+ const frame=hostFrame?.getBoundingClientRect(),top=visual?.offsetTop||0
+ const y=Math.max(0,frame?top-frame.top:0),end=Math.min(innerHeight,top+(visual?.height||screenWindow.innerHeight)-(frame?.top||0))
+ academyLab.style.setProperty('--academy-top',((y+end)/2)+'px')
+ academyLab.style.setProperty('--academy-height',Math.max(125,end-y-16)+'px')
+}
+function academyCare(focus){
+ const group=document.createElement('div');group.id='academyCare'
+ const q=document.createElement('p');q.textContent='You’ve landed a fish. What’s the safest next step?'
+ const result=document.createElement('p');result.setAttribute('role','status')
+ focus.append(q,group,result)
+ const options=[
+  ['Keep it low over a wet mat and ask an adult to help.',true],
+  ['Hold it up high for a photo before wetting the mat.',false],
+  ['Put it down on the dry bank while you fetch help.',false]
+ ]
+ options.forEach(([label,correct])=>button(label,()=>{
+  if(!correct){result.textContent='Keep the fish low and wet. Try again.';return}
+  awardAcademy(64);renderAcademy();$('academyNext').focus({preventScroll:true})
+ },'',group))
+ group.firstElementChild.focus({preventScroll:true})
+}
+function renderAcademy(){
+ if(persistent)recordBook=loadPass()
+ const done=academySkills(),first=done.indexOf(false),total=done.filter(Boolean).length
+ $('academyStatus').textContent=total+' / 10 skills · '+(first===-1?'Junior Master Angler':first===0?'Just starting':academyRanks[first-1][0])
+ $('academyProgress').value=total
+ const focus=$('academyFocus');focus.replaceChildren()
+ const heading=document.createElement('h3'),line=document.createElement('p')
+ heading.id='academyNext';heading.tabIndex=-1
+ heading.textContent=first<0?'You’re a Junior Master Angler!':'Next up: '+academyRanks[first][0]
+ line.textContent=first<0?'Print your in-game certificate. A nickname is optional.':academyRanks[first][1]
+ focus.append(heading,line)
+ if(first<0){
+  const label=document.createElement('label'),input=document.createElement('input')
+  input.id='academyName';input.type='text';input.maxLength=24;input.autocomplete='off';input.placeholder='Junior Angler'
+  label.htmlFor=input.id;label.textContent='First name or nickname (optional)'
+  focus.append(label,input)
+  const print=button('Print Master Angler certificate',()=>{
+   if(!academySkills().every(Boolean))return
+   const name=input.value;input.value='';academyPrintPending=true;academyLab.close();printCertificate(name,true)
+  },'wide gold',focus);print.id='academyPrint'
+ }else{
+  const [ , ,label,kind]=academyRanks[first]
+  if(kind==='care'&&!(recordBook.academy&64))button(label,()=>{focus.querySelector('button').remove();academyCare(focus)},'wide gold',focus)
+  else if(opening){
+   const go=kind==='care'?'practice':kind
+   button(kind==='care'?'Practise catch and release':label,()=>{
+    if(go==='biteStart'||go==='detectStart')academyReturn=go
+    academyLab.close();$(go).click()
+   },'wide gold',focus)
+  }else{
+   const p=document.createElement('small')
+   p.textContent='You can keep fishing. To launch a lesson, open the Academy from the start screen.'
+   focus.append(p)
+  }
+ }
+ const list=$('academyList');list.replaceChildren()
+ academyRanks.forEach(([name,desc],i)=>{
+  const li=document.createElement('li'),num=document.createElement('span'),title=document.createElement('b'),state=document.createElement('span'),detail=document.createElement('small')
+  num.textContent=String(i+1).padStart(2,'0');title.textContent=name;state.textContent=done[i]?'Earned':i===first?'Next':'To do';detail.textContent=desc
+  li.append(num,title,state,detail);list.append(li)
+ })
+}
+function openAcademy(source){
+ if(academyLab.open)return
+ if(source)academySource=source
+ renderAcademy();$('academyAll').open=false
+ academyLab.showModal();sizeAcademy();$('academyClose').focus({preventScroll:true})
+}
+$('academyStart').onclick=()=>openAcademy($('academyStart'))
+$('academyBook').onclick=()=>openAcademy($('academyBook'))
+$('academyClose').onclick=()=>academyLab.close()
+academyLab.addEventListener('close',()=>{if(!academyPrintPending&&!academyReturn&&academySource?.isConnected&&academySource.getClientRects().length)academySource.focus({preventScroll:true})})
+for(const [btn,lab] of [['biteStart','biteLab'],['detectStart','detect']])$(lab).addEventListener('close',()=>{
+ if(academyReturn!==btn)return
+ academyReturn=null;if(opening)openAcademy()
+})
+for(const host of new Set([window,screenWindow,visual].filter(Boolean))){
+ host.addEventListener('resize',sizeAcademy)
+ host.addEventListener('scroll',sizeAcademy,{passive:true})
+}
+window.addEventListener('afterprint',()=>{if(academyPrintPending){academyPrintPending=false;openAcademy()}})
+
 function earned(){
  const d=recordBook
  return [
@@ -2281,10 +2417,11 @@ $('erase').onclick=()=>{
  try{localStorage.removeItem(saveKey);localStorage.removeItem(adventureKey)}catch{}
  ownedAdventure=null;recordBook=blankPass();selected=-1;savePass();reset();closePass();if(opening)refreshWelcome();else if(adventure)writeAdventure(0,true)
 }
-$('printAward').onclick=()=>{
- if(!recordBook.completed)return
- $('recipient').textContent=$('nickname').value.trim().slice(0,24)||'Junior Angler'
- $('awardDate').textContent='Adventure completed on '+new Date(recordBook.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+function printCertificate(name,master=false){
+ $('recipient').textContent=name.trim().slice(0,24)||'Junior Angler'
+ $('certificateTitle').textContent=master?'Junior Master Angler':'Junior Angler'
+ $('certificateReason').textContent=master?'For demonstrating all ten skills in the First Cast Junior Fishing Academy. This is an in-game award.':'For completing all six First Cast missions, catching and releasing six species and outsmarting Big Barry at St James’ Lake.'
+ $('awardDate').textContent=(master?'Award printed on ':'Adventure completed on ')+new Date(master?Date.now():recordBook.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
  $('certFish').replaceChildren()
  fish.forEach((f,i)=>{
   let slot=document.createElement('div');slot.textContent=f[0];slot.prepend(portrait(i));$('certFish').append(slot)
@@ -2292,10 +2429,11 @@ $('printAward').onclick=()=>{
  document.body.classList.add('awarding')
  window.print()
 }
+$('printAward').onclick=()=>{if(recordBook.completed)printCertificate($('nickname').value)}
 if(typeof window!=='undefined')window.addEventListener('afterprint',()=>{
  document.body.classList.remove('awarding');$('recipient').textContent='';$('nickname').value=''
 })
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('passport').hidden){if(!$('spotPanel').hidden)leaveSpot();else closePass()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!academyLab.open&&!$('passport').hidden){if(!$('spotPanel').hidden)leaveSpot();else closePass()}})
 $('awardLake').src=view.src
 savePass()
 
@@ -3318,6 +3456,7 @@ setup();titleScreen()
  function finish(){
   const missed=deck.filter((_,i)=>!results[i])
   const perfect=!missed.length
+  if(deck.length===5&&hits>=4)awardAcademy(8)
   score.textContent=hits+' / '+deck.length+' · '+(perfect?(deck.length<5?'NICE RECOVERY':expert?'FLOAT MASTER':'READY FOR SOLO'):'PRACTICE COMPLETE')
   msg.textContent=perfect?(expert?'“You caught every trick! Who tipped you off?”':'“Now try without the clues!” In Solo you can ask for a description any time.'):'“Fancy another go?” Practise just the movements you missed.'
   keys.replaceChildren()
@@ -3370,6 +3509,7 @@ setup();titleScreen()
   missed=false;options.replaceChildren();tipBox.textContent=''
   $('detectKit').textContent=lists.slice(0,step).map((list,i)=>list[fish[id][i+1]]).join('  ·  ')
   if(step===3){
+   awardAcademy(32)
    clue.textContent='Case solved! '+stars+' of 3 on the first try. '+fish[id][4]
    tipBox.textContent='“'+club[id][3]+'” This is one setup to try. Real fish can surprise you!'
    button('Try this cast',()=>{lab.close();beginTrip(false,null,false,id)},'launchKit',options)
