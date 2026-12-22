@@ -819,6 +819,15 @@ html.panorama-play #game[data-phase=swing] #swingTrim{grid-column:1/-1}
 #exploreTabs button[aria-pressed=true]{background:#1e5749;color:#fff9e3;border-color:#174a3f}
 #wildPortrait{width:min(94%,260px);height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #143437b8)}
 #exploreLab[data-view=wildlife] #exploreResult{border-color:#b5ccae;background:#f0f5e7}
+#conditionsPicker{margin-top:9px;border:1px solid #b7cdbc;border-radius:11px;background:#eef4e9}
+#conditionsPicker summary{min-height:44px;padding:8px 10px;font-weight:780;font-size:14px}
+#conditionsPicker p{padding:0 9px;margin:3px 0 7px;font-size:13px}
+#conditionOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 8px}
+#conditionOptions button{min-height:44px;padding:6px 8px;text-align:left;color:#163d33;background:#fffdf3;border-color:#b6c9b7;font-size:13px}
+#conditionOptions button[aria-pressed=true]{background:#ffedb9;border-color:#a77b37}
+#conditionOptions button:hover{background:#e4efdd;color:#173f34}
+#conditionOptions small{display:block;font-size:11px;letter-spacing:0;text-transform:none;font-weight:600}
+html.short-play.immersive-play #game[data-conditions] #lakeWeather{display:inline}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
@@ -1201,7 +1210,7 @@ function describeWater(){
  }
  if(phase==='bite')line=rig===2?'The rod tip bends. Lift gently now!':'The float dips under. Lift gently now!'
  else if(waterStory()==='depth'){
-  const above=feeding[target]<rigDepth()
+  const above=feedingBand(target)<rigDepth()
   $('comment').textContent=(chat?voice+' • '+(above?'Up here!':'Down here!')+' ':'')+depthMiss
   return
  }
@@ -1373,14 +1382,14 @@ function underwater(t){
   oval(x,244-u,4+j%5,4+j%5,'#b3ffed41');oval(x-2,242-u,2,2,'#d9fff9ac')
  }
  if(story!=='spot'&&story!=='depth')feedingScene(p,time)
- if(story==='depth')depthGuide(rigDepth(),feeding[target])
+ if(story==='depth')depthGuide(rigDepth(),feedingBand(target))
  const rival=caught>=0&&caught!==target?target:(i+3)%6
  let away=smooth((p-.58)/.33)
  if(story!=='depth'&&story!=='spot'&&i!==1&&i!==4)swim(rival,920-234*smooth(p/.58)+275*away,depth>125?96:174,1.26,2*smooth(away*3)-1,time,.08,false)
  if(phase!=='bite')hookBait(X,Y,time)
 
  let size=(document.documentElement.classList.contains('panorama-play')?1.66:1.98)+(boss()&&i===5?.62:i===5?.24:0),at=X-53*size-9*(1-take)
- const route=fishRoute(story,p,Y-5,feeding[i])
+ const route=fishRoute(story,p,Y-5,feedingBand(i))
  if(story!=='spot')approachFish(i,route.progress,at-route.gap,route.y,size,time,still,caught<0,boss())
  if(phase==='bite')line(X-12,-10,X,Y,2,'#fffde7')
  c.restore();c=old
@@ -1860,9 +1869,50 @@ if(typeof ResizeObserver!=='undefined'){
 
 function screen(state,html){closeSetup(false);closeGameMenu(false);setupDock.hidden=state!=='setup'||opening;rail.scrollTop=0;clearTimeout(timer);phase=state;framePlay(state);$('openPass').disabled=['lineup','wild','swing','aim','wait','bite','nibble','fight','net','land'].includes(state);panel.innerHTML=html;$('score').textContent='★ '+points+' pts';pathBar();book();chatterState();showWater();weatherUI();draw(performance.now())}
 const layers=['Shallow','Midwater','Lake bed'],hooks=['18 · small','14 · medium','10 · large'],floats=['Slim','Rounded'],feeding=[2,2,1,0,1,2]
+const practicePresets=[
+ {name:'Standard lake',tag:'Your usual season',depth:{}},
+ {name:'Calm morning',tag:'15°C · dawn · still',wind:0,start:-320,nibble:-180,depth:{4:0},hint:'The open water is still. The fish approach a little sooner.',shade:'#fde6a318'},
+ {name:'Rainy afternoon',tag:'17°C · light rain · breezy',wind:-3,start:120,nibble:-260,depth:{2:0,4:0},hint:'Rain breaks up the surface. Allow for a stronger sideways drift.',shade:'#37608745'},
+ {name:'Cool evening',tag:'9°C · dusk · light breeze',wind:1,start:640,nibble:520,depth:{2:2,3:1,4:2},hint:'Fish take longer to investigate. Some are feeding deeper than usual.',shade:'#5e527468'}
+]
+let practicePreset=0
+const canPickConditions=()=>!opening&&!adventure&&!derby&&!legendHuntActive()
+function activeConditions(){return canPickConditions()&&practicePreset?practicePresets[practicePreset]:null}
+function feedingBand(i){
+ const d=activeConditions()
+ return d?.depth[i]??feeding[i]
+}
+function practiceForecast(){
+ const profile=activeConditions()
+ if(!profile)return 'Standard keeps your usual season. The other options are game scenarios, not real conditions.'
+ const layer=['near the surface','in midwater','near the lake bed'][feedingBand(target)]
+ return profile.hint+' In this game, look for '+fish[target][0].toLowerCase()+' '+layer+'.'
+}
+function addConditionsPicker(){
+ if(!canPickConditions())return
+ const details=document.createElement('details'),summary=document.createElement('summary'),options=document.createElement('div'),note=document.createElement('p')
+ details.id='conditionsPicker';options.id='conditionOptions';note.id='conditionNote';note.setAttribute('role','status')
+ options.setAttribute('role','group');options.setAttribute('aria-label','Practice lake conditions')
+ details.append(summary,options,note);panel.append(details)
+ function update(){
+  summary.textContent='Lake conditions · '+practicePresets[practicePreset].name
+  note.textContent=practiceForecast()
+  Array.from(options.children).forEach((child,i)=>child.setAttribute('aria-pressed',i===practicePreset))
+ }
+ practicePresets.forEach((preset,i)=>{
+  const b=button(preset.name,()=>{
+   if(phase!=='setup'||!canPickConditions())return
+   practicePreset=i
+   update();boxView();weatherUI();draw(performance.now())
+  },'',options)
+  const tag=document.createElement('small');tag.textContent=preset.tag;b.append(tag)
+ })
+ update()
+}
+
 let manual=false,hookSize=0,layer=0,shape=0,depthMiss='',kitPoints=0
 function plan(){
- return [food<0?1:[1,0,target===5?2:1,1][food],rig===1?1:0,rig===2?2:feeding[target]]
+ return [food<0?1:[1,0,target===5?2:1,1][food],rig===1?1:0,rig===2?2:feedingBand(target)]
 }
 function guideRig(){[hookSize,shape,layer]=plan()}
 function rigDepth(){return rig===2?2:layer}
@@ -1903,7 +1953,7 @@ function boxView(){
  $('floatSection').hidden=feeder
  $('autoKit').onclick=()=>{manual=false;boxView()}
  let clue=feeder?'The feeder takes food down to the lake bed. Watch the rod tip.':shape?'A rounder float body helps with stability.':'A slim float helps show delicate bites.'
- let advice=z!==feeding[target]?'Look for '+fish[target][0].toLowerCase()+' feeding '+['near the surface','in midwater','near the bottom'][feeding[target]]+' in this swim.':hookSize!==want[0]?'Try size '+hooks[want[0]].split(' ')[0]+' for this bait in the game.':!feeder&&shape!==want[1]?'Try the '+floats[want[1]].toLowerCase()+' float for this rig.':'Your set-up matches Rod’s plan for this bait and rig.'
+ let advice=z!==feedingBand(target)?'Look for '+fish[target][0].toLowerCase()+' feeding '+['near the surface','in midwater','near the bottom'][feedingBand(target)]+' in this swim.':hookSize!==want[0]?'Try size '+hooks[want[0]].split(' ')[0]+' for this bait in the game.':!feeder&&shape!==want[1]?'Try the '+floats[want[1]].toLowerCase()+' float for this rig.':'Your set-up matches Rod’s plan for this bait and rig.'
  $('kitAdvice').textContent=clue+' '+advice
  $('readyRig').textContent='Size '+hooks[hookSize].split(' ')[0]+' · '+(feeder?'Feeder':floats[shape]+' float')+' · '+layers[z]
 }
@@ -1950,6 +2000,7 @@ function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=nul
    b.setAttribute('aria-pressed',i===key)
   })
  }
+ if($('conditionNote'))$('conditionNote').textContent=practiceForecast()
  kit();boxView();showStep(stepIndex);cast.textContent='Get ready to cast →'
  }
  const cast=button('Get ready to cast →',aimCast,'wide gold');cast.id='setupCast';let row=document.createElement('div');row.className='row';row.id='setupTools';panel.append(row)
@@ -1957,7 +2008,7 @@ function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=nul
  clue.setAttribute('aria-controls','hint');clue.setAttribute('aria-expanded',tipShown());
  const pace=button(relaxed?'Bite timer: off':'Bite timer: on',()=>{relaxed=!relaxed;pace.textContent=relaxed?'Bite timer: off':'Bite timer: on';pace.setAttribute('aria-pressed',!relaxed);paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.'},'',row)
  pace.setAttribute('aria-pressed',!relaxed);pace.setAttribute('aria-describedby','paceHelp');
- const paceHelp=document.createElement('small');paceHelp.id='paceHelp';paceHelp.style.cssText='display:block;text-transform:none;letter-spacing:0;margin-top:4px';paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.';panel.append(paceHelp);refresh()
+ const paceHelp=document.createElement('small');paceHelp.id='paceHelp';paceHelp.style.cssText='display:block;text-transform:none;letter-spacing:0;margin-top:4px';paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.';panel.append(paceHelp);addConditionsPicker();refresh()
 }
 const biteIcons={
  wait:'M4 16q4-4 8 0t8 0M4 20q4-4 8 0t8 0M12 3v10M9 10h6',
@@ -2047,18 +2098,19 @@ function start(){
  if(!manual)guideRig()
  depthMiss=''
  let wanted=plan()
- kitPoints=manual&&hookSize===wanted[0]&&(rig===2||shape===wanted[1])&&rigDepth()===feeding[target]&&caught===target?10:0
- if(manual&&caught===target&&rigDepth()!==feeding[target]){
-  depthMiss='Try fishing '+['nearer the surface','in midwater','near the lake bed'][feeding[target]]+' for '+fish[target][0].toLowerCase()+'.'
+ kitPoints=manual&&hookSize===wanted[0]&&(rig===2||shape===wanted[1])&&rigDepth()===feedingBand(target)&&caught===target?10:0
+ if(manual&&caught===target&&rigDepth()!==feedingBand(target)){
+  depthMiss='Try fishing '+['nearer the surface','in midwater','near the lake bed'][feedingBand(target)]+' for '+fish[target][0].toLowerCase()+'.'
   caught=-1
  }
  special=discovery()
+ const profile=activeConditions()
  const story=legendFor(special)
  legendTip=legendHuntActive()&&!story&&caught===target?legends[legendHunt].rule:
  bonus+=kitPoints
  castAt=performance.now()
- waitMs=camera&&relaxed?3000:1100
- nibbleMs=camera&&relaxed?2600:1250+Math.random()*1300
+ waitMs=(camera&&relaxed?3000:1100)+(profile?.start??0)
+ nibbleMs=(camera&&relaxed?2600:1250+Math.random()*1300)+(profile?.nibble??0)
  const effect=feedEffect(loosePlan,largePortion,target)
  feedReward=caught===target?effect.reward:0;bonus+=feedReward
  nibbleMs+=effect.delay+(camera&&relaxed&&caught===5?(boss()?1300:650):0)
@@ -2071,6 +2123,7 @@ function start(){
  else if(focusCast)panel.focus({preventScroll:true})
  const castInfo=document.createElement('small')
  castInfo.id='castInfo';castInfo.textContent=(castResult?.centre?'Bullseye! · ':castResult?.green?'Smooth release · ':launch<goal?'A little short · ':'A little long · ')+spots[spot]+' · '+bait[food]+(accuracy?' · Casting +'+accuracy+' if landed':'')
+ if(profile)castInfo.textContent+=' · '+profile.name
  if(story)castInfo.textContent+=' · An unusual shadow moves beneath the bait'
  if(loosePlan)castInfo.textContent+=largePortion?' · Full bellies! Be patient.':feedReward?' · Feeding +5 if landed':' · Watch where the feed settles'
  panel.append(castInfo)
@@ -2686,7 +2739,7 @@ let loosePlan=0,largePortion=false,feedReward=0
 function feedEffect(kind,extra,species){
  if(!kind)return {delay:0,reward:0,text:'Try just your hook bait. Watch for feeding signs before adding food.'}
  if(extra)return {delay:2600,reward:0,text:'A feast! Fish may fill up before finding your hook bait. Expect a longer wait.'}
- const bed=feeding[species]===2,match=kind===(bed?2:1)
+ const bed=feedingBand(species)===2,match=kind===(bed?2:1)
  return {delay:match?-450:0,reward:match?5:0,text:(kind===2?'Groundbait breaks up near the lake bed. ':'Loose pieces flutter down through the water. ')+(match?'That suits this fish here. Give it time!':'Look for fish '+(bed?'feeding on the bottom.':'higher in the water.'))}
 }
 function feedControls(){
@@ -3186,7 +3239,7 @@ function question(){
 }
 function next(){if(derby&&(casts>=6||!remaining))return podium();if(adventure)return adventureNext();if(casts<6){if(phase==='answer'&&!legendHuntActive()){let n=bag.indexOf(0);target=n<0?(target+1)%6:n;rig=food=-1}setup();return}
  let total=bag.reduce((a,b)=>a+b,0),species=bag.filter(Boolean).length;recordBook.free=Math.max(recordBook.free,points);savePass();screen('end','<small>St James’ Lake · '+points+' points</small><h2>'+(species===6?'Gold · Lake Explorer':species>=4?'Silver · Fish Finder':species?'Bronze · Junior Angler':'Keep practising!')+'</h2><p>'+total+' released · '+species+' species · '+rounds+' correct quiz answers</p><details><summary>Review Rod’s six fishing plans</summary>'+fish.map((f,i)=>'<p><b>'+f[0]+'</b> · '+spots[f[1]]+', '+rigs[f[2]].toLowerCase()+', '+bait[f[3]].toLowerCase()+'</p>').join('')+'</details>');button('Fish again',reset,'wide gold');button('My passport',showPass,'wide')}
-function reset(draw=true){special=0;legendHunt=-1;legendTip='';clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
+function reset(draw=true){practicePreset=0;special=0;legendHunt=-1;legendTip='';clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
 $('reset').onclick=()=>{if(adventure){startOrResume(true);return}if(!casts||phase==='end'||confirm('Start again and clear this trip’s points?'))reset()}
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';ding(540)};
 $('help').onclick=()=>{let g=$('guide');g.open=!g.open;if(g.open){g.querySelector('summary').focus({preventScroll:true});g.scrollIntoView({block:'nearest'})}}
@@ -3333,6 +3386,7 @@ for(const id of ['home','game'])$('motion-'+id).onchange=e=>changeMotion(e.targe
 systemMotion.addEventListener?.('change',()=>{if(motionChoice==='system')refreshMotion()})
 refreshMotion()
 function nextWind(){
+ const profile=activeConditions();if(profile)return profile.wind
  if(adventure)return [christmas?2:0,-2,2,4,-3,3][level]
  return [christmas?2:0,2,-2,3,-4,4][casts%6]
 }
@@ -3341,10 +3395,11 @@ function weatherCopy(w){
  return !w?'Calm · no drift':(Math.abs(w)>=3?'Breezy':'Light wind')+' '+(w<0?'← blowing left':'blowing right →')
 }
 function weatherUI(){
- const w=sceneWind(),day=adventure?level:0
- $('lakeWeather').textContent=christmas?'❄ Snow flurries':(adventure?scenes[day]:'Clear skies')
+ const w=sceneWind(),day=adventure?level:0,profile=activeConditions()
+ $('game').toggleAttribute('data-conditions',Boolean(profile))
+ $('lakeWeather').textContent=profile?profile.name+' · '+profile.tag.split(' · ')[0]:christmas?'❄ Snow flurries':(adventure?scenes[day]:'Clear skies')
  $('lakeWind').textContent=weatherCopy(w)
- $('game').toggleAttribute('data-winter',christmas)
+ $('game').toggleAttribute('data-winter',christmas&&!profile)
  for(const id of ['winterStart','winterSetting']){
   $(id).setAttribute('aria-pressed',christmas)
   $(id).textContent='Christmas lake: '+(christmas?'on':'off')
@@ -3443,8 +3498,19 @@ function lakeGlints(t){
  c.restore()
 }
 function conditions(t){
- const w=sceneWind()
- if(christmas)winterScene(t,w)
+ const w=sceneWind(),profile=activeConditions()
+ if(profile){
+  rect(0,0,960,380,profile.shade)
+  const u=motionReduced()?0:t/1000
+  if(practicePreset===1)rect(0,100,960,100,grad(100,200,'#fff6da3d','#ffffff00'))
+  if(practicePreset===2){
+   for(let k=0;k<64;k++){
+    const y=(k*117+u*238)%400,x=(1020+k*157-y*.31)%1010
+    line(x,y,x-5,y+13,1.1,'#e4fbff8f')
+   }
+  }
+  if(practicePreset===3)rect(0,0,960,178,grad(0,178,'#68415b70','#efaf6610'))
+ }else if(christmas)winterScene(t,w)
  else {
   sky(t)
   if(adventure&&level===0)rect(0,90,960,100,grad(90,190,'#ffffff00','#d7ebcc2c'))
