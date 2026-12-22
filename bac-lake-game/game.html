@@ -965,6 +965,74 @@ html.panorama-play.short-play #game #playRail #panel #scoop{grid-column:2;grid-r
 html.panorama-play.short-play #game #playRail #panel #netControls button{font-size:12px;padding:3px}
 html.panorama-play.short-play #game #playRail #panel #netAssist{grid-column:2;grid-row:1;justify-self:end;margin:0;font-size:12px}
 html.panorama-play.short-play #game #playRail #panel #netMsg{grid-column:1/-1;grid-row:3;margin:0}
+/* Portrait now shares the full-height stage, with camera framing and a phone-sized dock. */
+html.portrait-play.full-play main{border-radius:0}
+html.portrait-play.panorama-play #game #surface #lake{
+ position:absolute;top:0;left:var(--portrait-pan,0%);width:var(--portrait-zoom,100%);
+ height:100%;max-width:none;max-height:none;display:block
+}
+html.portrait-play.panorama-play #game #dive #under{position:absolute;left:-34%;width:168%;height:100%;object-fit:fill}
+html.portrait-play #game #watchWater{left:var(--portrait-clue-x,50%);bottom:20%;max-width:135px}
+html.portrait-play.panorama-play #game #intro{padding-top:max(65px,calc(env(safe-area-inset-top) + 54px));padding-left:18px}
+html.portrait-play.panorama-play #game #intro strong{font-size:clamp(47px,17vw,83px)}
+html.portrait-play #game #chum{bottom:calc(var(--dock-height,102px) + 4px);width:min(45%,151px)}
+html.portrait-play #game #words{padding:5px 7px;font-size:11px;margin-bottom:6px}
+html.portrait-play #game #buddyTap{width:53px;min-height:44px}
+html.portrait-play #menuToggle{min-width:62px;min-height:44px;padding:5px 8px;border-radius:11px}
+html.portrait-play #fullQuick{
+ position:absolute;z-index:6;left:auto;right:calc(max(8px,env(safe-area-inset-right)) + 68px);top:max(8px,env(safe-area-inset-top));transform:none;
+ min-height:44px;border:1px solid #e7fff28a;border-radius:11px;background:#103e36ef;color:#fff8df;padding:4px 8px;font-size:12px
+}
+html.portrait-play:not(.full-play) #weatherBand{max-width:calc(100% - 164px);font-size:10px}
+html.portrait-play #weatherBand span{min-width:0}
+html.portrait-play #gameMenu{width:min(305px,calc(100% - 26px));border-radius:14px}
+html.portrait-play.panorama-play #game #playRail{max-height:calc(var(--play-height,100dvh)*.52);padding:3px max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+html.portrait-play.panorama-play #game #playRail :is(#panel,#setupDock,#welcome){max-width:510px;border-radius:13px}
+html.portrait-play.panorama-play #game #playRail #panel{padding:8px 10px}
+html.portrait-play.panorama-play #game #playRail #panel h2{font-size:clamp(18px,5.1vw,24px);margin:0 0 3px}
+html.portrait-play.panorama-play #game #playRail #panel p{font-size:13px;line-height:1.3;margin:4px 0}
+html.portrait-play.panorama-play #game #playRail #panel .wide{font-size:14px;min-height:44px;margin:2px 0}
+html.portrait-play.panorama-play #game #setupDock:not([hidden]){grid-template-columns:minmax(82px,1fr) minmax(130px,1.15fr);gap:1px 6px}
+html.portrait-play.panorama-play #game #setupDock strong{font-size:17px}
+html.portrait-play.panorama-play #game #openSetup{font-size:13px;min-height:44px}
+html.portrait-play.panorama-play #game #playRail #welcome{padding:8px}
+html.portrait-play.panorama-play #game #playRail #welcome #crew button{font-size:12px;min-height:44px;padding:3px}
+html.portrait-play.panorama-play #game #playRail #welcome #crew canvas{max-width:62px}
+html.portrait-play.panorama-play #game #playRail #welcome h2{font-size:20px}
+html.portrait-play.panorama-play #game[data-phase=aim] #playRail #panel{display:grid;grid-template-columns:1fr auto;column-gap:5px;align-items:center}
+html.portrait-play.panorama-play #game[data-phase=aim] #panel>*{grid-column:1/-1}
+html.portrait-play.panorama-play #game[data-phase=aim] #panel>.wide{grid-column:1}
+html.portrait-play.panorama-play #game[data-phase=aim] #panel>.quiet-choice{grid-column:2;padding-inline:4px;text-decoration:none}
+html.portrait-play.panorama-play #game #playRail #panel #feedBox{padding:4px 8px;margin:2px 0}
+html.portrait-play.panorama-play #game #playRail #panel #feedBox>summary{min-height:36px;padding-top:7px;font-size:13px}
+html.portrait-play.panorama-play #game[data-phase=aim] #panel:has(#castSecret):not(:has(#feedBox[open],#castSecret[open])) #feedBox{grid-column:1}
+html.portrait-play.panorama-play #game[data-phase=aim] #panel:has(#castSecret):not(:has(#feedBox[open],#castSecret[open])) #castSecret{grid-column:2}
+html.portrait-play.panorama-play #game #playRail #panel #castSecret{background:#edf3e8;border-radius:12px;margin:2px 0;padding:4px 8px}
+html.portrait-play.panorama-play #game #playRail #panel #castSecret>summary{min-height:36px;padding-top:7px;font-size:12px}
+html.portrait-play.panorama-play #game:is([data-phase=wait],[data-phase=nibble],[data-phase=bite]) #playRail #panel{grid-template-columns:minmax(0,1fr) minmax(116px,42%);gap:4px 6px}
+html.portrait-play.panorama-play #game #playRail #castSignal{display:block;padding:5px 6px;border-radius:10px}
+html.portrait-play.panorama-play #game #playRail #castSignal svg{display:none}
+html.portrait-play.panorama-play #game #playRail #castSignal b{font-size:15px}
+html.portrait-play.panorama-play #game #playRail #castSignal p{font-size:12px;line-height:1.22}
+html.portrait-play.panorama-play #game #playRail #liftRod{min-height:44px;padding-inline:4px}
+html.portrait-play.panorama-play #game #playRail #castInfo{font-size:9px;letter-spacing:.68px}
+html.portrait-play.panorama-play #game #playRail #panel #aimHeader small{font-size:9px;letter-spacing:.55px}
+html.portrait-play.panorama-play #game #playRail #panel #aimTools{margin:3px 0}
+html.portrait-play.panorama-play #game #playRail #panel #aimTools button{min-height:44px;min-width:41px}
+html.portrait-play.panorama-play #game #playRail #panel #lock{max-width:155px;margin:0}
+html.portrait-play.panorama-play #game[data-phase=swing] #playRail #panel{column-gap:6px;grid-template-columns:minmax(0,1fr) minmax(103px,35%)}
+html.portrait-play.panorama-play #game[data-phase=swing] #playRail #panel>button:last-child{padding-inline:4px}
+html.portrait-play.panorama-play #game[data-phase=miss] #playRail #panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,auto);gap:1px 7px;align-items:center}
+html.portrait-play.panorama-play #game[data-phase=miss] #panel :is(h2,#missTip){grid-column:1}
+html.portrait-play.panorama-play #game[data-phase=miss] #panel #missTip{margin:0;padding:0;border:0;background:none}
+html.portrait-play.panorama-play #game[data-phase=miss] #panel #missTip strong{display:none}
+html.portrait-play.panorama-play #game[data-phase=miss] #panel .wide{grid-column:2;grid-row:1/3;max-width:122px}
+html.portrait-play.panorama-play #game #playRail #reelCard,
+html.portrait-play.panorama-play #game #playRail #netCard{margin:0;padding:2px 0;border:0;background:none}
+html.portrait-play.panorama-play #game #playRail #reelSignal{margin:2px 0;padding:4px 6px}
+html.portrait-play.panorama-play #game #playRail #actions{margin:4px 0;gap:4px}
+html.portrait-play.panorama-play #game #playRail #netMap{height:48px;margin:3px 0}
+html.portrait-play.panorama-play #game #dive #comment{font-size:12px;max-width:calc(100% - 16px)}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>See more of the lake. Use Menu to leave fullscreen.</p>
@@ -1812,7 +1880,26 @@ function idleFloat(tx,ty,x,y,t){
  oval(x,Y,19,4,'#a7f9ef8c');oval(x,Y,5,8,'#142e38');rect(x-3,Y-21,6,17,'#fff9dd');rect(x-3,Y-22,6,9,'#ec4629')
 }
 
+let lastPortraitCrop=''
+function portraitCamera(){
+ if(!root.classList.contains('portrait-play'))return
+ // Frame the angler, the swim and the net in a narrower part of the same world.
+ // The aiming input uses the shifted canvas bounds, so touch still lands on the mark.
+ const width=screenWindow.innerWidth
+ const span=width<=360?410:440
+ const centre=opening?624:[218,513,756][spot]+lane*.72
+ const left=Math.max(0,Math.min(960-span,centre-span/2))
+ const key=span+':'+left
+ if(key!==lastPortraitCrop){
+  lastPortraitCrop=key
+  $('surface').style.setProperty('--portrait-zoom',(960/span*100)+'%')
+  $('surface').style.setProperty('--portrait-pan',(-left/span*100)+'%')
+ }
+ const clue=activeClue()
+ if(clue)$('watchWater').style.setProperty('--portrait-clue-x',Math.max(20,Math.min(78,(clue.point[0]-left)/span*100))+'%')
+}
 function draw(t){
+ portraitCamera()
  updateWater(t)
  underwater(t)
  if(!dive.hidden&&document.documentElement.classList.contains('panorama-play'))return
@@ -1951,7 +2038,7 @@ function compactChrome(active){
  $('menuActions').hidden=$('focusExit').hidden&&$('menuExpand').hidden
  $('full').hidden=useMenu
  $('expand').hidden=active||!isOpening
- $('fullQuick').hidden=!slim||active||isOpening||inPassport
+ $('fullQuick').hidden=!(slim||root.classList.contains('portrait-play'))||active||isOpening||inPassport
 }
 function menuBounds(){
  const {top,end}=visibleFrame(),h=Math.max(0,end-top)
@@ -1982,7 +2069,9 @@ gameMenu.addEventListener('click',e=>{
 function viewportLayout(){
  const w=screenWindow.innerWidth,h=visual?.height??screenWindow.innerHeight
  const rotated=w>=540&&(w<=1100||w<=1250&&screenWindow.matchMedia('(pointer:coarse)').matches)&&w>h&&screenWindow.matchMedia('(orientation: landscape)').matches
- const full=Boolean(theatre||document.fullscreenElement), panorama=typeof sheet.showModal==='function'&&(rotated||full&&w>h&&w>=540)
+ const portrait=w<=600&&w<=screenWindow.innerHeight&&screenWindow.matchMedia('(orientation: portrait)').matches
+ const full=Boolean(theatre||document.fullscreenElement), panorama=typeof sheet.showModal==='function'&&(portrait||rotated||full&&w>h&&w>=540)
+ root.classList.toggle('portrait-play',portrait&&panorama)
  root.classList.toggle('mobile-play',typeof sheet.showModal==='function'&&(w<=680||rotated))
  root.classList.toggle('wide-play',rotated||Boolean((theatre||document.fullscreenElement)&&w>=900&&w>h))
  root.classList.toggle('short-play',rotated&&h<570)
@@ -3134,7 +3223,7 @@ function useClearPatch(){
  if(phase!=='wild'||!birdRoute||birdRoute.leaving!==null)return
  lane=patchX()-waters[spot]
  // Fish the same habitat without casting through the family.
- chooseCast('New cast spot · safely away from the birds')
+ chooseCast('Clear of the birds')
 }
 function aimCast(){
  shoalShift=familyMatch?familyRound()+1:(shoalShift+1+Math.floor(Math.random()*4))%5
@@ -3149,7 +3238,7 @@ function aimCast(){
    birdRoute.leaving=performance.now()
    use.disabled=watch.disabled=true
    $('safe').textContent=swans?'The little grey swans are called cygnets. Keep well back and let the family pass.':'Watch the ducklings follow the adult. Keep your line out until the last one passes.'
-   timer=setTimeout(()=>{if(phase==='wild')chooseCast('The whole family is clear')},motionReduced()?0:birdDrift)
+   timer=setTimeout(()=>{if(phase==='wild')chooseCast('The birds have passed')},motionReduced()?0:birdDrift)
   },'wide',$('wildChoices'))
   const foodHelp=button('Would food help?',()=>{
    const hint=$('wildHint');hint.hidden=!hint.hidden
@@ -3169,15 +3258,16 @@ function feedEffect(kind,extra,species){
  return {delay:match?-450:0,reward:match?5:0,text:(kind===2?'Groundbait breaks up near the lake bed. ':'Loose pieces flutter down through the water. ')+(match?'That suits this fish here. Give it time!':'Look for fish '+(bed?'feeding on the bottom.':'higher in the water.'))}
 }
 function feedControls(){
+ const feedLabel=root.classList.contains('portrait-play')?'Feed the swim':'Feed the swim · optional'
  loosePlan=0;largePortion=false
  const box=document.createElement('details');box.id='feedBox'
- box.innerHTML='<summary>Feed the swim · optional</summary><div id="feedPicks"></div><label><input type="checkbox" id="extraFeed"> Try a big helping</label><p id="feedTip" role="status"></p><small>Game example only. Ask a grown-up what the lake allows.</small>'
+ box.innerHTML='<summary>'+feedLabel+'</summary><div id="feedPicks"></div><label><input type="checkbox" id="extraFeed"> Try a big helping</label><p id="feedTip" role="status"></p><small>Game example only. Ask a grown-up what the lake allows.</small>'
  panel.append(box)
  function refreshFeed(){
   Array.from($('feedPicks').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===loosePlan))
   $('extraFeed').disabled=!loosePlan;$('extraFeed').checked=largePortion
   $('feedTip').textContent=feedEffect(loosePlan,largePortion,target).text
-  box.querySelector('summary').textContent=loosePlan?(largePortion?'Large helping · ':'Small helping · ')+(loosePlan===1?'Loose feed':'Groundbait'):'Feed the swim · optional'
+  box.querySelector('summary').textContent=loosePlan?(largePortion?'Large helping · ':'Small helping · ')+(loosePlan===1?'Loose feed':'Groundbait'):feedLabel
  }
  ;['None','Loose feed','Groundbait'].forEach((label,i)=>button(label,()=>{loosePlan=i;largePortion=false;refreshFeed()},'',$('feedPicks')))
  $('extraFeed').onchange=e=>{largePortion=e.target.checked;refreshFeed()}
@@ -3208,7 +3298,7 @@ function chooseCast(clear=''){
   const clue=document.createElement('p');clue.id='dailySetup';clue.textContent=dailyRun.goal.hint;panel.append(clue)
  }
  if(!dailyRun&&!legendHuntActive()&&!adventure&&!derby&&(target===0||target===5)){
- const tip=document.createElement('details');tip.innerHTML='<summary>★ Secret catch clue</summary><p>'+secrets[target===0?0:1][1]+'</p>';panel.append(tip)
+ const tip=document.createElement('details');tip.id='castSecret';tip.innerHTML='<summary>★ Secret catch clue</summary><p>'+secrets[target===0?0:1][1]+'</p>';panel.append(tip)
  }
  button(long?'Use an overhead cast':'Use a gentle swing',()=>{
   overhead=long;goal=overhead?.74:.32;power=0;startTime=performance.now()
