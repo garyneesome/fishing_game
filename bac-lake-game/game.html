@@ -1888,7 +1888,7 @@ function practiceForecast(){
  const layer=['near the surface','in midwater','near the lake bed'][feedingBand(target)]
  return profile.hint+' In this game, look for '+fish[target][0].toLowerCase()+' '+layer+'.'
 }
-function addConditionsPicker(){
+function addConditionsPicker(updateClue){
  if(!canPickConditions())return
  const details=document.createElement('details'),summary=document.createElement('summary'),options=document.createElement('div'),note=document.createElement('p')
  details.id='conditionsPicker';options.id='conditionOptions';note.id='conditionNote';note.setAttribute('role','status')
@@ -1903,7 +1903,7 @@ function addConditionsPicker(){
   const b=button(preset.name,()=>{
    if(phase!=='setup'||!canPickConditions())return
    practicePreset=i
-   update();boxView();weatherUI();draw(performance.now())
+   update();updateClue();boxView();weatherUI();draw(performance.now())
   },'',options)
   const tag=document.createElement('small');tag.textContent=preset.tag;b.append(tag)
  })
@@ -1973,8 +1973,14 @@ function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=nul
   $('target').disabled=true
  }
  if(!adventure)$('target').onchange=e=>{target=e.target.selectedIndex;miss='';refresh();chatter('hello')}
+ function updateClue(){
+  const hint=$('hint'),f=fish[target],profile=activeConditions()
+  hint.hidden=adventure&&!miss&&!tipShown()
+  const current=profile?('Try '+f[0].toLowerCase()+' at the '+['lily pads','deep water','willow'][f[1]]+' with '+rigs[f[2]].toLowerCase()+' and '+bait[f[3]].toLowerCase()+'. Today they’re feeding '+['near the surface','in midwater','near the lake bed'][feedingBand(target)]+'.'):f[4]
+  hint.textContent=miss||(tipShown()?current:'Find a '+f[0].toLowerCase()+'. Choose your fishing spot, tackle and bait.')
+ }
  function refresh(){
- const hint=$('hint');hint.hidden=adventure&&!miss&&!tipShown();hint.textContent=miss||(tipShown()?fish[target][4]:'Find a '+fish[target][0].toLowerCase()+'. Choose your fishing spot, tackle and bait.')
+ updateClue()
  const map=$('spotMap');map.replaceChildren()
  spots.forEach((_,i)=>{
   const pin=document.createElement('span')
@@ -2008,7 +2014,7 @@ function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=nul
  clue.setAttribute('aria-controls','hint');clue.setAttribute('aria-expanded',tipShown());
  const pace=button(relaxed?'Bite timer: off':'Bite timer: on',()=>{relaxed=!relaxed;pace.textContent=relaxed?'Bite timer: off':'Bite timer: on';pace.setAttribute('aria-pressed',!relaxed);paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.'},'',row)
  pace.setAttribute('aria-pressed',!relaxed);pace.setAttribute('aria-describedby','paceHelp');
- const paceHelp=document.createElement('small');paceHelp.id='paceHelp';paceHelp.style.cssText='display:block;text-transform:none;letter-spacing:0;margin-top:4px';paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.';panel.append(paceHelp);addConditionsPicker();refresh()
+ const paceHelp=document.createElement('small');paceHelp.id='paceHelp';paceHelp.style.cssText='display:block;text-transform:none;letter-spacing:0;margin-top:4px';paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.';panel.append(paceHelp);addConditionsPicker(updateClue);refresh()
 }
 const biteIcons={
  wait:'M4 16q4-4 8 0t8 0M4 20q4-4 8 0t8 0M12 3v10M9 10h6',
