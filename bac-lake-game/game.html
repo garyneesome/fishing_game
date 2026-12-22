@@ -740,6 +740,17 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
  #detectTip{grid-column:1/-1;margin:0}
  #detectClue,#detectKit{margin:0}
 }
+
+#swingTrim{display:flex;gap:8px;margin:6px 0}
+#panel #swingTrim button{flex:1;min-width:0;min-height:44px;padding:7px 4px;font-size:16px}
+#swingRead{display:block;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+#zone #pin{left:0;box-shadow:0 0 0 2px #fffbed}
+#zone{margin-inline:9px}
+html.panorama-play #game[data-phase=swing] #playRail #panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,30%);gap:3px 14px;align-items:center}
+html.panorama-play #game[data-phase=swing] #panel>*{grid-column:1}
+html.panorama-play #game[data-phase=swing] #panel>.gold{grid-column:2;grid-row:3/5}
+html.panorama-play #game[data-phase=swing] #panel>button:last-child{grid-column:2;grid-row:1/3}
+html.panorama-play #game[data-phase=swing] #swingTrim{grid-column:1/-1}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
@@ -1343,7 +1354,7 @@ function dock(){
  rect(-34,-52,57,46,'#132f34');rect(-31,-43,51,32,'#3b6264')
  rect(-36,-48,62,7,'#f8bd4b');rect(-10,-45,10,10,'#183133')
 }
-function person(t,px,py,casting,retrieve,haul){
+function person(t,px,py,casting,retrieve,haul,flex=0){
  const [,skin,shade,hair,shine,cap,trim,coat]=outfit(),ink='#162d34'
  c.save();c.translate(px,py);c.lineCap='round';dock()
  for(let j=1;j>=0;j--){
@@ -1368,8 +1379,8 @@ function person(t,px,py,casting,retrieve,haul){
  let angle=-.6+casting*.67-haul*.46,dx=Math.cos(angle),dy=Math.sin(angle)
  let ax=42+lean+8*casting,ay=-99+casting*9-haul*10
  let bendBy=haul*(24+loadNow*.56)+(phase==='bite'&&rig===2?36:0)+(phase==='nibble'?7:0)
- let tx=ax+dx*149+haul*29,ty=ay+dy*149+bendBy
- let midX=ax+dx*85,midY=ay+dy*88-10-haul*17
+ let tx=ax+dx*149+haul*29,ty=ay+dy*149+bendBy-flex
+ let midX=ax+dx*85,midY=ay+dy*88-10-haul*17+flex*.55
  function rod(p){let u=1-p;return [u*u*ax+2*u*p*midX+p*p*tx,u*u*ay+2*u*p*midY+p*p*ty]}
  let v=rod(0)
  for(let j=1;j<=28;j++){
@@ -1390,35 +1401,71 @@ function person(t,px,py,casting,retrieve,haul){
  oval(gripX-4,gripY+1,8,10,trim);oval(gripX,gripY,8,8,skin);oval(gripX+3,gripY-5,5,3,shade)
  c.restore();return [px+tx,py+ty]
 }
-function spray(x,y,p){
+function spray(x,y,p,strength=1){
  if(p<=0||p>=1)return
  c.save();c.globalAlpha=1-p*p
+ c.translate(x,y);c.scale(strength,strength);c.translate(-x,-y)
  for(let j=0;j<16;j++){
   let speed=45+(j*47)%75
   oval(x+(j%2?1:-1)*(9+j*4)*p,y-speed*p*(1-p)*3,2+j%3,3+j%5,j%3?'#edffec':'#83ede2',j%2?.5:-.5)
  }
  c.beginPath();c.ellipse(x,y,12+68*p,3+11*p,0,0,2*pi);c.strokeStyle='#d2fff3';c.lineWidth=3;c.stroke();c.restore()
 }
+// A locked aim includes wind at the intended power. Only extra flight
+// time changes drift after that. Use the same endpoint for preview and points.
+let castMark=null,castResult=null
+function landingAt(mark,value,ideal,breeze,long,assist){
+ const diff=value-ideal
+ const x=Math.max(35,Math.min(934,mark.bx+breeze*diff*9))
+ const y=Math.max(110,Math.min(314,mark.by-diff*(long?106:78)))
+ const distance=Math.hypot(x-mark.tx,(y-mark.ty)*1.7)
+ const centre=distance<12?5*(assist+1):0
+ const green=Math.abs(diff)<=.120001
+ return {x,y,centre,green,score:centre+(green?10:0)}
+}
+function rodSwing(age,load,long){
+ const pull=long?1.24:.86
+ return -pull*load+(.48+pull*load)*smooth((age-.035)/.29)-.48*smooth((age-.325)/.35)
+}
+function rodFlex(age,load){
+ return (12+load*18)*Math.sin(Math.PI*smooth((age-.04)/.24))-9*Math.sin(Math.PI*smooth((age-.28)/.23))
+}
+function flightPoint(u,x,y,destX,destY,breeze,long,load){
+ const bow=u*(1-u)
+ return [x+(destX-x)*u-breeze*12*bow,y+(destY-y)*u-(long?260+95*load:105+105*load)*bow]
+}
 function playScene(ms){
  const still=motionReduced()
  let t=still?0:ms/1000,age=still?4:Math.max(0,(ms-castAt)/1000)
- let casting=phase==='swing'?-power:phase==='wait'?-launch+(.55+launch)*smooth((age-.08)/.35)-.55*smooth((age-.43)/.35):0
+ let casting=phase==='swing'?rodSwing(0,power,overhead):phase==='wait'?rodSwing(age,launch,overhead):0
  if(still)casting=0
  let fighting=phase==='fight',haul=fighting?1:0
  let u=still?2:(ms-runAt)/1000,retrieve=still?0:smooth((ms-windAt)/480)*2*pi
- let error=launch?(launch-goal)*110:0;let x=[175,480,785][spot],fx=baseX()+offset,fy=waterY()-error*.5,px=x-66+lane*.62
+ let x=[175,480,785][spot],fx=castResult?.x??(baseX()+offset),fy=castResult?.y??waterY(),px=x-66+lane*.62
  if(opening){
   c.save();c.translate(630,338);c.scale(1.36,1.36);let end=person(t,0,0,0,0,0);c.restore()
   idleFloat(630+end[0]*1.36,338+end[1]*1.36,882,267,t)
   return
  }
- let tipPos=person(t,px,352,casting,retrieve,haul)
+ let tipPos=person(t,px,352,casting,retrieve,haul,phase==='wait'?rodFlex(age,launch):0)
  let [tx,ty]=tipPos
  if(phase==='wait'||phase==='nibble'||phase==='bite'){
-  let p=smooth((age-.34)/.45),Y=fy+Math.sin(t*4)*2+(phase==='bite'?22:phase==='nibble'?6:0)
-  let X=tx+(fx-tx)*p-wind*12*p*(1-p),yy=ty+21+(Y-ty-21)*p-(overhead?385:145)*p*(1-p)
-  bend(tx,ty,(tx+X)/2+7,(ty+yy)/2+8,X,yy,1.8,'#fff8df')
-  spray(fx,fy,(age-.79)/.47)
+  const release=.245,impact=splashAt/1000
+  const p=Math.min(1,Math.max(0,(age-release)/(impact-release)))
+  const Y=fy+Math.sin(t*4)*2+(phase==='bite'?22:phase==='nibble'?6:0)
+  // Freeze the release position so the recovering rod cannot pull the float back.
+  const swing=rodSwing(release,launch,overhead),angle=-.6+swing*.67
+  const sx=px+42+swing*17+Math.sin((t-age+release)*2)*1.4+149*Math.cos(angle)
+  const sy=352-99+swing*9+149*Math.sin(angle)-rodFlex(release,launch)+55
+  const [X,yy]=age<release?[tx+3,ty+55]:flightPoint(p,sx+3,sy,fx,Y,wind,overhead,launch)
+  bend(tx,ty,(tx+X)/2+7+wind*5*p,(ty+yy)/2+8+22*p*(1-p),X,yy,1.8,'#fff8df')
+  const strength=(rig===2?1.13:.76)+launch*.27
+  spray(fx,fy,(age-impact)/.47,strength)
+  if(!still&&age>impact+.09&&age<impact+.7){
+   const r=(age-impact-.09)/.61
+   c.save();c.globalAlpha=1-r;c.strokeStyle=castResult?.centre?'#ffe078':'#d4fffa';c.lineWidth=3
+   c.beginPath();c.ellipse(fx,fy,16+r*72*strength,5+r*16,0,0,2*pi);c.stroke();c.restore()
+  }
   if(rig!==2&&phase!=='bite'){rect(X-4,yy-24,8,23,'#ff4422');rect(X-4,yy-16,8,6,'#ffffff');oval(X,yy,shape?10:5,shape?8:11,'#173c37')}
   else if(p<1)oval(X,yy,7,6,'#79442b')
   if(phase==='bite'){
@@ -1768,7 +1815,7 @@ function boxView(){
 }
 
 const optionNotes={place:['Shelter by the lily pads','Open water, farther out','Shade by the bank'],rig:['Spot tiny bites','For bigger fish','Puts food near the lake bed'],food:['Wriggly bait','Small wriggly bait','Bright yellow kernels','Floats near the surface']}
-function setup(){lane=0;lockedWaterY=null;birdRoute=null;stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
+function setup(){castMark=castResult=null;lane=0;lockedWaterY=null;birdRoute=null;stepIndex=rig<0?0:food<0?1:2;offset=wind=bearing=launch=0;
  if(adventure)target=trail[level][0]
  const tipShown=()=>adventure?missionHint:tip,clueData=fieldGuide[trail[level][0]]
  const obs=adventure?'<p id=rodObservation tabindex=-1'+(rippleSeen?'':' hidden')+'><b>Rod spotted it too.</b> '+clueData.observation+'</p>':''
@@ -1878,7 +1925,7 @@ function start(){
  if(!relaxed)b.focus({preventScroll:true})
  else if(focusCast)panel.focus({preventScroll:true})
  const castInfo=document.createElement('small')
- castInfo.id='castInfo';castInfo.textContent=spots[spot]+' · '+bait[food]+(accuracy?' · Casting +'+accuracy+' if landed':'')
+ castInfo.id='castInfo';castInfo.textContent=(castResult?.centre?'Bullseye! · ':castResult?.green?'Smooth release · ':launch<goal?'A little short · ':'A little long · ')+spots[spot]+' · '+bait[food]+(accuracy?' · Casting +'+accuracy+' if landed':'')
  if(loosePlan)castInfo.textContent+=largePortion?' · Full bellies! Be patient.':feedReward?' · Feeding +5 if landed':' · Watch where the feed settles'
  panel.append(castInfo)
  if($('surface').getBoundingClientRect?.().top<0)$('surface').scrollIntoView({block:'start'})
@@ -2256,7 +2303,12 @@ function targetRings(x,y){
 }
 function wildlife(ms){
  const still=motionReduced(),t=still?0:ms/1000,y=waterY()
- if(phase==='aim'&&!skill)targetRings(swimPlan().tx,swimPlan().ty);if(phase==='swing'&&!skill)targetRings(baseX()+offset,y)
+ if(phase==='aim'&&!skill)targetRings(swimPlan().tx,swimPlan().ty);if(phase==='swing'&&castMark&&skill<2){
+  const preview=landingAt(castMark,power,goal,wind,overhead,skill)
+  if(!skill)targetRings(castMark.tx,castMark.ty)
+  line(castMark.bx,y,preview.x,preview.y,3,'#fff7da')
+  oval(preview.x,preview.y,10,10,'#153e35');oval(preview.x,preview.y,6,6,preview.green?'#92ffc0':'#ffcf5c')
+ }
  if(birdRoute&&['wild','aim','lineup','swing','wait'].includes(phase)){
   const {dir,swans,leaving}=birdRoute, moving=leaving!==null
   const away=!moving?0:still?1:smooth((ms-leaving)/birdDrift)
@@ -2407,7 +2459,7 @@ function direction(){
  for(const [id,h,v] of [['west',-1,0],['east',1,0],['far',0,1],['near',0,-1]])$(id).onclick=()=>adjust(bearing+h,rangeStep+v)
  $('lock').onclick=()=>{
   const a=aimPoint();if(!a.ok)return
-  offset=a.bx-baseX();lockedWaterY=a.by;precision=a.d<12?5*(skill+1):0
+  castMark=a;castResult=null;offset=a.bx-baseX();lockedWaterY=a.by;precision=0
   goal=Math.max(.22,Math.min(.86,(overhead?.66:.26)+rangeStep*.028))
   swingNow()
  }
@@ -2457,23 +2509,47 @@ function guideCast(){
  if(skill!==2){oval(bx,by,11,11,ok?'#145749':'#b53722');oval(bx,by,7,7,'#ffffff')}
 }
 function swingNow(){power=0;startTime=performance.now()
-  screen('swing','<small>'+(overhead?'Overhead cast':'Gentle swing')+'</small><h2>Time your release</h2><p id=feedback>'+(relaxed?'Tap Add swing power until the marker reaches green. Then tap Release cast.':'Tap Release cast when the moving marker reaches green.')+' A green release earns 10 points.'+(precision?' Bullseye! +'+precision+' if landed.':'')+'</p><div id=zone class=meter><i id=pin></i></div>')
-  $('zone').style.background='linear-gradient(90deg,#fcd796 '+(goal*100-12)+'%,#398354 '+(goal*100-12)+'% '+(goal*100+12)+'%,#fcd796 '+(goal*100+12)+'%)'
-  if(relaxed)button('Add swing power +',()=>{power=power>=.99?0:power+.1;showPower()},'wide dark')
-  button('Release cast',()=>{
-   if(Math.abs(power-goal)>.22){
-    $('feedback').textContent=power<goal?'Too short! Build a little more swing.':'Too far! Try a smaller swing.'
-    power=0;startTime=performance.now();showPower();return
+  screen('swing','<small>'+(overhead?'Overhead cast':'Gentle swing')+' · '+weatherCopy(wind)+'</small><h2>Time your release</h2><p id=feedback>'+(relaxed?'Tap the bar or use − and +. Release in green.':'Release when the marker reaches green.')+' Green earns 10 points if landed.</p><div id=zone class=meter><i id=pin></i></div><output id=swingRead aria-live="'+(relaxed?'polite':'off')+'"></output>')
+  const low=(goal-.12)*100,high=(goal+.12)*100
+  $('zone').style.background='linear-gradient(90deg,#fcd796 '+low+'%,#398354 '+low+'% '+high+'%,#fcd796 '+high+'%)'
+  if(relaxed){
+   const trim=document.createElement('div');trim.id='swingTrim';panel.append(trim)
+   const zone=$('zone')
+   zone.style.cursor='pointer'
+   zone.onclick=e=>{
+    const box=zone.getBoundingClientRect()
+    if(!box.width)return
+    power=Math.max(0,Math.min(1,Math.round(100*(e.clientX-box.left)/box.width)/100))
+    showPower()
    }
-   launch=power;accuracy=Math.abs(power-goal)<=.12?10+precision:precision;start()
+   const adjustPower=step=>{
+    power=Math.max(0,Math.min(1,Math.round((power+step)*100)/100))
+    showPower()
+   }
+   button('− Ease back',()=>adjustPower(-.05),'',trim)
+   button('+ Add power',()=>adjustPower(.05),'dark',trim)
+  }
+  button('Release cast',()=>{
+   if(phase!=='swing'||!castMark)return
+   if(Math.abs(power-goal)>.220001){
+    const help=power<goal?'Too short! Build a little more swing.':'Too far! Try a smaller swing.'
+    if(!relaxed){power=0;startTime=performance.now()}
+    showPower();$('feedback').textContent=help;return
+   }
+   launch=power;castResult=landingAt(castMark,launch,goal,wind,overhead,skill)
+   precision=castResult.centre;accuracy=castResult.score;start()
   },'wide gold')
   button('Change setup',setup,'wide')
   showPower()
 }
 function showPower(){
- $('pin').style.left=power*99+'%'
- $('pin').textContent=Math.abs(power-goal)<=.12?'✓':''
+ const ready=Math.abs(power-goal)<=.120001
+ $('pin').style.left=power*100+'%'
+ $('pin').textContent=ready?'✓':''
  $('pin').style.color='white'
+ const label=Math.round(power*100)+'% · '+(ready?'Release now!':power<goal?'More power':'Less power')
+ if($('swingRead').textContent!==label)$('swingRead').textContent=label
+ if(relaxed)$('feedback').textContent='Tap the bar or use − and +. Release in green for 10 points if landed.'
 }
 let dragLevel=1,loadNow=50,side=0,driftFrom=0,driftTime=0,netLane=0
 function positionAt(t){
