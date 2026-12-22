@@ -4,7 +4,7 @@ First Cast is a junior angling game set at an illustrated St James’ Lake. Its 
 
 ## Install on WordPress
 
-1. Download [bac-lake-game-14.31.0.zip](release/bac-lake-game-14.31.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
+1. Download [bac-lake-game-14.32.0.zip](release/bac-lake-game-14.32.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**. Upload the file and activate **BAC Junior Angling – First Cast**. If updating an existing install, choose to replace it.
 3. Add `[bac_first_cast]` to a Shortcode block on your game page, or leave it in place if the game is already embedded. In Elementor, use the Shortcode widget.
 
@@ -29,6 +29,10 @@ From **Other ways to play → Lake Legends**, choose a fictional fish trail in P
 ## Junior Fishing Academy
 
 Open **Other ways to play → Junior Fishing Academy** to see your next skill. Ten ranks use evidence from actual casts, Beat the Bite, Lake Detectives, safe fish releases and Adventure. Existing fish cards, clean retrieves and Adventure completion count towards the relevant ranks. Earn all ten to print an optional in-game nickname certificate. Academy records stay with the local passport.
+
+## Explore the Lake
+
+Visit Lily Pad Bay, Open Water and Willow Bank under **Other ways to play → Explore the lake**. Each stop has two fish signs to identify and save in your field notes. Start a Practice cast for an observed fish at that spot; you still choose tackle and bait. The tour has no timer or score and does not change Adventure progress.
 
 ## Run the source locally
 
