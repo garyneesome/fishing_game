@@ -951,7 +951,7 @@ html.short-play #setupSheet #panel:has(#group0.active)>#dailySetup{display:block
 <fieldset id=wardrobeAccessoriesField><legend><label for=wardrobeExtra>Accessory</label></legend><select id=wardrobeExtra></select></fieldset>
 </div>
 <p>Free choices. Your shop purchases stay saved. Looks don’t change fishing ability.</p>
-<button type=button class="wide gold" id=wardrobeSave>Save my look</button><p id=wardrobeStatus role=status></p>
+<p>Each angler keeps their own look on this device.</p><button type=button class="wide gold" id=wardrobeSave>Save changes</button>
 </div>
 </dialog><dialog id=familyLab aria-labelledby=familyTitle>
 <div id=familyHead><h2 id=familyTitle>Family Challenge</h2><button type=button id=familyClose>Close</button></div>
@@ -1515,7 +1515,9 @@ const avatarJackets=[['Shop jacket or original',null],['Moss green','#73a25d'],[
 const avatarHair=['Angler’s original','Short crop','Curls','Ponytail']
 const avatarExtras=['Angler’s original','Round glasses','Square glasses','Striped scarf','None']
 let avatarPreview=null
-function avatarStyle(){return avatarPreview||recordBook.avatar||[fisher,0,0,0]}
+function validAngler(i){return Number.isInteger(i)&&i>=0&&i<crew.length}
+function savedAvatar(i){return recordBook.avatars[i]||[i,0,0,0]}
+function avatarStyle(){return avatarPreview||savedAvatar(fisher)}
 function validAvatar(a){
  const max=[crew.length,avatarHair.length,avatarJackets.length,avatarExtras.length]
  return Array.isArray(a)&&a.length===4&&a.every((v,i)=>Number.isInteger(v)&&v>=0&&v<max[i])?a.slice():null
@@ -2545,7 +2547,7 @@ $('boutique').addEventListener('close',()=>{
 })
 
 function blankPass(){
- return {owned:0,avatar:null,academy:0,explore:0,wildNotes:0,daily:[],kits:[null,null,null],look:Array(6).fill(0),legends:Array(5).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
+ return {owned:0,selectedAngler:null,avatars:crew.map(()=>null),academy:0,explore:0,wildNotes:0,daily:[],kits:[null,null,null],look:Array(6).fill(0),legends:Array(5).fill(0),secrets:Array(6).fill(0),counts:Array(6).fill(0),best:Array(6).fill(0),adventure:0,free:0,clean:0,quiz:0,perfect:0,completed:0,date:0}
 }
 function loadPass(){
  const data=blankPass()
@@ -2554,7 +2556,11 @@ function loadPass(){
   const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e13
   for(const key of Object.keys(data)){
    let x=value[key]
-   if(key==='avatar'){data.avatar=validAvatar(x);continue}
+   if(key==='selectedAngler'){if(validAngler(x))data.selectedAngler=x;continue}
+   if(key==='avatars'){
+    if(Array.isArray(x))data.avatars=data.avatars.map((_,i)=>x[i]?.[0]===i?validAvatar(x[i]):null)
+    continue
+   }
    if(key==='daily'){
     if(Array.isArray(x))data.daily=[...new Set(x.filter(v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)))].sort().slice(-366)
     continue
@@ -2568,6 +2574,11 @@ function loadPass(){
     continue
    }
    if(Array.isArray(data[key])?Array.isArray(x)&&x.length===data[key].length&&x.every(valid):valid(x))data[key]=x
+  }
+  // The old wardrobe held only one look. Keep it with the last selected angler.
+  if(!Array.isArray(value.avatars)){
+   const legacy=validAvatar(value.avatar)
+   if(legacy){data.avatars[legacy[0]]=legacy;data.selectedAngler??=legacy[0]}
   }
  }catch{}
  data.academy&=127;data.explore&=63;data.wildNotes&=63
@@ -3561,9 +3572,11 @@ function repaintCrew(){
   c.clearRect(0,0,art.width,art.height);c.save();c.translate(90,108);c.scale(1.53,1.53);face(1);c.restore();c=old;fisher=who
  })
 }
-function saveAvatarChoice(style){
+function saveAvatarChoice(i,styles=[]){
  const d=persistent?loadPass():recordBook
- d.avatar=style.slice();recordBook=d;savePass()
+ d.selectedAngler=i
+ for(const style of styles){const look=validAvatar(style);if(look)d.avatars[look[0]]=look}
+ recordBook=d;savePass()
 }
 function titleScreen(){
  opening=true
@@ -3572,11 +3585,11 @@ function titleScreen(){
  $('welcome').hidden=false;$('intro').hidden=false;$('otherModes').open=false
  $('crew').replaceChildren()
  crew.forEach((person,i)=>{
-  let b=button(person[0],()=>{const style=avatarStyle().slice();style[0]=i;saveAvatarChoice(style);chooseFisher(i)},'',$('crew')),art=document.createElement('canvas')
+  let b=button(person[0],()=>{saveAvatarChoice(i);chooseFisher(i)},'',$('crew')),art=document.createElement('canvas')
   art.width=190;art.height=172;let old=c;c=art.getContext('2d');c.save()
   c.translate(90,108);c.scale(1.53,1.53);fisher=i;face(1);c.restore();c=old;b.prepend(art)
  })
- festiveSince=performance.now();weatherUI();refreshWelcome();chooseFisher(recordBook.avatar?.[0]??readAdventure()?.saved.fisher??0)
+ festiveSince=performance.now();weatherUI();refreshWelcome();chooseFisher(recordBook.selectedAngler??readAdventure()?.saved.fisher??0)
 }
 function beginTrip(a,checkpoint=null,match=false,practiceFish=null,legendIndex=-1,scouted=false,challenge=null){
  const fromTitle=opening
@@ -3586,7 +3599,7 @@ function beginTrip(a,checkpoint=null,match=false,practiceFish=null,legendIndex=-
  storageLost=false;reset(false)
  if(a&&checkpoint){
   const d=checkpoint.saved
-  if(!fromTitle)fisher=recordBook.avatar?.[0]??d.fisher
+  if(!fromTitle)fisher=recordBook.selectedAngler??d.fisher
   level=d.mission;points=d.points;casts=d.casts;rounds=d.rounds;trophies=d.trophies.slice()
   used=adventureQuestions.slice(0,level)
   for(let k=0;k<level;k++)bag[trail[k][0]]=1
@@ -4180,13 +4193,13 @@ function canCustomise(){
 }
 ;(()=>{
  const lab=$('wardrobeLab'),canvas=$('wardrobeCanvas')
- let draft,source
+ let draft,edits,source
  const choices=[['wardrobeHair',avatarHair,1],['wardrobeJacket',avatarJackets.map(v=>v[0]),2],['wardrobeExtra',avatarExtras,3]]
  for(const [id,list,pos] of choices){
   list.forEach((name,i)=>{const o=document.createElement('option');o.value=i;o.textContent=name;$(id).append(o)})
-  $(id).onchange=e=>{draft[pos]=Number(e.target.value);preview()}
+  $(id).onchange=e=>{draft[pos]=Number(e.target.value);edits.set(draft[0],draft);preview()}
  }
- crew.forEach(([name],i)=>button(name,()=>{draft[0]=i;preview()},'',$('wardrobePeople')))
+ crew.forEach(([name],i)=>button(name,()=>{draft=edits.get(i)||savedAvatar(i).slice();preview()},'',$('wardrobePeople')))
  function preview(){
   const old=c,who=fisher
   try{
@@ -4207,8 +4220,7 @@ function canCustomise(){
  function openWardrobe(trigger){
   if(!canCustomise()||lab.open)return
   source=gameMenu.open?menuToggle:trigger;closeGameMenu(false)
-  draft=avatarStyle().slice();draft[0]=fisher
-  $('wardrobeStatus').textContent=''
+  edits=new Map();draft=savedAvatar(fisher).slice()
   preview();lab.showModal();frame();lab.scrollTop=0;$('wardrobeClose').focus({preventScroll:true})
  }
  $('wardrobeStart').onclick=()=>openWardrobe($('wardrobeStart'))
@@ -4216,10 +4228,10 @@ function canCustomise(){
  $('wardrobeClose').onclick=()=>lab.close()
  $('wardrobeSave').onclick=()=>{
   if(!lab.open||!canCustomise()||!validAvatar(draft))return
-  saveAvatarChoice(draft);chooseFisher(draft[0]);repaintCrew();lab.close()
+  saveAvatarChoice(draft[0],edits.values());chooseFisher(draft[0]);repaintCrew();lab.close()
   if(!persistent&&opening)$('welcomeNote').textContent='Look changed for this visit. This browser could not save it.'
  }
- lab.addEventListener('close',()=>{source?.focus({preventScroll:true});draft=null})
+ lab.addEventListener('close',()=>{source?.focus({preventScroll:true});draft=null;edits=null})
  for(const host of new Set([window,screenWindow,visual].filter(Boolean))){host.addEventListener('resize',frame);host.addEventListener('scroll',frame,{passive:true})}
 })()
 // Friendly pass-and-play: equal paired turns, no purchases, accounts, or solo rewards.
