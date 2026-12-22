@@ -712,13 +712,41 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
  #biteLab svg{float:left;width:44%;margin:0 14px 6px 0}
  #biteLab #biteHint{width:50%}
 }
+
+#detect{width:min(94vw,480px);max-height:92dvh;margin:auto;overflow:auto;padding:0;border:0;border-radius:22px;background:#fffbed;color:#123f35}
+#detect::backdrop{background:#051e29c7}
+#detect header{display:flex;justify-content:space-between;background:#103e36;color:#fffbed;padding:10px 14px}
+#detect h2{font-size:clamp(20px,5vw,26px)}
+#detectBody{padding:14px}
+#detectHero{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:linear-gradient(140deg,#b8efe2,#73bdb2);color:#07362f}
+#detectHero canvas{width:42%;height:auto;max-height:none;flex:none}
+#detectHero strong{font:bold 20px Georgia;display:block}
+#detectHero small{letter-spacing:1px}
+#detectClue{margin:12px 0;font-size:17px;font-weight:650}
+#detectOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#detectOptions button{padding:8px 4px;overflow-wrap:anywhere;font-size:15px;min-height:48px}
+#detectOptions button:only-child,#detectOptions button:nth-child(3):last-child{grid-column:1/-1}
+#detectOptions .gearArt{display:block;width:52px;margin:0 auto 4px}
+#detectOptions .gearArt svg{width:100%;height:auto}
+#detectOptions button:disabled{opacity:.58;text-decoration:line-through}
+#detectTip{margin-top:10px;padding:10px 12px;background:#ffedbc;border-radius:12px;font-size:15px}
+#detectTip:empty{display:none}
+#detectOptions .launchKit{background:#ffcf55;color:#103e36}
+#detectKit{font-size:14px;font-weight:700;margin-top:8px}
+@media(max-height:490px) and (min-width:620px){
+ #detect{width:min(95vw,800px)}
+ #detectBody{display:grid;grid-template-columns:2fr 3fr;gap:8px 16px}
+ #detectOptions{grid-column:2;grid-row:1/4;align-content:center}
+ #detectTip{grid-column:1/-1;margin:0}
+ #detectClue,#detectKit{margin:0}
+}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
 <div class=offerActions><button id=offerAccept class=gold type=button>Go fullscreen</button><button id=offerDecline type=button>Stay on this page</button></div>
 </dialog><button id=menuToggle hidden aria-haspopup=dialog aria-expanded=false aria-controls=gameMenu>Menu ▾</button><dialog id=gameMenu aria-labelledby=menuTitle><div class=menuHead><strong id=menuTitle>First Cast menu</strong><button id=closeGameMenu>Close</button></div><div class=menuActions id=menuActions><button id=focusExit>Exit full screen</button><button id=menuExpand>Full screen</button></div><div id=menuContents></div></dialog><div id=game><div id=gameChrome><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section></div><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span><button id=full hidden>Full screen</button></div>
 <div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
-<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=biteStart class=wide>Beat the Bite<span class=modeDesc>Can you outsmart a cheeky perch? Watch the float for five rounds.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=shopStart>Tackle shop</button><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
+<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=detectStart class=wide>Lake Detectives<span class=modeDesc>Follow three clues, pack your kit and try it on the lake.</span></button><button id=biteStart class=wide>Beat the Bite<span class=modeDesc>Can you outsmart a cheeky perch? Watch the float for five rounds.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=shopStart>Tackle shop</button><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
 <div id=gameExtras><footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button id=change>Home &amp; change angler</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
 <details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div></div><section id=passport hidden>
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
@@ -757,6 +785,10 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
 <p class=ribbon>READ THE WATER &nbsp; · &nbsp; RESPECT THE FISH &nbsp; · &nbsp; KEEP LEARNING</p>
 </article>
 
+<dialog id=detect aria-labelledby=detectHeading>
+<header><h2 id=detectHeading>Lake Detectives</h2><button id=detectClose>Close</button></header>
+<div id=detectBody><div id=detectHero></div><div id=detectKit></div>
+<p id=detectClue tabindex=-1></p><div id=detectOptions></div><p id=detectTip role=status></p></div></dialog>
 <dialog id=biteLab aria-labelledby=biteHeading>
 <header><h2 id=biteHeading>Beat the Bite</h2><button id=biteClose>Close</button></header>
 <span id=biteScore></span><div id=biteTrack aria-hidden=true></div>
@@ -2727,7 +2759,7 @@ function titleScreen(){
  })
  festiveSince=performance.now();weatherUI();refreshWelcome();chooseFisher(readAdventure()?.saved.fisher??0)
 }
-function beginTrip(a,checkpoint=null,match=false){
+function beginTrip(a,checkpoint=null,match=false,practiceFish=null){
  const fromTitle=opening
  opening=false;derby=!a&&match;adventure=a;relaxed=true
  $('game').className='';syncFullscreen();$('welcome').hidden=true;$('intro').hidden=true;$('gameSettings').open=false
@@ -2740,7 +2772,11 @@ function beginTrip(a,checkpoint=null,match=false){
   used=adventureQuestions.slice(0,level)
   for(let k=0;k<level;k++)bag[trail[k][0]]=1
  }else if(a){writeAdventure(0,true)}
- setup();showStep(0,true)
+ if(!a&&!match&&practiceFish!==null){
+  target=practiceFish
+  ;[,spot,rig,food]=fish[target]
+ }
+ setup();showStep(practiceFish===null?0:2,true)
  if(fromTitle)maybeOfferFullscreen()
 }
 $('begin').onclick=()=>startOrResume()
@@ -3083,5 +3119,60 @@ setup();titleScreen()
  }
  $('biteClose').onclick=()=>lab.close()
  lab.addEventListener('close',stop)
+})()
+
+;(()=>{
+ const lab=$('detect'),options=$('detectOptions'),tipBox=$('detectTip'),clue=$('detectClue')
+ const trails=[
+  ['Tiny bubbles are rising beside floating leaves. Where would you look?', 'This powerful fish can dive back into the stems. Which float gives you more control?', 'Try a bright yellow grain just clear of the pads.'],
+  ['A shoal is stirring up silt well out from the bank. Where is the lake bed far below the surface?', 'How could you deliver a little food right down to the lake bed?', 'Pick a few tiny wriggling larvae for the hook.'],
+  ['Little fish scatter beneath long, drooping branches. Where is the hunter hiding?', 'Which float will show even a small twitch?', 'Try one long wriggler you might find digging in the garden.'],
+  ['Little mouths dimple the surface beside flat green pads. Where should you look?', 'The fish are feeding near the top. Which sensitive float could you set shallow?', 'Which bait can you pinch into a fluffy flake?'],
+  ['Silver fish flash in open water far from the plants. Where would you try?', 'A delicate bite barely moves the tip. Which float will show it best?', 'Try one tiny fly larva from the bait tub.'],
+  ['A golden back rolls in the shade of trailing branches. Where is it? Stay clear of snags.', 'A big fish could pull hard. Which float setup suits a powerful run?', 'Choose a sweet yellow kernel that stands out on the bottom.']
+ ]
+ const lists=[spots,rigs,bait],types=['place','rig','food'],titles=['Find the spot','Choose tackle','Pick bait']
+ let order=[],id,step,stars,missed
+ function nextCase(){
+  if(!order.length){
+   order=fish.map((_,i)=>i)
+   for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+   if(order.at(-1)===id)order.unshift(order.pop())
+  }
+  id=order.pop();step=stars=0
+  const name=document.createElement('div')
+  name.innerHTML='<small>Find the '+fish[id][0]+'</small><strong>'+club[id][0]+'</strong>'
+  $('detectHero').replaceChildren(portrait(id),name)
+  renderCase()
+ }
+ function renderCase(){
+  missed=false;options.replaceChildren();tipBox.textContent=''
+  $('detectKit').textContent=lists.slice(0,step).map((list,i)=>list[fish[id][i+1]]).join('  ·  ')
+  if(step===3){
+   clue.textContent='Case solved! '+stars+' of 3 on the first try. '+fish[id][4]
+   tipBox.textContent='“'+club[id][3]+'” This is one setup to try. Real fish can surprise you!'
+   button('Try this cast',()=>{lab.close();beginTrip(false,null,false,id)},'launchKit',options)
+   button('Next fish',nextCase,'',options)
+  }else{
+   clue.textContent=(step+1)+' / 3 · '+titles[step]+' — '+trails[id][step]
+   const kind=types[step],correct=fish[id][step+1]
+   lists[step].forEach((label,i)=>{
+    const b=button(label,()=>{
+     if(i!==correct){
+      missed=true;b.disabled=true
+      tipBox.textContent='“Nice try, detective!” '+label+' — '+optionNotes[kind][i]+'. Look for this clue instead — '+optionNotes[kind][correct]+'.'
+      options.querySelector('button:enabled').focus()
+      return
+     }
+     if(!missed)stars++
+     ding(550+step*110);step++;renderCase()
+    },'',options)
+    if(step)illustrate(b,kind,i)
+   })
+  }
+  clue.focus();lab.scrollTop=0
+ }
+ $('detectStart').onclick=()=>{lab.showModal();nextCase()}
+ $('detectClose').onclick=()=>lab.close()
 })()
 </script></html>
