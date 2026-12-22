@@ -4,7 +4,7 @@ First Cast is a junior angling game set at an illustrated St James’ Lake. Its 
 
 ## Install on WordPress
 
-1. Download [bac-lake-game-14.38.0.zip](release/bac-lake-game-14.38.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
+1. Download [bac-lake-game-14.39.0.zip](release/bac-lake-game-14.39.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**. Upload the file and activate **BAC Junior Angling – First Cast**. If updating an existing install, choose to replace it.
 3. Add `[bac_first_cast]` to a Shortcode block on your game page, or leave it in place if the game is already embedded. In Elementor, use the Shortcode widget.
 
@@ -49,6 +49,12 @@ From **Other ways to play → Daily challenge**, try a rotating task for the loc
 ## Angler wardrobe
 
 Use **Customise angler** on the start screen or in **Game settings** between casts. Choose from five anglers, free hairstyles, jacket colours and accessories with a live preview. Saving does not restart a trip or spend coins. Choose the shop jacket option to show a previously equipped jacket again.
+
+## Family Challenge and certificates
+
+Choose **Other ways to play → Family Challenge**. Two players share one device and alternate three casts each. Both get the same three fish, locations and conditions, with no timer. Score for safely returning fish, with small aiming, release and retrieve bonuses. Nicknames and scores are session-only and don’t alter solo progress. Print a joint keepsake after the match.
+
+The passport’s **Achievement certificates** section also lets you choose a personalised Adventure, Academy or Lake Legends award. Names are used for printing only.
 
 ## Run the source locally
 

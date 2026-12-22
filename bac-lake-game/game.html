@@ -877,13 +877,30 @@ html.short-play #setupSheet #panel:has(#group0.active)>#dailySetup{display:block
 #wardrobeSave{width:100%;background:#ffd569;color:#1b3b30;border-color:#b88c3c}
 #wardrobeSave:hover{background:#ffdf8b}
 @media(max-width:500px){#wardrobeOptions{grid-template-columns:1fr 1fr}#wardrobeAccessoriesField{grid-column:1/-1}#wardrobePeople button{font-size:12px}}
+#awardType{display:block;width:min(100%,380px);min-height:44px;margin:5px 0;font:inherit}
+#familyLab{position:fixed;inset:var(--family-top,50%) auto auto 50%;transform:translate(-50%,-50%);width:min(450px,calc(100% - 18px));max-width:none;max-height:var(--family-height,calc(100dvh - 18px));margin:0;padding:0;border:1px solid #adc7b7;border-radius:16px;background:#fffdf4;color:#123f35;overflow:auto}
+#familyLab::backdrop{background:#08272288}
+#familyHead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#17483d;color:#fff9e1;padding:6px 11px}
+#familyHead h2{font:700 clamp(19px,4.3vw,23px) Georgia,serif;margin:0}
+#familyHead button,#familyGo{min-height:44px}
+#familyForm{padding:10px 12px}
+#familyForm p{margin:3px 0 8px;text-wrap:pretty}
+#familyNames{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#familyNames label{font-size:13px;font-weight:750}
+#familyNames input{display:block;width:100%;min-height:44px;padding:6px 8px;border:1px solid #b2c6b8;border-radius:8px;font:inherit;background:white}
+#familyGo{margin-top:9px;background:#ffd66b;color:#183f33;border-color:#c49841}
+#familyTotals{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;list-style:none;margin:4px 0 7px}
+#familyTotals li{padding:5px 8px;border:1px solid #bdd1bd;border-radius:9px;background:#eef4e7;overflow-wrap:anywhere}
+#familyTotals b{display:block}
+#familyNext{min-height:44px}
+@media print{body.awarding #familyLab{display:none!important}#certificate[data-award=family] #recipient{font-size:25pt;overflow-wrap:anywhere}}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>Give the lake more room on your screen. You can leave fullscreen from the game menu.</p>
 <div class=offerActions><button id=offerAccept class=gold type=button>Go fullscreen</button><button id=offerDecline type=button>Stay on this page</button></div>
 </dialog><button id=menuToggle hidden aria-haspopup=dialog aria-expanded=false aria-controls=gameMenu>Menu ▾</button><dialog id=gameMenu aria-labelledby=menuTitle><div class=menuHead><strong id=menuTitle>First Cast menu</strong><button id=closeGameMenu>Close</button></div><div class=menuActions id=menuActions><button id=focusExit>Exit full screen</button><button id=menuExpand>Full screen</button></div><div id=menuContents></div></dialog><div id=game><div id=gameChrome><header><div><small>Brackley Angling Club</small><h1>First Cast</h1></div><div id=score>★ 0</div><button id=sound>Sound off</button><button id=help aria-controls=guide aria-expanded=false>How to play</button></header><nav aria-label="Choose game"><button id=adventure>Adventure</button><button id=classic>Practice</button><button id=openPass>My passport</button><button id=cup>Junior Cup</button></nav><section hidden id=board><div class=row><small>Junior Cup · Live weights</small><b id=watch></b></div><div id=standings></div><div id=news></div></section><section id=trail></section></div><div id=weatherBand aria-label="Game weather"><span id=lakeWeather></span><span id=lakeWind></span><button id=full hidden>Full screen</button></div>
 <div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
-<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><button type=button id=wardrobeStart>Customise angler</button><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=detectStart class=wide>Lake Detectives<span class=modeDesc>Follow three clues, pack your kit and try it on the lake.</span></button><button id=dailyOpen class=wide>Daily challenge<span class=modeDesc>A fresh fishing goal. Play at your own pace.</span></button><button id=exploreStart class=wide>Explore the lake<span class=modeDesc>Visit three habitats and spot six signs of fish.</span></button><button id=academyStart class=wide>Junior Fishing Academy<span class=modeDesc>Ten skills to learn, one suggested lesson at a time.</span></button><details id=legendMenu><summary>Lake Legends · optional challenges</summary><div id=legendChoices></div></details><button id=biteStart class=wide>Beat the Bite<span class=modeDesc>Can you outsmart a cheeky perch? Watch the float for five rounds.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=shopStart>Tackle shop</button><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
+<div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><button type=button id=wardrobeStart>Customise angler</button><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=detectStart class=wide>Lake Detectives<span class=modeDesc>Follow three clues, pack your kit and try it on the lake.</span></button><button id=familyOpen class=wide>Family Challenge<span class=modeDesc>Take turns fishing together on this device.</span></button><button id=dailyOpen class=wide>Daily challenge<span class=modeDesc>A fresh fishing goal. Play at your own pace.</span></button><button id=exploreStart class=wide>Explore the lake<span class=modeDesc>Visit three habitats and spot six signs of fish.</span></button><button id=academyStart class=wide>Junior Fishing Academy<span class=modeDesc>Ten skills to learn, one suggested lesson at a time.</span></button><details id=legendMenu><summary>Lake Legends · optional challenges</summary><div id=legendChoices></div></details><button id=biteStart class=wide>Beat the Bite<span class=modeDesc>Can you outsmart a cheeky perch? Watch the float for five rounds.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=shopStart>Tackle shop</button><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
 <div id=gameExtras><footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button type=button id=wardrobePlay>Customise angler</button><button id=change>Back to start screen</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
 <details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Relaxed mode lets you build the swing with taps. Fast mode adds a moving marker and a three-second bite window.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div></div><section id=passport hidden>
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
@@ -891,7 +908,8 @@ html.short-play #setupSheet #panel:has(#group0.active)>#dailySetup{display:block
 <button id=academyBook class="wide">View Academy progress</button><button id=shopBook class="wide gold">Visit the tackle shop</button><div id=totals></div>
 <p id=storage></p><p id=exploreBook></p><p id=kitBook></p><p id=dailyBook></p>
 <div id=awardBox tabindex=-1>
-<h2>Junior Angler certificate</h2>
+<h2>Achievement certificates</h2><label for=awardType>Choose a certificate</label>
+<select id=awardType><option value=adventure>Junior Angler · Adventure</option><option value=master>Junior Master Angler · Academy</option><option value=legends>Lake Legends Collector</option></select>
 <p id=awardInfo>Complete all six Adventure missions to unlock your certificate.</p>
 <div id=personalise hidden><label for=nickname>First name or nickname (optional)</label>
 <input id=nickname type=text maxlength=24 autocomplete=off spellcheck=false placeholder="Junior Angler">
@@ -935,6 +953,14 @@ html.short-play #setupSheet #panel:has(#group0.active)>#dailySetup{display:block
 <p>Free choices. Your shop purchases stay saved. Looks don’t change fishing ability.</p>
 <button type=button class="wide gold" id=wardrobeSave>Save my look</button><p id=wardrobeStatus role=status></p>
 </div>
+</dialog><dialog id=familyLab aria-labelledby=familyTitle>
+<div id=familyHead><h2 id=familyTitle>Family Challenge</h2><button type=button id=familyClose>Close</button></div>
+<form id=familyForm>
+<p>Take turns on this device. You each get three casts, with the same fish, lake spots and conditions. No timer.</p>
+<div id=familyNames><label>Player 1 nickname <input id=familyOne maxlength=18 autocomplete=off placeholder="Player 1"></label><label>Player 2 nickname <input id=familyTwo maxlength=18 autocomplete=off placeholder="Player 2"></label></div>
+<button type=submit class="wide gold" id=familyGo>Start Family Challenge</button>
+<p><small>Nicknames stay in this match. Solo progress and coins don’t change.</small></p>
+</form>
 </dialog><dialog id=dailyLab aria-labelledby=dailyTitle>
 <div id=dailyHead><h2 id=dailyTitle>Daily challenge</h2><button type=button id=dailyClose>Close</button></div>
 <div id=dailyContents>
@@ -1035,7 +1061,7 @@ const remarks={
  joke:['I swim for a living. It pays in scales!','Why so quiet? Catfish got your tongue?','I’ve got fins. What’s your superpower?','I blew that bubble just for you!','I’m training for the fin-als!','I’m a bit of a big fish round here.']
 }
 let chat=true,actor=0,quip=0,blinkAt=0,saidAt=0,seen={},lastLine=''
-let dailyRun=null,adventure=true,level=0,trophies=[],tries=0,cleanReel=true
+let dailyRun=null,familyMatch=null,adventure=true,level=0,trophies=[],tries=0,cleanReel=true
 const trail=[
  [3,'Breakfast at the lilies','Still morning','Look for tiny rings where fish sip food from the surface.','Peg map','Marks the best spot for this mission.'],
  [2,'The striped ambush','Bright sunshine','Look for cover along the shady bank. Keep your cast clear of branches.','Rig guide','Highlights the tackle that fits your target.'],
@@ -1117,7 +1143,7 @@ function pathBar(){
  }).join('')+'</div>'
 }
 function mode(a,m=false){
- if(a===adventure&&derby===m&&!legendHuntActive()&&!dailyRun)return
+ if(a===adventure&&derby===m&&!legendHuntActive()&&!dailyRun&&!familyMatch)return
  if(casts&&phase!=='end'&&!confirm(adventure?'Switch games? Your completed Adventure missions stay saved.':'Switch games and leave this trip?'))return
  if(a){const prior=readAdventure();beginTrip(true,prior);return}
  beginTrip(false,null,m)
@@ -1987,7 +2013,7 @@ const practicePresets=[
  {name:'Cool evening',tag:'9°C · dusk · light breeze',wind:1,start:640,nibble:520,depth:{2:2,3:1,4:2},hint:'Fish take longer to investigate. Some are feeding deeper than usual.',shade:'#5e527468'}
 ]
 let practicePreset=0
-const canPickConditions=()=>!opening&&!adventure&&!derby&&!legendHuntActive()
+const canPickConditions=()=>!opening&&!adventure&&!derby&&!legendHuntActive()&&!familyMatch
 function activeConditions(){return canPickConditions()&&practicePreset?practicePresets[practicePreset]:null}
 function feedingBand(i){
  const d=activeConditions()
@@ -2154,10 +2180,16 @@ function setup(){baitStolenAt=null;castMark=castResult=null;lane=0;lockedWaterY=
  if(adventure)target=trail[level][0]
  else if(legendHuntActive())target=legends[legendHunt].fish
  else if(dailyRun)target=dailyRun.goal.fish
+ else if(familyMatch)target=familyFish[familyRound()]
  const tipShown=()=>adventure?missionHint:tip,clueData=fieldGuide[trail[level][0]]
  const obs=adventure?'<p id=rodObservation tabindex=-1'+(rippleSeen?'':' hidden')+'><b>Rod spotted it too.</b> '+clueData.observation+'</p>':''
- const heading=adventure?'<small>Attempt '+(tries+1)+'</small><h2>Catch '+nameOf(target)+'</h2><p>'+trail[level][3]+'</p><div id=equipment></div>':'<div class=row><b class=label>'+(dailyRun?'Daily attempt '+(casts+1):'Cast '+(casts+1)+' of 6')+'</b><label>Target <select id=target>'+fish.map((f,i)=>'<option '+(i===target?'selected':'')+'>'+f[0]+'</option>').join('')+'</select></label></div>'
+ const heading=adventure?'<small>Attempt '+(tries+1)+'</small><h2>Catch '+nameOf(target)+'</h2><p>'+trail[level][3]+'</p><div id=equipment></div>':'<div class=row><b class=label>'+(familyMatch?'Family Challenge · Round '+(1+familyRound()):dailyRun?'Daily attempt '+(casts+1):'Cast '+(casts+1)+' of 6')+'</b><label>Target <select id=target>'+fish.map((f,i)=>'<option '+(i===target?'selected':'')+'>'+f[0]+'</option>').join('')+'</select></label></div>'
  screen('setup',heading+obs+'<p id=hint></p><div id=steps><button id=step0>1 · Spot<span id=choice0></span></button><button id=step1>2 · Tackle<span id=choice1></span></button><button id=step2>3 · Bait<span id=choice2></span></button></div><div id=group0 class=stepBody><h3 tabindex="-1">1. Where will you fish?</h3><p id=spotHelp>Pick a card below the map, then choose your tackle.</p><div id=spotMap aria-hidden=true></div><div class=options id=place role=group aria-label="Fishing spots" aria-describedby=spotHelp></div></div><div id=group1 class=stepBody><h3 tabindex="-1">2. Choose your tackle</h3><p>A float bobs when a fish bites. With a feeder, watch the rod tip instead.</p><div class=options id=rig></div></div><div id=group2 class=stepBody><h3 tabindex="-1">3. Pick your bait</h3><p>Bait is what the fish tries to eat. Use the fish clue if you’re not sure.</p><div class=options id=food></div></div><button id=compactNext class="wide gold"></button><details id=box hidden><summary id=boxTitle></summary><div id=workbench><div><b class=label>Under the water</b><div id=kitPreview></div><div id=readyRig></div><p id=kitAdvice role=status></p><button id=autoKit>Let Rod set it up</button></div><div><b>Barbless hook size</b><div class=options id=hookPick></div><div id=floatSection><b>Float body</b><div class=options id=floatPick></div><b id=depthHeading tabindex=-1>Bait depth</b><div class=options id=layerPick></div><button type=button id=retryDepthCast class="wide gold" hidden>Get ready to cast again →</button><p class=safety>Higher numbers mean smaller hooks in this range. These are game examples. Ask an adult to help with real hooks and check local rules.</p></div></div></details>')
+ if(familyMatch){
+  const clue=document.createElement('p');clue.className='note'
+  clue.textContent=familyMatch.names[familyMatch.turn%2]+' is fishing for '+fish[target][0].toLowerCase()+'.'
+  $('steps').before(clue);$('target').disabled=true
+ }
  if(dailyRun){
   const clue=document.createElement('p');clue.id='dailySetup'
   clue.textContent=dailyRun.goal.name+' · '+dailyRun.goal.hint
@@ -2211,7 +2243,7 @@ function setup(){baitStolenAt=null;castMark=castResult=null;lane=0;lockedWaterY=
  const clue=button(tipShown()?'Hide fish clue':'Show fish clue',()=>{if(adventure)missionHint=!missionHint;else tip=!tip;miss='';clue.textContent=tipShown()?'Hide fish clue':'Show fish clue';clue.setAttribute('aria-expanded',tipShown());refresh()},'',row)
  clue.setAttribute('aria-controls','hint');clue.setAttribute('aria-expanded',tipShown());
  const pace=button(relaxed?'Bite timer: off':'Bite timer: on',()=>{relaxed=!relaxed;pace.textContent=relaxed?'Bite timer: off':'Bite timer: on';pace.setAttribute('aria-pressed',!relaxed);paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.'},'',row)
- pace.setAttribute('aria-pressed',!relaxed);pace.setAttribute('aria-describedby','paceHelp');
+ pace.setAttribute('aria-pressed',!relaxed);pace.setAttribute('aria-describedby','paceHelp');pace.hidden=Boolean(familyMatch);
  const paceHelp=document.createElement('small');paceHelp.id='paceHelp';paceHelp.style.cssText='display:block;text-transform:none;letter-spacing:0;margin-top:4px';paceHelp.textContent=relaxed?'Take your time lifting the rod.':'Fast mode: release from a moving meter and lift within 3 seconds.';panel.append(paceHelp);addConditionsPicker(updateClue);refreshPersonal=addPersonalBox(refresh);refresh()
 }
 const biteIcons={
@@ -2268,7 +2300,7 @@ const secrets=[
  ['The double-figure club','Return a mirror carp with a mistake-free retrieve.','Your simulated catch weighed 12 lb (about 5.44 kg). Double figures here means at least 10 lb.']
 ]
 function discovery(){
- if(dailyRun||adventure||derby||caught!==target||fish[target][1]!==spot||fish[target][2]!==rig||fish[target][3]!==food)return 0
+ if(familyMatch||dailyRun||adventure||derby||caught!==target||fish[target][1]!==spot||fish[target][2]!==rig||fish[target][3]!==food)return 0
  if(legendHuntActive()){
   const story=legends[legendHunt]
   return caught===story.fish&&legendMatches(castResult,loosePlan,largePortion,legendHunt,manual,rigDepth())?legendHunt+3:0
@@ -2316,7 +2348,7 @@ function start(){
  baitStolenAt=null
  const match=f=>Number(f[1]===spot)+Number(f[2]===rig)+Number(f[3]===food)
  let f=fish[target],n=match(f);caught=target;bonus=n*10
- if(adventure){tries++;if(n<3)caught=-1}else if(n<3){let alt=fish.findIndex(g=>match(g)===3);if(alt<0&&n<2)alt=fish.findIndex(g=>match(g)===2);if(alt>=0)caught=alt;else if(n<2||Math.random()<.43)caught=-1}
+ if(adventure||familyMatch){if(adventure)tries++;if(n<3)caught=-1}else if(n<3){let alt=fish.findIndex(g=>match(g)===3);if(alt<0&&n<2)alt=fish.findIndex(g=>match(g)===2);if(alt>=0)caught=alt;else if(n<2||Math.random()<.43)caught=-1}
  if(!manual)guideRig()
  depthMiss=''
  let wanted=plan()
@@ -2346,7 +2378,7 @@ function start(){
  if(!relaxed)b.focus({preventScroll:true})
  else if(focusCast)panel.focus({preventScroll:true})
  const castInfo=document.createElement('small')
- castInfo.id='castInfo';castInfo.textContent=(castResult?.centre?'Bullseye! · ':castResult?.green?'Smooth release · ':launch<goal?'A little short · ':'A little long · ')+spots[spot]+' · '+bait[food]+(accuracy?' · Casting +'+accuracy+' if landed':'')
+ castInfo.id='castInfo';castInfo.textContent=(castResult?.centre?'Bullseye! · ':castResult?.green?'Smooth release · ':launch<goal?'A little short · ':'A little long · ')+spots[spot]+' · '+bait[food]+(accuracy?(familyMatch?' · Casting bonus after safe return':' · Casting +'+accuracy+' if landed'):'')
  if(profile)castInfo.textContent+=' · '+profile.name
  if(story)castInfo.textContent+=' · An unusual shadow moves beneath the bait'
  if(loosePlan)castInfo.textContent+=largePortion?' · Full bellies! Be patient.':feedReward?' · Feeding +5 if landed':' · Watch where the feed settles'
@@ -2384,7 +2416,7 @@ const retryChanges={
  tackle:['Change tackle',1],
  bait:['Change bait',2]
 }
-function retryAvailability(){return adventure||Boolean(dailyRun)||casts<6&&(!derby||remaining>0)}
+function retryAvailability(){if(familyMatch)return false;return adventure||Boolean(dailyRun)||casts<6&&(!derby||remaining>0)}
 function editMissedCast(kind){
  if(phase!=='miss')return
  if(!retryAvailability())return next()
@@ -2411,7 +2443,7 @@ function lost(msg,kind=null){
   tip.append(label)
  }
  tip.append(msg)
- const action=kind&&retryAvailability()?retryChanges[kind][0]:retryAvailability()?(adventure?'Retry mission':'Try another cast'):'See results'
+ const action=familyMatch?'Finish this turn →':kind&&retryAvailability()?retryChanges[kind][0]:retryAvailability()?(adventure?'Retry mission':'Try another cast'):'See results'
  button(action+(kind&&retryAvailability()?' →':''),kind&&retryAvailability()?()=>editMissedCast(kind):next,'wide gold')
  panel.focus({preventScroll:true})
 }
@@ -2560,6 +2592,7 @@ const academyRanks=[
  ['Master Angler','Complete all six Adventure missions and finish Big Barry’s challenge.','Play Adventure','begin',d=>d.completed>0]
 ]
 function awardAcademy(mask){
+ if(familyMatch)return
  const d=persistent?loadPass():recordBook
  if((d.academy&mask)===mask)return
  d.academy|=mask
@@ -2733,8 +2766,7 @@ function showPass(){
  $('spotIntroText').textContent=unlocked<2?'Collect two different fish cards to unlock a three-round challenge.':'Match three clues to fish you’ve caught. No timer and no effect on your Adventure.'
  $('totals').innerHTML=[[countAll(),'Released'],[d.adventure,'Adventure best'],[d.free,'Free play best']].map(([v,l])=>'<div><strong>'+v+'</strong>'+l+'</div>').join('')
  $('storage').textContent=persistent?'Records stay in this browser. Your name is used only for printing.':'Saving is unavailable. These records last until you close or reload this page.'
- $('awardInfo').textContent=d.completed?'You outsmarted Big Barry! Print your certificate with a nickname or leave it blank.':'Finish all six Adventure missions to unlock your certificate.'
- $('personalise').hidden=!d.completed
+ showAwardChoice()
  $('cardTitle').textContent='Fish cards · '+unlocked+' / 6'
  $('cards').replaceChildren()
  $('profile').textContent='';passportComparison()
@@ -2751,7 +2783,7 @@ function showPass(){
 }
 function openCertificate(){
  if(!recordBook.completed||$('openPass').disabled)return
- showPass()
+ $('awardType').value='adventure';showPass()
  const box=$('awardBox')
  box.focus({preventScroll:true});box.scrollIntoView({block:'nearest',behavior:'instant'})
 }
@@ -2766,19 +2798,37 @@ $('erase').onclick=()=>{
  try{localStorage.removeItem(saveKey);localStorage.removeItem(adventureKey)}catch{}
  ownedAdventure=null;recordBook=blankPass();selected=-1;savePass();reset();closePass();if(opening)refreshWelcome();else if(adventure)writeAdventure(0,true)
 }
-function printCertificate(name,master=false){
- $('recipient').textContent=name.trim().slice(0,24)||'Junior Angler'
- $('certificateTitle').textContent=master?'Junior Master Angler':'Junior Angler'
- $('certificateReason').textContent=master?'For demonstrating all ten skills in the First Cast Junior Fishing Academy. This is an in-game award.':'For completing all six First Cast missions, catching and releasing six species and outsmarting Big Barry at St James’ Lake.'
- $('awardDate').textContent=(master?'Award printed on ':'Adventure completed on ')+new Date(master?Date.now():recordBook.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+const awardsToPrint={
+ adventure:{name:'Junior Angler',why:'For completing all six First Cast missions, catching and releasing six species and outsmarting Big Barry at St James’ Lake.',unlocked:d=>d.completed>0,goal:'Finish all six Adventure missions to unlock this certificate.'},
+ master:{name:'Junior Master Angler',why:'For demonstrating all ten skills in the First Cast Junior Fishing Academy. This is an in-game award.',unlocked:d=>academySkills(d).every(Boolean),goal:'Earn all ten Academy skills to unlock this certificate.'},
+ legends:{name:'Lake Legends Collector',why:'For finding, landing and safely returning all five Lake Legends in First Cast.',unlocked:d=>d.legends.every(Boolean),goal:'Safely return all five Lake Legends to unlock this certificate.'},
+ family:{name:'Family Fishing Challenge',why:'For taking turns, practising safe fish care and completing a Family Challenge together in First Cast.',unlocked:()=>Boolean(familyMatch&&familyMatch.turn===6)}
+}
+function showAwardChoice(){
+ const selected=awardsToPrint[$('awardType').value],ok=Boolean(selected?.unlocked(recordBook))
+ $('awardInfo').textContent=ok?'Unlocked. Enter a nickname or leave it blank before printing.':selected.goal
+ $('personalise').hidden=!ok
+}
+$('awardType').onchange=showAwardChoice
+function printCertificate(name,kind='adventure'){
+ if(kind===true)kind='master'
+ if(kind===false)kind='adventure'
+ const award=awardsToPrint[kind]
+ if(!award?.unlocked(recordBook))return
+ $('certificate').dataset.award=kind
+ $('recipient').textContent=name.trim().slice(0,kind==='family'?42:24)||'Junior Angler'
+ $('certificateTitle').textContent=award.name
+ $('certificateReason').textContent=award.why
+ $('awardDate').textContent=(kind==='adventure'?'Adventure completed on ':'Award printed on ')+new Date(kind==='adventure'?recordBook.date:Date.now()).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
  $('certFish').replaceChildren()
- fish.forEach((f,i)=>{
-  let slot=document.createElement('div');slot.textContent=f[0];slot.prepend(portrait(i));$('certFish').append(slot)
+ const cards=kind==='legends'?legends.map((v,i)=>[v.name,v.fish,i+3]):kind==='family'?familyFish.map(i=>[fish[i][0],i,0]):fish.map((f,i)=>[f[0],i,0])
+ cards.forEach(([label,i,variant])=>{
+  let slot=document.createElement('div');slot.textContent=label;slot.prepend(portrait(i,variant));$('certFish').append(slot)
  })
  document.body.classList.add('awarding')
  window.print()
 }
-$('printAward').onclick=()=>{if(recordBook.completed)printCertificate($('nickname').value)}
+$('printAward').onclick=()=>printCertificate($('nickname').value,$('awardType').value)
 if(typeof window!=='undefined')window.addEventListener('afterprint',()=>{
  document.body.classList.remove('awarding');$('recipient').textContent='';$('nickname').value=''
 })
@@ -2816,7 +2866,7 @@ oval(36,-5,5,5,i===4||i===0?'#ef7436':'#ffdd79');oval(36,-5,3,3,'#132e2c');oval(
 line(43,4,53,i===3?-3:3,1.5,'#5f422d');if(i===5){line(50,4,57,13,1.7,'#593822');line(46,5,48,13,1.5,'#593822')}}
 function book(){
  $('log').replaceChildren()
- fish.forEach((f,i)=>{let item=button('',()=>{target=i;rig=food=-1;setup()},'', $('log'));item.disabled=adventure||Boolean(dailyRun)||legendHuntActive()||phase!=='setup';item.append(portrait(i));let txt=document.createElement('span');txt.textContent=f[0]+(bag[i]?' × '+bag[i]:'');item.append(txt);if(bag[i])item.className='found'})
+ fish.forEach((f,i)=>{let item=button('',()=>{target=i;rig=food=-1;setup()},'', $('log'));item.disabled=adventure||Boolean(familyMatch)||Boolean(dailyRun)||legendHuntActive()||phase!=='setup';item.append(portrait(i));let txt=document.createElement('span');txt.textContent=f[0]+(bag[i]?' × '+bag[i]:'');item.append(txt);if(bag[i])item.className='found'})
 }
 
 let overhead=false,power=0,goal=0,lastSong=0,launch=0,lane=0,lockedWaterY=null,birdRoute=null
@@ -2955,10 +3005,10 @@ function useClearPatch(){
  chooseCast('New cast spot · safely away from the birds')
 }
 function aimCast(){
- shoalShift=(shoalShift+1+Math.floor(Math.random()*4))%5
+ shoalShift=familyMatch?familyRound()+1:(shoalShift+1+Math.floor(Math.random()*4))%5
  lane=0;lockedWaterY=null;birdRoute=null
- if(casts%3===0){
-  const swans=Math.floor(casts/3)%2===1
+ if(familyMatch?familyRound()===0:casts%3===0){
+  const swans=!familyMatch&&Math.floor(casts/3)%2===1
   birdRoute={swans,dir:birdDirection(),leaving:null}
   screen('wild','<small>Wildlife watch</small><h2>'+(swans?'Swans and cygnets ahead':'Ducks and ducklings ahead')+'</h2><p id=safe>Keep your line out of their path. See the gold rings in the clear water?</p><div id=wildChoices></div><p id=wildHint hidden></p>')
   const use=button('Use the clear patch',useClearPatch,'wide gold',$('wildChoices'))
@@ -3065,7 +3115,7 @@ function adjust(n,r=rangeStep){
 function direction(){
  wind=nextWind();bearing=rangeStep=offset=precision=0;dragAim=null
  screen('lineup','<small>'+weatherCopy(wind)+'</small><h2>Read the water</h2><p id="aimTip"></p><div id="aimTools"><select id="skillPick" aria-label="Casting assistance"><option>Guided</option><option>Explorer</option><option>Expert</option></select><button id="west" aria-label="Aim left">←</button><button id="far" aria-label="Cast further">↑</button><button id="near" aria-label="Cast nearer">↓</button><button id="east" aria-label="Aim right">→</button></div><b id="readout" aria-live="polite"></b><button id="lock" class="wide gold"></button>')
- const select=$('skillPick');select.selectedIndex=skill
+ const select=$('skillPick');select.selectedIndex=skill;select.disabled=Boolean(familyMatch)
  select.onchange=()=>{
   skill=select.selectedIndex
   $('aimTip').textContent=['Tap or drag to the gold rings. The white dot shows wind drift.',fieldGuide[target].look+'. Allow for wind drift.',fieldGuide[target].look+'. Judge the drift without a guide line.'][skill]
@@ -3215,7 +3265,7 @@ function fight(){
  screen('fight','<section id=reelCard><div id=reelCardHead><h2>Fish on!</h2><b id=reelProgress></b></div><progress id=distance max=3 value=0 aria-label="Progress to the net"></progress><div id=reelSignal><p id=pull></p><b id=statusLine></b><p id=coach></p></div><button id=dragQuick class=gold hidden></button><div id=actions class=row></div><details id=dragSettings><summary id=dragSummary>Reel drag</summary><p>Drag controls how easily the line slips off the reel. Aim for steady tension.</p><div class=gauge aria-hidden=true><i id=needle></i></div><div class=options id=gears aria-label="Reel drag options"></div></details></section>')
  const isBoss=boss(),isBertha=special===5,guideReel=relaxed||isBoss
  if(legendFor(special))$('reelCardHead').querySelector('h2').textContent=specialName(special)+' is on the line!'
- const stages=isBoss?[1,0,1,1,0,0,1,0,1,0]:isBertha?[1,0,1,1,0,1,0,1,0]:Math.random()<.5?[0,1,0,1,0]:[1,0,0,1,0]
+ const stages=familyMatch?[0,1,0,1,0]:isBoss?[1,0,1,1,0,0,1,0,1,0]:isBertha?[1,0,1,1,0,1,0,1,0]:Math.random()<.5?[0,1,0,1,0]:[1,0,0,1,0]
  let step=0,count=0,clean=true
  const required=isBoss?5:isBertha?4:3,names=['Light','Medium','Firm'],quick=$('dragQuick')
  $('distance').max=required
@@ -3266,19 +3316,21 @@ function land(){
  report='You landed '+kg(g)+'! '+(g>=1600?'Big Barry wants his scales checked!':'The ducks are taking notes.')
  }
 
- bag[caught]++;streak++;landingScore=40+bonus+accuracy;points+=landingScore;ding(910)
+ if(familyMatch)landingScore=familyScore(true)
+ else{bag[caught]++;streak++;landingScore=40+bonus+accuracy;points+=landingScore}
+ ding(910)
  const focused=panel.contains(document.activeElement)
  screen('land','<section id=careCard><div id=careHeading><div><small>In the net · +'+landingScore+' pts</small><h2>'+(caught===target?'':'Surprise! ')+(special?specialName(special):nameOf(caught))+'</h2></div></div><ol id=careSteps><li><b>Protect.</b> Keep the fish low over a wet unhooking mat.</li><li><b>Ask for help.</b> Let an adult handle the hook.</li><li><b>Return.</b> Put the fish gently back in the lake as soon as you can.</li></ol></section>')
  $('careHeading').append(portrait(caught,special))
  const card=$('careCard')
- const release=adventure?button('Return fish & open its field guide',identifyFish,'wide gold',card):button('Return fish to the lake & try the quiz',question,'wide gold',card)
+ const release=familyMatch?button('Return fish & finish turn',()=>finishFamilyTurn(true),'wide gold',card):adventure?button('Return fish & open its field guide',identifyFish,'wide gold',card):button('Return fish to the lake & try the quiz',question,'wide gold',card)
  if(focused)release.focus({preventScroll:true})
  const notes=document.createElement('details')
  const title=document.createElement('summary');title.textContent='About this fish'
  const fact=document.createElement('p');fact.textContent=legendFor(special)?.fact||facts[caught]
  const ref=document.createElement('a');ref.href='https://canalrivertrust.org.uk/things-to-do/fishing/learn-to-fish/learn-to-fish/cast-off-and-catch-your-fish';ref.target='_blank';ref.rel='noopener noreferrer';ref.textContent='Canal & River Trust beginner’s guide'
  notes.append(title,fact,ref);card.append(notes)
- if(kitPoints){const kit=document.createElement('p');kit.textContent='Includes 10 tackle points.';card.append(kit)}
+ if(kitPoints&&!familyMatch){const kit=document.createElement('p');kit.textContent='Includes 10 tackle points.';card.append(kit)}
 }
 // One clue, one feature and one real-species reference per Adventure fish.
 const speciesRef='https://canalrivertrust.org.uk/things-to-do/fishing/caring-for-our-fish/freshwater-fish-species/'
@@ -3485,9 +3537,9 @@ function question(){
  if(boss())button('Open certificate',showPass,'wide')
  },'wide')
 }
-function next(){if(dailyRun){setup();return}if(derby&&(casts>=6||!remaining))return podium();if(adventure)return adventureNext();if(casts<6){if(phase==='answer'&&!legendHuntActive()){let n=bag.indexOf(0);target=n<0?(target+1)%6:n;rig=food=-1}setup();return}
+function next(){if(familyMatch){if(phase==='miss')finishFamilyTurn(false);return}if(dailyRun){setup();return}if(derby&&(casts>=6||!remaining))return podium();if(adventure)return adventureNext();if(casts<6){if(phase==='answer'&&!legendHuntActive()){let n=bag.indexOf(0);target=n<0?(target+1)%6:n;rig=food=-1}setup();return}
  let total=bag.reduce((a,b)=>a+b,0),species=bag.filter(Boolean).length;recordBook.free=Math.max(recordBook.free,points);savePass();screen('end','<small>St James’ Lake · '+points+' points</small><h2>'+(species===6?'Gold · Lake Explorer':species>=4?'Silver · Fish Finder':species?'Bronze · Junior Angler':'Keep practising!')+'</h2><p>'+total+' released · '+species+' species · '+rounds+' correct quiz answers</p><details><summary>Review Rod’s six fishing plans</summary>'+fish.map((f,i)=>'<p><b>'+f[0]+'</b> · '+spots[f[1]]+', '+rigs[f[2]].toLowerCase()+', '+bait[f[3]].toLowerCase()+'</p>').join('')+'</details>');button('Fish again',reset,'wide gold');button('My passport',showPass,'wide')}
-function reset(draw=true){baitStolenAt=null;dailyRun=null;practicePreset=0;special=0;legendHunt=-1;legendTip='';clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
+function reset(draw=true){if(familyMatch)skill=familyMatch.oldSkill;familyMatch=null;baitStolenAt=null;dailyRun=null;practicePreset=0;special=0;legendHunt=-1;legendTip='';clearTimeout(timer);rippleSeen=missionHint=false;manual=false;newMatch();launch=accuracy=0;level=tries=0;trophies=[];target=spot=points=casts=streak=rounds=quip=0;rig=food=-1;used=[];bag=fish.map(()=>0);if(draw)setup()}
 $('reset').onclick=()=>{if(adventure){startOrResume(true);return}if(!casts||phase==='end'||confirm('Start again and clear this trip’s points?'))reset()}
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';ding(540)};
 $('help').onclick=()=>{let g=$('guide');g.open=!g.open;if(g.open){g.querySelector('summary').focus({preventScroll:true});g.scrollIntoView({block:'nearest'})}}
@@ -3648,6 +3700,7 @@ for(const id of ['home','game'])$('motion-'+id).onchange=e=>changeMotion(e.targe
 systemMotion.addEventListener?.('change',()=>{if(motionChoice==='system')refreshMotion()})
 refreshMotion()
 function nextWind(){
+ if(familyMatch)return [0,-2,1][familyRound()]??0
  const profile=activeConditions();if(profile)return profile.wind
  if(adventure)return [christmas?2:0,-2,2,4,-3,3][level]
  return [christmas?2:0,2,-2,3,-4,4][casts%6]
@@ -4168,5 +4221,73 @@ function canCustomise(){
  }
  lab.addEventListener('close',()=>{source?.focus({preventScroll:true});draft=null})
  for(const host of new Set([window,screenWindow,visual].filter(Boolean))){host.addEventListener('resize',frame);host.addEventListener('scroll',frame,{passive:true})}
+})()
+// Friendly pass-and-play: equal paired turns, no purchases, accounts, or solo rewards.
+const familyFish=[3,1,2]
+function familyRound(){return Math.floor(familyMatch.turn/2)}
+function familyScore(released){
+ return !released?0:50+(castResult?.centre?10:0)+(castResult?.green?10:0)+(cleanReel?10:0)
+}
+function familyTotals(){
+ const list=document.createElement('ul');list.id='familyTotals'
+ familyMatch.names.forEach((name,i)=>{
+  const item=document.createElement('li'),title=document.createElement('b')
+  title.textContent=name;item.append(title,familyMatch.scores[i]+' points · '+familyMatch.released[i]+' safely returned');list.append(item)
+ })
+ panel.append(list)
+}
+function familyTurn(last=''){
+ const run=familyMatch; if(!run||run.turn>=6)return
+ const who=run.turn%2,i=familyFish[familyRound()]
+ screen('handoff','<small>Family Challenge</small><h2 id=familyTurnName></h2><p id=familyBrief></p>')
+ $('familyTurnName').textContent=run.names[who]+'’s turn'
+ $('familyBrief').textContent='Round '+(familyRound()+1)+' of 3 · '+fish[i][0]+' at '+spots[fish[i][1]].toLowerCase()+'. '+(last||'Pass the device when you’re ready.')
+ familyTotals()
+ const go=button('I’m ready →',()=>{
+  if(familyMatch!==run||phase!=='handoff')return
+  target=i;spot=fish[i][1];rig=food=-1;manual=false;relaxed=true;setup();showStep(1,true)
+ },'wide gold');go.id='familyNext';go.focus({preventScroll:true})
+}
+function finishFamilyTurn(released){
+ const run=familyMatch;if(!run||run.turn>=6||phase!==(released?'land':'miss'))return
+ const i=run.turn%2,score=familyScore(released)
+ run.scores[i]+=score;if(released)run.released[i]++
+ run.turn++
+ if(run.turn<6)return familyTurn(released?'Last fish returned safely · +'+score+' points.':'Last turn: no fish returned, no points.')
+ screen('end','<small>Family Challenge · six turns complete</small><h2 id=familyWinner></h2><p>50 for each safe return, with 10 each for a bullseye, a smooth release and a clean retrieve.</p>')
+ const [a,b]=run.scores
+ $('familyWinner').textContent=a===b?'A shared win!':run.names[a>b?0:1]+' wins!'
+ familyTotals()
+ button('Print our certificate',()=>printCertificate(run.names.join(' & '),'family'),'wide gold')
+ button('Rematch · swap who starts',()=>startFamily(run.names.slice().reverse()),'wide')
+ button('Back to start screen',()=>{reset(false);titleScreen()},'quiet-choice')
+ panel.focus({preventScroll:true})
+}
+function startFamily(names){
+ if(familyMatch)skill=familyMatch.oldSkill
+ const previousSkill=skill
+ beginTrip(false);familyMatch={names,oldSkill:previousSkill,turn:0,scores:[0,0],released:[0,0]}
+ skill=0;familyTurn()
+}
+;(()=>{
+ const lab=$('familyLab')
+ function size(){
+  if(!lab.open)return
+  const frame=hostFrame?.getBoundingClientRect(),top=visual?.offsetTop||0
+  const y=Math.max(0,frame?top-frame.top:0),end=Math.min(innerHeight,top+(visual?.height||screenWindow.innerHeight)-(frame?.top||0))
+  lab.style.setProperty('--family-top',((y+end)/2)+'px')
+  lab.style.setProperty('--family-height',Math.max(120,end-y-16)+'px')
+ }
+ $('familyOpen').onclick=()=>{
+  if(!opening)return
+  $('familyForm').reset();lab.showModal();size();$('familyOne').focus({preventScroll:true})
+ }
+ $('familyClose').onclick=()=>lab.close()
+ $('familyForm').onsubmit=e=>{
+  e.preventDefault();if(!lab.open||!opening)return
+  const names=['familyOne','familyTwo'].map((id,i)=>$(id).value.trim().slice(0,18)||'Player '+(i+1))
+  $('familyForm').reset();lab.close();startFamily(names)
+ }
+ for(const h of new Set([window,screenWindow,visual].filter(Boolean))){h.addEventListener('scroll',size,{passive:true});h.addEventListener('resize',size)}
 })()
 </script></html>
