@@ -1080,22 +1080,54 @@ function showWater(){
  updateWater(performance.now())
  if(!dive.hidden)describeWater()
 }
+// Keep the underwater lesson aligned with the result of this cast.
+function waterStory(){
+ if(caught<0){
+  if(depthMiss)return 'depth'
+  if(spot!==fish[target][1])return 'spot'
+  if(rig!==fish[target][2])return 'tackle'
+  return 'bait'
+ }
+ if(caught!==target)return 'visitor'
+ if(loosePlan&&largePortion)return 'feast'
+ return feedReward?'trail':'normal'
+}
 function describeWater(){
  let f=fish[target],i=caught<0?target:caught,voice=personality(i)[0],line
  if(phase==='bite')line=rig===2?'The rod tip bends. Lift gently now!':'The float dips under. Lift gently now!'
+ else if(waterStory()==='depth'){
+  const above=feeding[target]<rigDepth()
+  $('comment').textContent=(chat?voice+' • '+(above?'Up here!':'Down here!')+' ':'')+depthMiss
+  return
+ }
+ else if(waterStory()==='spot'){
+  $('comment').textContent=fish[target][0]+' are elsewhere this time. Look near '+['the lilies','the deep water','the willow'][f[1]]+'.'
+  return
+ }
+ else if(waterStory()==='visitor'){
+  $('comment').textContent=(chat?voice+' • Move over! ':'')+fish[i][0]+' is first to the '+bait[food].toLowerCase()+'.'
+  return
+ }
+ else if(phase==='wait'&&waterStory()==='feast'){
+  $('comment').textContent=(chat?voice+' • A buffet! ':'')+'Lots of free food can distract fish from your hook bait.'
+  return
+ }
+ else if(phase==='wait'&&waterStory()==='trail'){
+  $('comment').textContent=(chat?voice+' • Snack trail! ':'')+(loosePlan===2?'Groundbait breaks up near the lake bed.':'A few falling pieces draw fish towards your bait.')
+  return
+ }
  else if(phase==='nibble'&&caught>=0){
   $('comment').textContent=chat?voice+' • '+(boss()&&i===5?'Fooled you! I might come back for seconds…':fishWatch[i][0]):fishWatch[i][1]
   return
  }
  else if(caught<0){
-  line=depthMiss|| (spot!==f[1]?['Try finding me by the lilies!','Try the deeper water!','Look near the willow!'][f[1]]:
-   food!==f[3]?['Any long, wriggly worms?','Got any tiny maggots?','Got anything in yellow, mate?','A flake of bread, please!'][f[3]]:
-   ['Try a light float for little bites.','Try a stronger float rig here.','Try a feeder near the bottom.'][f[2]])
- }else if(caught!==target)line='Move over, that snack’s mine!'
+  line=rig!==f[2]?['Try a light float for little bites.','Try a stronger float rig here.','Try a feeder near the bottom.'][f[2]]:
+   ['Any long, wriggly worms?','Got any tiny maggots?','Got anything in yellow, mate?','A flake of bread, please!'][f[3]]
+ }
  else if(food===f[3])line=['Worm spaghetti! My favourite!','Tiny wrigglers! Save me one!','A golden nugget! Bagsy mine!','Bread? I’ll take the biggest crumb!'][food]
  else line='Something different for lunch today!'
  $('comment').textContent=phase==='bite'?line:chat?voice+' • '+line:
- caught<0?'A fish inspects the bait and turns away.':fish[i][0]+' is moving towards the '+bait[food].toLowerCase()+'.'
+ caught<0?line:fish[i][0]+' is moving towards the '+bait[food].toLowerCase()+'.'
 }
 $('camera').onclick=()=>{
  camera=!camera;$('camera').textContent=camera?'Underwater view: on':'Underwater view: off'
@@ -1158,7 +1190,7 @@ function approachFish(i,p,x,y,size,time,still,miss,king){
   const silver=i===4
   for(let j=0;j<(silver?3:2);j++){
    let cx=45+smooth(q/.85)*(255+j*90)-retreat*180
-   let cy=(y>130?52:183)+j*23+Math.sin(time*3+j)*6
+   let cy=(depthMiss?y-28:y>130?52:183)+j*23+Math.sin(time*3+j)*6
    swim(i,cx,cy,silver?.71:1.04,1,time+j,.08,false)
    if(silver&&!still)oval(cx,cy,5+4*Math.sin(time*6+j),1.7,'#fffde4ab')
   }
@@ -1175,16 +1207,40 @@ function approachFish(i,p,x,y,size,time,still,miss,king){
   height=175;angle=.13*Math.sin(q*4*Math.PI)
  }
  const fx=34+(x-34)*progress-318*retreat
- const fy=height+(y-height)*smooth((q-.09)/.85)+Math.sin(time*3)*4*(1-q)
+ const fy=(depthMiss?y:height+(y-height)*smooth((q-.09)/.85))+Math.sin(time*3)*4*(1-q)
  swim(i,fx,fy,size,1-2*smooth(retreat*3),time,angle*(1-q),true)
 }
 
+const waterBands=[70,132,202]
+function depthGuide(from,to){
+ const y=waterBands[to],start=waterBands[from],sign=Math.sign(y-start)
+ c.save()
+ c.fillStyle='#fff09a26';c.fillRect(0,y-21,960,42)
+ c.setLineDash([12,10]);line(0,y,960,y,2,'#fff3a0a8');c.setLineDash([])
+ const x=598
+ line(x,start,x,y-sign*8,6,'#ffea83')
+ poly('#ffea83',x,y,x-13,y-sign*16,x+13,y-sign*16)
+ c.font='bold 29px system-ui';c.textBaseline='middle';c.textAlign='center'
+ rect(622,y-23,305,46,'#062e36ed')
+ c.fillStyle='#fff4b8';c.fillText('Try '+layers[to].toLowerCase(),774,y,288)
+ c.restore()
+}
+function fishRoute(story,p,depth,band){
+ if(story==='depth')return {progress:p,y:waterBands[band],gap:64}
+ if(story==='feast'){
+  // Spend part of the extra wait picking over free food.
+  const detour=smooth((p-.19)/.23)*(1-smooth((p-.54)/.26))
+  return {progress:p+.12*detour,y:depth+(loosePlan===2?205-depth:85-depth)*detour,gap:0}
+ }
+ const sniff=story==='bait'?smooth((p-.32)/.22)*(1-smooth((p-.62)/.15)):0
+ return {progress:p,y:depth,gap:sniff*(25+12*Math.sin(40*p))}
+}
 function underwater(t){
  if(dive.hidden)return
  let old=c;c=under;c.save();c.scale(1.5,1.5)
  const still=motionReduced(),time=still?0:t*.001
  let p=still?(phase==='wait'?.45:phase==='bite'?1:.84):phase==='bite'?1:Math.min(1,Math.max(0,(t-castAt-splashAt)/(waitMs+nibbleMs-splashAt)))
- let i=caught<0?target:caught,depth=[70,132,202][rigDepth()]
+ let i=caught<0?target:caught,depth=waterBands[rigDepth()],story=waterStory()
  let take=phase==='bite'?(still?1:smooth((t-bitAt)/400)):0
  let X=535-55*take,Y=-20+(depth+20)*smooth(p/.34)+Math.sin(time*3)*3-12*take
  rect(0,0,960,278,grad(0,278,['#62cead','#4faabd','#50bcb1'][spot],['#073f40','#062d48','#0a4142'][spot]))
@@ -1211,14 +1267,16 @@ function underwater(t){
   let u=(j*21+time*39)%225,x=738+j%3*12+Math.sin(u/21)*8
   oval(x,244-u,4+j%5,4+j%5,'#b3ffed41');oval(x-2,242-u,2,2,'#d9fff9ac')
  }
- feedingScene(p,time)
+ if(story!=='spot'&&story!=='depth')feedingScene(p,time)
+ if(story==='depth')depthGuide(rigDepth(),feeding[target])
  const rival=caught>=0&&caught!==target?target:(i+3)%6
  let away=smooth((p-.58)/.33)
- if(i!==1&&i!==4)swim(rival,920-234*smooth(p/.58)+275*away,depth>125?96:174,1.26,2*smooth(away*3)-1,time,.08,false)
+ if(story!=='depth'&&story!=='spot'&&i!==1&&i!==4)swim(rival,920-234*smooth(p/.58)+275*away,depth>125?96:174,1.26,2*smooth(away*3)-1,time,.08,false)
  if(phase!=='bite')hookBait(X,Y,time)
 
  let size=(document.documentElement.classList.contains('panorama-play')?1.66:1.98)+(boss()&&i===5?.62:i===5?.24:0),at=X-53*size-9*(1-take)
- approachFish(i,p,at,Y-5,size,time,still,caught<0,boss())
+ const route=fishRoute(story,p,Y-5,feeding[i])
+ if(story!=='spot')approachFish(i,route.progress,at-route.gap,route.y,size,time,still,caught<0,boss())
  if(phase==='bite')line(X-12,-10,X,Y,2,'#fffde7')
  c.restore();c=old
 }
@@ -1795,7 +1853,7 @@ function secretShelf(d){
 function start(){
  const match=f=>Number(f[1]===spot)+Number(f[2]===rig)+Number(f[3]===food)
  let f=fish[target],n=match(f);caught=target;bonus=n*10
- if(adventure){tries++;if(n<3)caught=-1}else if(n<3){let alt=fish.findIndex(g=>match(g)>=2);if(alt>=0&&alt!==target&&match(fish[alt])>n)caught=alt;else if(n<2||Math.random()<.43)caught=-1}
+ if(adventure){tries++;if(n<3)caught=-1}else if(n<3){let alt=fish.findIndex(g=>match(g)===3);if(alt<0&&n<2)alt=fish.findIndex(g=>match(g)===2);if(alt>=0)caught=alt;else if(n<2||Math.random()<.43)caught=-1}
  if(!manual)guideRig()
  depthMiss=''
  let wanted=plan()
@@ -1827,7 +1885,8 @@ function start(){
  timer=setTimeout(()=>{
   closeGameMenu(false);phase='nibble';$('game').dataset.phase='nibble'
   if(!dive.hidden)describeWater()
-  castSignal('nibble','Not yet',rig===2?'The tip twitched. Wait for a steady pull.':'The float bobbed. Wait for it to go under.')
+  if(caught<0)castSignal('nibble','Keep watching',depthMiss|| (waterStory()==='spot'?'No sign of your target here.':'The fish turns away. Leave the rod still.'))
+  else castSignal('nibble','Not yet',rig===2?'The tip twitched. Wait for a steady pull.':'The float bobbed. Wait for it to go under.')
   timer=setTimeout(()=>{
    if(depthMiss)return lost(depthMiss,'depth')
    if(caught<0){

@@ -4,7 +4,7 @@ First Cast is a junior angling game set at an illustrated St James’ Lake. Its 
 
 ## Install on WordPress
 
-1. Download [bac-lake-game-14.27.0.zip](release/bac-lake-game-14.27.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
+1. Download [bac-lake-game-14.28.0.zip](release/bac-lake-game-14.28.0.zip?raw=true). Use this file, not GitHub’s **Download ZIP** for the entire repository.
 2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**. Upload the file and activate **BAC Junior Angling – First Cast**. If updating an existing install, choose to replace it.
 3. Add `[bac_first_cast]` to a Shortcode block on your game page, or leave it in place if the game is already embedded. In Elementor, use the Shortcode widget.
 
@@ -56,3 +56,5 @@ Guided describes each movement. Solo offers optional descriptions and shows them
 ## Lake Detectives
 
 Under Other ways to play, solve three clues for a fish. Try this cast carries the chosen spot, tackle and bait into Practice. Next fish rotates through all six species.
+
+Show feeding depth, bait rejection and loose feed reactions underwater. Prefer complete tackle matches outside Adventure.
