@@ -746,6 +746,9 @@ html.panorama-play #game[data-phase=lineup] #panel #aimTools button,#aimTools bu
 
 #swingTrim{display:flex;gap:8px;margin:6px 0}
 #panel #swingTrim button{flex:1;min-width:0;min-height:44px;padding:7px 4px;font-size:16px}
+#swingTrim[hidden]{display:none}
+#panel #swingMode{min-height:44px}
+#panel #swingRetry{font-weight:700;color:#873d28;margin:4px 0;text-align:center;grid-column:1/-1}
 #swingRead{display:block;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 #zone #pin{left:0;box-shadow:0 0 0 2px #fffbed}
 #zone{margin-inline:9px}
@@ -1751,14 +1754,13 @@ function draw(t){
  if(!dive.hidden&&document.documentElement.classList.contains('panorama-play'))return
  if(!opening)paintBuddy(t)
  if(view.naturalWidth)c.drawImage(view,0,0,960,380);else c.drawImage(bg,0,0);
- conditions(t);lakeGlints(t);wildlife(t);waterSigns(t)
- if(phase==='swing'&&!relaxed){power=.5-.5*Math.cos((t-startTime)/(adventure&&level>=4?680:485));showPower()}
+ conditions(t);lakeGlints(t);distantDiver(t);wildlife(t);waterSigns(t)
  let x=[175,480,785][spot],y=264,move=motionReduced()?0:t/650
  for(let i=0;i<6;i++)oval(80+i*153+Math.sin(move+i)*23,248+23*Math.cos(i*3+move*.3),24,6,'#103e382f',.15)
  for(let i=0;i<3;i++){let a=(move*7+i*12)%36;c.strokeStyle='#f8ffdc99';c.lineWidth=1.5;c.beginPath();c.ellipse(x+52,y,a+3,a*.29,0,0,2*pi);c.stroke()}
  playScene(t);guideCast()
 }
-function animate(t){tick(t);if($('passport').hidden&&t-prev>30){draw(t);prev=t}requestAnimationFrame(animate)}requestAnimationFrame(animate)
+function animate(t){tick(t);if(phase==='swing'&&swingTimed&&!document.hidden){power=swingPower(t);showPower()}if($('passport').hidden&&t-prev>30){draw(t);prev=t}requestAnimationFrame(animate)}requestAnimationFrame(animate)
 const quiz=[
 ['Which fish has olive-green sides and rounded fins?','Tench','Perch','Bream','Tench often have a small red eye too.'],
 ['Which fish often feeds in a shoal on the lake bed?','Bream','A kingfisher','A frog','Bream often feed together near the bottom.'],
@@ -2977,6 +2979,38 @@ function wildlifePortrait(which){
 function targetRings(x,y){
  for(let r of [36,23,9]){c.beginPath();c.ellipse(x,y,r,r*.43,0,0,2*pi);c.strokeStyle=r===23?'#103f34':'#fff491';c.lineWidth=4;c.stroke()}
 }
+// A tiny distant visitor. He stays away from lines and changes no game state.
+const diverSince=performance.now()
+const diverVisits=[[791,164],[594,159],[432,165]]
+function diverPose(ms){
+ if(motionReduced()||(!opening&&!['setup','end','answer','aim'].includes(phase)))return null
+ const age=ms-diverSince,cycle=Math.floor(age/139000),time=age%139000
+ if(cycle<0)return null
+ const visits=[14500,55000,101000]
+ const index=visits.findIndex(at=>time>=at&&time<at+3900)
+ if(index<0)return null
+ const [x,y]=diverVisits[(cycle+index)%diverVisits.length]
+ return [x,y,(time-visits[index])/3900]
+}
+function distantDiver(ms){
+ const pose=diverPose(ms)
+ if(!pose)return
+ const [x,y,p]=pose
+ for(const delay of [0,.24]){
+  const u=p-delay
+  if(u<0||u>.76)continue
+  const r=5+36*u
+  c.beginPath();c.ellipse(x,y,r,r*.23,0,0,2*pi)
+  c.strokeStyle='rgba(215,247,240,'+(.55*(1-u/.76))+')';c.lineWidth=1.25;c.stroke()
+ }
+ const head=smooth((p-.03)/.22)*(1-smooth((p-.69)/.23))
+ c.save();c.beginPath();c.rect(x-22,y-28,44,28);c.clip();c.translate(x,y+(1-head)*17)
+ oval(0,0,12,3,'#193a45');oval(0,-6,8,9,'#223b4b');oval(1,-5,5.7,6.1,'#b7775b')
+ bend(-6,-7,0,-12,7,-7,2.2,'#161f32');oval(2,-6,5.5,2.6,'#10293b')
+ oval(-1,-6,2.1,1.3,'#91dce1');oval(4,-6,2.1,1.3,'#91dce1')
+ bend(8,-5,11,-10,10,-16,2.5,'#dae9ec');oval(10,-16,1.4,1.8,'#e56c40')
+ c.restore()
+}
 function wildlife(ms){
  const still=motionReduced(),t=still?0:ms/1000
  if(phase==='aim'&&!skill)targetRings(swimPlan().tx,swimPlan().ty);if(phase==='swing'&&castMark&&skill<2){
@@ -3197,48 +3231,69 @@ function guideCast(){
  poly('#ffdb65',ax-10,by-39,ax+10,by-39,ax,by-24)
  if(skill!==2){oval(bx,by,11,11,ok?'#145749':'#b53722');oval(bx,by,7,7,'#ffffff')}
 }
-function swingNow(){power=0;startTime=performance.now()
-  screen('swing','<small>'+(overhead?'Overhead cast':'Gentle swing')+' · '+weatherCopy(wind)+'</small><h2>Time your release</h2><p id=feedback>'+(relaxed?'Tap the bar or use − and +. Release in green.':'Release when the marker reaches green.')+' Green earns 10 points if landed.</p><div id=zone class=meter><i id=pin></i></div><output id=swingRead aria-live="'+(relaxed?'polite':'off')+'"></output>')
-  const low=(goal-.12)*100,high=(goal+.12)*100
-  $('zone').style.background='linear-gradient(90deg,#fcd796 '+low+'%,#398354 '+low+'% '+high+'%,#fcd796 '+high+'%)'
-  if(relaxed){
-   const trim=document.createElement('div');trim.id='swingTrim';panel.append(trim)
-   const zone=$('zone')
-   zone.style.cursor='pointer'
-   zone.onclick=e=>{
-    const box=zone.getBoundingClientRect()
-    if(!box.width)return
-    power=Math.max(0,Math.min(1,Math.round(100*(e.clientX-box.left)/box.width)/100))
-    showPower()
-   }
-   const adjustPower=step=>{
-    power=Math.max(0,Math.min(1,Math.round((power+step)*100)/100))
-    showPower()
-   }
-   button('− Ease back',()=>adjustPower(-.05),'',trim)
-   button('+ Add power',()=>adjustPower(.05),'dark',trim)
+const releaseModeKey='bac.firstcast.release.v1'
+let releasePref='',swingTimed=false
+try{const value=localStorage.getItem(releaseModeKey);if(value==='manual'||value==='timing')releasePref=value}catch{}
+function swingPower(ms){
+ return .5-.5*Math.cos(Math.max(0,ms-startTime)*2*pi/(relaxed?2160:1640))
+}
+function swingNow(){
+ const focused=panel.contains(document.activeElement)
+ power=0;startTime=performance.now()
+ // Pass-and-play stays untimed for both players.
+ swingTimed=!familyMatch&&(releasePref?releasePref==='timing':!motionReduced())
+ screen('swing','<small>'+(overhead?'Overhead cast':'Gentle swing')+' · '+weatherCopy(wind)+'</small><h2>Time your release</h2><p id=feedback></p><div id=zone class=meter aria-hidden=true><i id=pin></i></div><output id=swingRead aria-live=off></output><p id=swingRetry role=status hidden></p>')
+ const low=(goal-.12)*100,high=(goal+.12)*100,zone=$('zone'),read=$('swingRead'),retry=$('swingRetry')
+ zone.style.background='linear-gradient(90deg,#fcd796 '+low+'%,#398354 '+low+'% '+high+'%,#fcd796 '+high+'%)'
+ const trim=document.createElement('div');trim.id='swingTrim';panel.append(trim)
+ function setPower(value){power=Math.max(0,Math.min(1,Math.round(value*100)/100));retry.hidden=true;showPower()}
+ button('− Ease back',()=>setPower(power-.05),'',trim)
+ button('+ Add power',()=>setPower(power+.05),'dark',trim)
+ zone.onclick=e=>{
+  if(swingTimed)return
+  const box=zone.getBoundingClientRect()
+  if(box.width)setPower((e.clientX-box.left)/box.width)
+ }
+ const release=button('Release cast',()=>{
+  if(phase!=='swing'||!castMark)return
+  if(Math.abs(power-goal)>.220001){
+   retry.textContent=power<goal?'Too short. Wait for the marker to reach green again.':'Too far. Aim for the middle of the green zone.'
+   if(!swingTimed)retry.textContent=power<goal?'Too short. Add a little more power.':'Too far. Ease back a little.'
+   retry.hidden=false;return
   }
-  button('Release cast',()=>{
-   if(phase!=='swing'||!castMark)return
-   if(Math.abs(power-goal)>.220001){
-    const help=power<goal?'Too short! Build a little more swing.':'Too far! Try a smaller swing.'
-    if(!relaxed){power=0;startTime=performance.now()}
-    showPower();$('feedback').textContent=help;return
-   }
-   launch=power;castResult=landingAt(castMark,launch,goal,wind,overhead,skill)
-   precision=castResult.centre;accuracy=castResult.score;start()
-  },'wide gold')
-  button('Change setup',setup,'wide')
+  launch=power;castResult=landingAt(castMark,launch,goal,wind,overhead,skill)
+  precision=castResult.centre;accuracy=castResult.score;start()
+ },'wide gold')
+ release.id='releaseCast';release.setAttribute('aria-describedby','feedback')
+ const mode=familyMatch?null:button('',()=>{
+  swingTimed=!swingTimed;releasePref=swingTimed?'timing':'manual'
+  try{localStorage.setItem(releaseModeKey,releasePref)}catch{}
+  if(swingTimed){startTime=performance.now();power=0}
+  retry.hidden=true;updateMode();release.focus({preventScroll:true})
+ },'quiet-choice')
+ if(mode)mode.id='swingMode'
+ button('Change setup',setup,'quiet-choice')
+ function updateMode(){
+  trim.hidden=swingTimed
+  zone.style.cursor=swingTimed?'default':'pointer'
+  // Only announce changes to the power readout when the player sets it manually.
+  read.setAttribute('aria-live',swingTimed?'off':'polite')
+  $('feedback').textContent=swingTimed?'Let the marker swing. Press Release cast when it reaches green.':'Tap the bar or use − and +. Release when the marker is in green.'
+  if(mode)mode.textContent=swingTimed?'Use manual controls':'Use moving meter'
   showPower()
+ }
+ updateMode()
+ if(focused)release.focus({preventScroll:true})
 }
 function showPower(){
+ if(!$('pin'))return
  const ready=Math.abs(power-goal)<=.120001
  $('pin').style.left=power*100+'%'
- $('pin').textContent=ready?'✓':''
- $('pin').style.color='white'
- const label=Math.round(power*100)+'% · '+(ready?'Release now!':power<goal?'More power':'Less power')
+ const mark=ready?'✓':''
+ if($('pin').textContent!==mark)$('pin').textContent=mark
+ if($('pin').style.color!=='white')$('pin').style.color='white'
+ const label=swingTimed?(ready?'✓ In the green':'Watch for green'):Math.round(power*100)+'% · '+(ready?'Release now!':power<goal?'More power':'Less power')
  if($('swingRead').textContent!==label)$('swingRead').textContent=label
- if(relaxed)$('feedback').textContent='Tap the bar or use − and +. Release in green for 10 points if landed.'
 }
 let dragLevel=1,loadNow=50,side=0,driftFrom=0,driftTime=0,netLane=0
 function positionAt(t){
