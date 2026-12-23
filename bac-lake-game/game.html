@@ -1033,6 +1033,18 @@ html.portrait-play.panorama-play #game #playRail #reelSignal{margin:2px 0;paddin
 html.portrait-play.panorama-play #game #playRail #actions{margin:4px 0;gap:4px}
 html.portrait-play.panorama-play #game #playRail #netMap{height:48px;margin:3px 0}
 html.portrait-play.panorama-play #game #dive #comment{font-size:12px;max-width:calc(100% - 16px)}
+
+#netGoal{position:absolute;top:50%;width:27%;height:80%;translate:-50% -50%;border:3px dashed #ffe37b;border-radius:50%;background:#ffe96a24;box-shadow:0 0 0 2px #143f44}
+#netCard[data-step=ready] #netGoal{border-color:#abffcb;border-style:solid}
+#netCard #netControls:not([hidden]){display:grid;grid-template-columns:44px minmax(56px,1fr) 44px;align-items:center;gap:4px}
+#netCard #netControls button{padding:0;font-size:21px}
+#netControls button[data-guide=yes]{background:#ffdf79;color:#103d37;border-color:#a87521}
+#netStick{position:relative;min-height:48px;touch-action:none;user-select:none;cursor:grab;border-radius:26px;background:#113f3b;box-shadow:inset 0 3px 6px #031e21aa}
+#netStick:active{cursor:grabbing}
+#netStick:before{content:'';position:absolute;inset:calc(50% - 2px) 12px;background:#84b2a2;border-radius:8px}
+#netKnob{position:absolute;left:50%;top:50%;translate:-50% -50%;width:40px;height:40px;border-radius:50%;border:3px solid #fff5c9;background:radial-gradient(circle at 35% 25%,#ffed9a,#f8ae2e 65%,#9b5719);box-shadow:0 3px 5px #052725;pointer-events:none}
+#netKnob:after{content:'↔';display:grid;place-items:center;height:100%;font-size:22px;font-weight:bold;color:#163c35}
+#netCard #scoop{width:100%;min-height:48px}
 </style>
 <main><dialog id=fullscreenOffer aria-labelledby=fullscreenOfferTitle aria-describedby=fullscreenOfferText>
 <h2 id=fullscreenOfferTitle>Play fullscreen?</h2><p id=fullscreenOfferText>See more of the lake. Use Menu to leave fullscreen.</p>
@@ -1041,7 +1053,7 @@ html.portrait-play.panorama-play #game #dive #comment{font-size:12px;max-width:c
 <div id=playStage><div class=scene id=surface><canvas id=lake width=1920 height=760 aria-label="Illustrated lake with lilies, deep water and a shady willow"></canvas><div id=intro><small>BRACKLEY ANGLING CLUB</small><strong>First<br><i>Cast</i></strong><b>St James’ Lake</b></div><button id=expand hidden>Full screen</button><button id=fullQuick hidden type=button>Fullscreen</button><button id=watchWater hidden aria-expanded=false aria-controls=rodObservation>Look at the ripples</button><div id=chum hidden><div id=words aria-live=polite><span id=who></span><span id=quip></span></div><button id=buddyTap aria-label="Tap the fish for another joke or clue" title="Tap me!"><canvas id=buddy width=360 height=260></canvas></button></div></div>
 <div id=playRail><section id=welcome><h2>Choose your angler</h2><div id=crew></div><button type=button id=wardrobeStart>Customise angler</button><p class=welcomeNote id=welcomeNote>Pick a character to play as. They all fish the same way.</p><button id=begin class=wide><span id=beginLabel>Start guided adventure →</span><span id=beginDetail class=modeDesc>Best for beginners. Catch six different fish, one mission at a time.</span></button><p id=resumeNote hidden>Adventure saves between missions on this browser. An unfinished cast starts again.</p><details id=otherModes><summary>Other ways to play</summary><div class=modeChoices><button id=newAdventure class=wide hidden>Start Adventure again<span class=modeDesc>Start at mission one without clearing your passport.</span></button><button id=detectStart class=wide>Lake Detectives<span class=modeDesc>Follow three clues, pack your kit and try it on the lake.</span></button><button id=familyOpen class=wide>Family Challenge<span class=modeDesc>Take turns fishing together on this device.</span></button><button id=dailyOpen class=wide>Daily challenge<span class=modeDesc>A fresh fishing goal. Play at your own pace.</span></button><button id=exploreStart class=wide>Explore the lake<span class=modeDesc>Visit three habitats and spot six signs of fish.</span></button><button id=academyStart class=wide>Junior Fishing Academy<span class=modeDesc>Ten skills to learn, one suggested lesson at a time.</span></button><details id=legendMenu><summary>Lake Legends · optional challenges</summary><div id=legendChoices></div></details><button id=biteStart class=wide>Beat the Bite<span class=modeDesc>Can you outsmart a cheeky perch? Watch the float for five rounds.</span></button><button id=practice class=wide>Practice<span class=modeDesc>Choose your fish and take up to six casts. No match clock.</span></button><button id=join class=wide>Junior Cup<span class=modeDesc>Fish against three computer rivals. Six casts or four minutes. Heaviest catch total wins.</span></button></div></details><button id=shopStart>Tackle shop</button><button id=welcomePassport hidden>Open my passport</button><button id=winterStart aria-pressed=false>Christmas lake: off</button><details id=motionDetails><summary id=motionSummary>Lake animations</summary><div class=motionControl><label for=motion-home><b>Lake animations</b></label><select id=motion-home aria-describedby=motionNote-home><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-home></p></div></details></section><div id=setupDock hidden><small>Ready your cast</small><strong id=dockFish></strong><button id=openSetup class="wide gold" aria-haspopup=dialog aria-controls=setupSheet>Choose a fishing spot ↑</button></div><div class=panel id=panel tabindex=-1 aria-live=polite></div></div><div id=dive hidden><small>Underwater view</small><canvas id=under width=1440 height=417 aria-label="Underwater view of the fish and bait"></canvas><span id=comment role=status></span></div></div><dialog id=setupSheet aria-labelledby=sheetTitle><div id=sheetBar><strong id=sheetTitle>Set up your cast</strong><button id=closeSetup>Close</button></div></dialog>
 <div id=gameExtras><footer><b class=label>My catch book</b><div id=log></div><details id=gameSettings><summary>Game settings</summary><div class=settingButtons><button id=camera aria-pressed=true>Underwater view: on</button><button id=chat aria-pressed=true>Talking fish: on</button><button id=winterSetting aria-pressed=false>Christmas lake: off</button><button type=button id=wardrobePlay>Customise angler</button><button id=change>Back to start screen</button><button id=reset>Restart this trip</button><div id=settingMotion class=motionControl><label for=motion-game><b>Lake animations</b></label><select id=motion-game aria-describedby=motionNote-game><option value=system>Follow device setting</option><option value=on>On</option><option value=off>Off</option></select><p id=motionNote-game></p></div></div></details></footer>
-<details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Guide it over the net, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Press Release cast when the moving marker is in green, or switch to manual power controls. The optional bite timer gives you three seconds to lift the rod.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div></div><section id=passport hidden>
+<details id=guide><summary>How to play &amp; lake safety</summary><ol id=controlHelp><li><b>Get ready:</b> Look for movement on the lake, then pick a spot, tackle and bait. Tap <b>Show fish clue</b> if you’re stuck.</li><li><b>Cast:</b> Read the wind arrow. Aim the white dot at the rings, a little into the wind if your bait is drifting. Build your swing and release the cast while the marker is in green.</li><li><b>Catch:</b> Wait for <b>Lift the rod</b>. Reel in when the fish slows; ease off if it pulls hard. Slide the joystick towards the dashed hoop or tap the matching arrow. Hold the net still as the fish glides in head first. Lift gently, then return it to the lake. In Adventure, spot a feature to fill in its fish card.</li></ol><p>The weather and wind arrows are game conditions, not a forecast for the real lake. Change the Christmas scenery from the start screen or Game settings.</p><p><b>My passport</b> keeps your fish cards, badges and best scores on this device. <b>Game settings</b> below the catch book controls the underwater view, talking fish and restarting.</p><p>Open the tackle box after choosing bait. A matching manual setup earns 10 extra points on a target catch. Junior Cup gives you six casts or four minutes from the first release. Finish any cast already in the water. Three computer rivals fish once per cast. Highest simulated total weight wins. The clock pauses for fish care, quizzes and your passport. The gold arrow shows your aim. The white dot predicts the landing. Wind steps are a game guide, not real measurements. Adventure has six missions. Match all three choices to catch your target. Retry as often as you like. Stars on choices show tips from unlocked kit. A clean reel and a correct quiz answer earn a trophy. Adventure saves after each finished mission. If you leave during a mission, resume at its beginning. Practice and Junior Cup do not save unfinished trips. Your passport keeps your cards, badges and records in this browser when storage is available. Best catch points exclude the quiz. In Six free casts, you choose the target and might catch a surprise fish.</p><p>Fish cam lets you see below the surface. A fish coming close isn’t always a bite! Watch for the Lift button. Switch the camera off by the catch book for a faster trip. Tap the cheeky fish for a joke, a wink or a clue. Switch fish chat off by the catch book for a quieter trip. Pick a fish and a peg, then choose tackle and bait. Cast and wait for a proper bite. Tap Lift or press Space. Take your time in relaxed mode. A catch earns 40 points, each matching choice adds 10 and a correct quiz answer adds 20. Try to collect six species in six free casts. Drag controls how easily line leaves the reel. This game simplifies drag changes. Ask an adult to help set your real reel before fishing. When the fish surges, ease off. Reel when it slows. A clean retrieve adds 10 points. Press Release cast when the moving marker is in green, or switch to manual power controls. The optional bite timer gives you three seconds to lift the rod.</p><p>These imaginary pegs and fish preferences are clues for this game. Real fish move and take different baits. Fish with a responsible adult, check local rules and bait restrictions, and ask for help with hooks. Stay out of the water. Have a landing net and wet mat ready.</p></details></div></div><section id=passport hidden>
 <header><div><small>First Cast · Brackley</small><h1>My passport</h1></div><button id=back>Back to game</button></header>
 <div class=panel id=passportBook>
 <button id=academyBook class="wide">View Academy progress</button><button id=shopBook class="wide gold">Visit the tackle shop</button><div id=totals></div>
@@ -3475,13 +3487,22 @@ function positionAt(t){
 function steer(n){
  let t=performance.now();driftFrom=positionAt(t);driftTime=t;side=n
 }
-// Lead the fish head-first while the hoop stays still. Misses only retry the approach.
-const netGlide=520,netWindow=1550
+// Position the hoop once. The fish then glides in head first without a deadline.
+const netGlide=540
 function netPosition(t){
  const n=netState
  if(!n)return 0
  const p=motionReduced()?1:smooth((t-n.moveAt)/netGlide)
  return n.from+(n.to-n.from)*p
+}
+function netOutline(x,y,ready){
+ c.save();c.translate(x,y);c.rotate(-.19)
+ c.beginPath();c.ellipse(0,0,53,29,0,0,2*pi)
+ c.fillStyle=ready?'#83ffc94d':'#ffde613b';c.fill()
+ c.strokeStyle='#123937';c.lineWidth=8;c.stroke()
+ if(!ready)c.setLineDash([11,6])
+ c.strokeStyle=ready?'#acffd7':'#ffe36a';c.lineWidth=4;c.stroke()
+ c.restore()
 }
 function drawNet(x,y,hx,hy,ready,lifted){
  bend(hx,hy,hx+28,hy-6,x-30,y+9,11,'#193b3b')
@@ -3515,8 +3536,8 @@ function netScene(px,tx,ty,t,lifted=false){
  const n=netState;if(!n)return
  const h=$('surface').clientHeight
  const openWater=root.classList.contains('panorama-play')&&h?(h-rail.offsetHeight-12)*380/h-28:245
- const water=lifted&&n.water!==undefined?n.water:(n.water=Math.min(245,Math.max(168,openWater))),x=Math.max(105,Math.min(838,px+138)),still=motionReduced(),age=t-n.moveAt
- const y=lifted?water-16:water,offset=lifted?0:netPosition(t)
+ const water=lifted&&n.water!==undefined?n.water:(n.water=Math.min(245,Math.max(168,openWater))),x=Math.max(144,Math.min(816,px+138)),still=motionReduced(),age=t-n.moveAt
+ const y=lifted?water-16:water,offset=lifted?n.goal:netPosition(t),hoopX=x+n.pos*87
  const active=!lifted&&n.stage==='ready',fin=still||lifted?0:Math.sin(t/88)
  if(!lifted){
   for(let i=0;i<3;i++){
@@ -3525,86 +3546,94 @@ function netScene(px,tx,ty,t,lifted=false){
    c.strokeStyle='rgba(217,249,241,'+(.21*(1-u))+')';c.lineWidth=1.5;c.stroke()
   }
  }
- drawNet(x,y,px+53,311,active,lifted)
+ if(!lifted)netOutline(x+n.goal*87,y,active)
+ drawNet(hoopX,y,px+53,311,active,lifted)
  const ownScale=(caught===5?.65:.55),faceDir=n.heading
- const fx=x+offset*59+(lifted?0:-faceDir*7),fy=y+(lifted?-1:9-6*(1-Math.min(1,Math.abs(offset))))+fin*1.7
+ const fx=x+offset*87,fy=y+(lifted?-1:2+Math.abs(offset-n.goal)*8)+fin*1.7
  if(!lifted)line(tx,ty,fx+faceDir*28,fy,1.4,'#fffce2c5')
  c.save();c.translate(fx,fy);c.rotate(lifted?-.12:faceDir*(.08+fin*.05));c.scale(faceDir*ownScale,ownScale);paintFish(caught,fin,special);c.restore()
- if(!still&&age>0&&age<910){
+ if(n.stage!=='guide'&&!still&&age>0&&age<910){
   const liftAge=lifted?t-n.liftedAt:age
-  if(liftAge>=0&&liftAge<740)spray(lifted?x:fx,water,liftAge/740,.63)
+  if(liftAge>=0&&liftAge<740)spray(lifted?hoopX:fx,water,liftAge/740,.63)
  }
 }
-function refreshNet(message){
- const n=netState,ready=n.stage==='ready',lining=n.stage==='line'||ready
+function refreshNet(){
+ const n=netState,guide=n.stage==='guide',ready=n.stage==='ready'
+ const controls=$('netControls'),lift=$('scoop')
  $('netCard').dataset.step=n.stage
- const progress=$('netProgress'),count=ready?'Ready to lift':lining?'Lining up':'Guide '+(n.steps+1)+' of '+n.needed
- if(progress.textContent!==count)progress.textContent=count
- const directions=$('netControls'),lift=$('scoop')
- const moveFocus=lining?directions.contains(document.activeElement):document.activeElement===lift
- directions.hidden=lining;lift.hidden=!lining
- const msg=$('netMsg')
- const next=message||(ready?'Head inside the hoop. Lift gently now!':lining?'Wait for the fish’s head to reach the hoop.':(n.to<0?'The fish is left of the hoop. Guide right.':'The fish is right of the hoop. Guide left.'))
- if(msg.textContent!==next)msg.textContent=next
- if(moveFocus)(lining?lift:$('netLeft')).focus({preventScroll:true})
+ $('netProgress').textContent=guide?(n.goal<0?'← Left':'Right →'):ready?'✓ In the net':'Head first'
+ $('netMsg').textContent=guide?'Slide the stick '+(n.goal<0?'left':'right')+' towards the dashed hoop, or tap the gold arrow.':ready?'Fish safely over the net. Lift gently when ready.':'Keep the net still. Let the fish glide in head first.'
+ controls.hidden=ready;lift.hidden=!ready
+ if(ready&&n.focus&&!gameMenu.open)lift.focus({preventScroll:true})
 }
 function updateNet(t){
  const n=netState;if(!n||!$('netCard'))return
- const icon=$('netFishIcon')
- icon.style.left=(50+netPosition(t)*29)+'%'
- icon.style.transform=n.heading<0?'scaleX(-1)':'none'
- if(n.turning&&t>=n.moveAt+netGlide){n.turning=false;refreshNet()}
- if(n.stage==='line'&&t>=n.openAt){n.stage='ready';refreshNet()}
- if(n.stage==='ready'&&!n.untimed&&t>n.closeAt){
-  n.steps=n.needed-1;n.from=0;n.to=n.heading;n.moveAt=t;n.stage='guide'
-  refreshNet('It slipped past the hoop. Guide it back for another go.')
- }
+ $('netFishIcon').style.left=(50+netPosition(t)*30)+'%'
+ if(n.stage==='line'&&t>=n.moveAt+netGlide){n.stage='ready';refreshNet()}
 }
 function netGame(){
- const focused=panel.contains(document.activeElement),edge=side<0?-1:1,now=performance.now()
- const lockedManual=Boolean(familyMatch)||motionReduced()
- netState={from:edge,to:edge,heading:-edge,steps:0,needed:(caught===5||special===5||boss())?3:2,moveAt:now-netGlide,stage:'guide',untimed:lockedManual}
- screen('net','<section id=netCard><div id=netHeader><small>Landing net</small><span id=netProgress></span></div><h2>Guide it in head first</h2><div id=netMap aria-hidden=true><div id=netHoop></div><svg id=netFishIcon viewBox="0 0 48 28" fill="none"><path d="M44 14C34 2 19 3 13 11L3 5 5 14 3 23 13 17C20 25 36 25 44 14Z" fill="#f6d78e" stroke="#193e40" stroke-width="2"/><path d="M31 7c-2 5-2 9 0 14M11 14h7" stroke="#bf8453" stroke-width="1.3"/><circle cx="36" cy="12" r="1.7" fill="#193e40"/></svg></div><p id=netMsg role=status></p><div id=netControls></div></section>')
- const n=netState,card=$('netCard')
- function guide(dir){
-  const t=performance.now()
-  if(n.stage!=='guide'||(!motionReduced()&&t<n.moveAt+netGlide))return
-  const edge=Math.sign(n.to)
-  n.from=netPosition(t);n.heading=dir;n.moveAt=t
-  if(dir===edge){
-   n.to=edge*1.12;refreshNet(edge<0?'That led it away. Try guiding right.':'That led it away. Try guiding left.');return
-  }
-  n.steps++
-  if(n.steps<n.needed){n.to=-edge;n.turning=!motionReduced();refreshNet(n.turning?'It turns and darts across the hoop…':undefined);return}
-  n.to=0;n.stage=n.untimed?'ready':'line'
-  n.openAt=t+netGlide;n.closeAt=n.openAt+netWindow
-  refreshNet()
+ const focused=panel.contains(document.activeElement),edge=side<0?-1:1
+ netState={from:edge*1.16,to:edge*1.16,heading:-edge,goal:edge*.68,pos:0,moveAt:performance.now(),stage:'guide',focus:focused}
+ screen('net','<section id=netCard><div id=netHeader><small>Landing net</small><span id=netProgress></span></div><h2>Match the dashed hoop</h2><div id=netMap aria-hidden=true><div id=netGoal></div><div id=netHoop></div><svg id=netFishIcon viewBox="0 0 48 28" fill="none"><path d="M44 14C34 2 19 3 13 11L3 5 5 14 3 23 13 17C20 25 36 25 44 14Z" fill="#f6d78e" stroke="#193e40" stroke-width="2"/><path d="M31 7c-2 5-2 9 0 14M11 14h7" stroke="#bf8453" stroke-width="1.3"/><circle cx="36" cy="12" r="1.7" fill="#193e40"/></svg></div><p id=netMsg role=status></p><div id=netControls></div></section>')
+ const n=netState,card=$('netCard'),controls=$('netControls')
+ const stick=document.createElement('div')
+ stick.id='netStick';stick.setAttribute('aria-hidden','true')
+ stick.innerHTML='<span id=netKnob></span>'
+ let pointer=null
+ function position(value){
+  n.pos=Math.max(-.9,Math.min(.9,value))
+  $('netHoop').style.left=(50+n.pos*30)+'%'
+  $('netKnob').style.left='calc(50% + '+(n.pos*(stick.clientWidth/2-20))+'px)'
  }
- const left=button('← Guide left',()=>guide(-1),'',$('netControls'));left.id='netLeft'
- const right=button('Guide right →',()=>guide(1),'',$('netControls'));right.id='netRight'
- const lift=button('Lift net',()=>{
-  const now=performance.now();updateNet(now)
-  if(n.stage==='line'){refreshNet('Not yet. Lift once the head is inside the hoop.');return}
-  if(n.stage!=='ready')return
-  n.liftedAt=n.moveAt=now
+ function steerNet(value){
+  if(n.stage!=='guide'||phase!=='net')return
+  position(value)
+  if(Math.abs(n.pos-n.goal)>.29){
+   if(n.pos*edge<-.15)$('netMsg').textContent='Other way! Follow the gold arrow.'
+   else refreshNet()
+   return
+  }
+  position(n.goal)
+  n.focus=n.focus||controls.contains(document.activeElement)
+  n.moveAt=performance.now();n.to=n.goal
+  n.stage=motionReduced()?'ready':'line'
+  refreshNet();updateNet(n.moveAt)
+ }
+ function arrow(dir){
+  const b=button(dir<0?'←':'→',()=>steerNet(dir*.68),'',controls)
+  b.id=dir<0?'netLeft':'netRight'
+  b.setAttribute('aria-label','Move net '+(dir<0?'left':'right'))
+  b.dataset.guide=dir===edge?'yes':'no'
+  return b
+ }
+ const left=arrow(-1);controls.append(stick);const right=arrow(1)
+ function drag(e){
+  if(e.pointerId!==pointer)return
+  const r=stick.getBoundingClientRect()
+  steerNet((e.clientX-r.left-r.width/2)/Math.max(8,r.width/2-20))
+ }
+ stick.onpointerdown=e=>{
+  if(pointer!==null||e.button!==0||n.stage!=='guide')return
+  e.preventDefault();pointer=e.pointerId;stick.setPointerCapture(pointer);drag(e)
+ }
+ stick.onpointermove=drag
+ stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{
+  if(e.pointerId===pointer)pointer=null
+ }
+ const lift=button('Lift net gently',()=>{
+  if(phase!=='net'||n.stage!=='ready')return
+  n.stage='lifted';n.liftedAt=n.moveAt=performance.now()
   bonus+=cleanReel?10:0;land()
  },'wide gold',card);lift.id='scoop'
- if(!lockedManual){
-  const help=button('Turn off lift timing',()=>{
-   n.untimed=!n.untimed
-   if(n.untimed&&n.stage==='line')n.stage='ready'
-   if(!n.untimed&&n.stage==='ready')n.closeAt=performance.now()+netWindow
-   help.textContent=n.untimed?'Turn lift timing back on':'Turn off lift timing'
-   refreshNet()
-  },'quiet-choice',card);help.id='netAssist'
- }
  card.addEventListener('keydown',e=>{
   if(n.stage==='guide'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
-   e.preventDefault();guide(e.key==='ArrowLeft'?-1:1)
+   e.preventDefault();steerNet(e.key==='ArrowLeft'?-.68:.68)
   }
  })
- refreshNet()
- if(focused)(edge<0?right:left).focus({preventScroll:true})
+ $('netGoal').style.left=(50+n.goal*30)+'%'
+ $('netFishIcon').style.transform=n.heading<0?'scaleX(-1)':'none'
+ refreshNet();position(0);updateNet(n.moveAt)
+ if(focused)(edge<0?left:right).focus({preventScroll:true})
 }
 function fight(){
  runAt=performance.now();windAt=-5000;pulling=false;dragLevel=1;side=driftFrom=0
